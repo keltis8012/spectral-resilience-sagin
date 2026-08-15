@@ -1,0 +1,16 @@
+== transform_A5A6 ==,transform,type,A5_viol_pairs,A6_viol_profiles,pool_size
+tr,sqrt,concave,0,0,60
+tr,2x-x^2,concave,2144,0,60
+tr,x^2,convex,0,1,60
+tr,x^3,convex,0,9,60
+tr,x^4,convex,0,16,60
+== convergence ==,N,alpha_over_W,max_err
+conv,100,0.01,0.082569
+conv,100,0.0001,0.000899
+conv,100,1e-06,0.000009
+conv,1000,0.01,0.082569
+conv,1000,0.0001,0.000899
+conv,1000,1e-06,0.000009
+conv,10000,0.01,0.082569
+conv,10000,0.0001,0.000899
+conv,10000,1e-06,0.000009

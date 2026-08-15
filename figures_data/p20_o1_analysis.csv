@@ -1,0 +1,16 @@
+== A1_counterexample ==,net,eps_G,eps_G_sub,monotone
+A1_counterexample,"[100,100,1x8] 删最小",0.209744,0.225801,False
+A1_counterexample,"[100,1x4] 删最小",0.209744,0.246157,False
+A1_counterexample,"[50,50,1x6] 删最小",0.262186,0.285714,False
+A1_counterexample,"[10x3,1x9] 删最小",0.363782,0.369146,False
+
+== sqrt_axioms ==,axiom,net,value
+sqrt_A7p,uniform10,concave,+0.0536 +0.0407 +0.0304 +0.0222
+sqrt_A7p,twostage_1_9,concave,+0.1806 +0.1213 +0.0904 +0.0695
+sqrt_A7p,threestage,concave,+0.1718 +0.1174 +0.0879 +0.0676
+sqrt_A7p,random_geom,concave,+0.1069 +0.0807 +0.0619 +0.0472
+sqrt_A6p,2000 pairs,viol=0,,,True
+sqrt_cheb,500 pairs,c>=ab: True,,,True
+
+== sqrt_not_integral ==,net,sqrt_eps,int_psi,distinct
+sqrt_not_integral,uniform100,√ε_φ=0.816497,∫(1-q)ψ=0.785398,True

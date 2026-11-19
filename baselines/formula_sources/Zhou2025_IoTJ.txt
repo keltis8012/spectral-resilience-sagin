@@ -1,0 +1,1507 @@
+37940                                                                       IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+
+  Resilience Evaluation and Optimization Method of
+     Large-Scale LEO Satellite Networks Based
+                 on Entropy Theory
+                                         Jiangle Zhou , Xiaorong Zhu , and Haishan Yao
+
+
+
+    Abstract—Low-Earth orbit (LEO) satellite networks, with their           capabilities of terrestrial networks, supporting ubiquitous con-
+advantages of low latency, wide coverage, and high data rates,              nectivity and diverse information services worldwide [2].
+have become a core component of 6G networks. However, due to                   Currently, LEO satellite constellations are evolving toward
+the complexity and interactivity of satellite networks, they face
+higher uncertainty and vulnerability, and there is currently a lack         larger scales, higher densities, and multilayered architectures.
+of effective frameworks for survivability and recovery in harsh             As the scale of these constellations grows, the intersatellite
+environments. This article proposes a resilience evaluation and             communication environment becomes increasingly complex,
+optimization model for large-scale LEO satellite networks, based            and satellites are more susceptible to human-made and natural
+on entropy theory and the minimum-cut theorem. Considering                  threats [3]. Additionally, due to the interdependence of system
+the time-varying characteristics of satellite networks, a spatiotem-
+poral extended graph is used to model the network topology,                 components, a failure in one satellite node may trigger cas-
+along with a network communication model that incorporates                  cading failures, leading to broader disruptions. Consequently,
+node state transitions. By analyzing various factors, such as               as critical infrastructure, LEO networks must continuously
+topological structure, node functionality, and link quality in real         monitor their operational status under disturbances. In this
+time, entropy theory is leveraged to provide a dynamic and                  context, resilience has emerged as a comprehensive concept for
+comprehensive evaluation of LEO satellite network resilience. In
+response to network failures, multiple attributes, including node           evaluating system performance under adverse conditions [4].
+load and computational capacity, link signal-to-noise ratio (SNR),             However, in the growing body of research on the analy-
+and link duration, are integrated into an optimization decision-            sis and evaluation of LEO satellite communication systems,
+making framework, formulating a resilient recovery optimization             studies on network communication performance (e.g., delay
+problem. To address this, a network resilience bottleneck iden-             and throughput) are more common [5], [6]. However, the
+tification and global load optimization-based edge augmentation
+strategy is proposed to enhance the network’s adaptive and                  resilience of LEO satellite networks in the face of complex
+rapid recovery capabilities. Simulation results demonstrate that            environments, such as human interference and natural disas-
+the proposed resilience evaluation model effectively reflects the           ters, has not received sufficient attention. Moreover, existing
+resilience performance of LEO satellite networks in complex and             network evaluation metrics cannot fully reflect the time-
+dynamic environments, and the proposed optimization method                  varying characteristics of LEO satellite networks, especially
+significantly enhances network resilience.
+                                                                            under interference conditions. Traditional methods struggle to
+   Index Terms—Entropy theory, failure recovery, low-Earth                  effectively assess network resilience, leading to an inability to
+orbit (LEO) satellite network, minimum cut theorem, network                 quickly optimize network resilience in the event of failures,
+resilience analysis.
+                                                                            which negatively impacts the network’s ability to ensure
+                                                                            services in complex environments. Therefore, research on the
+                                                                            resilience analysis and optimization of LEO satellite networks
+                         I. I NTRODUCTION
+                                                                            under interference conditions is of great importance. However,
+    N FUTURE 6G networks, low-Earth orbit (LEO) satellite
+I   networks are poised to play a critical role in the design and
+construction of integrated air–space–ground–sea networks to
+                                                                            such research is still relatively scarce and requires more in-
+                                                                            depth exploration and solutions.
+                                                                               This article views each satellite as an intelligent agent
+meet diverse application demands [1]. By establishing a global,             with integrated communication, sensing, and computing capa-
+3-D coverage network, the complex LEO satellite network sig-                bilities. By considering the time-varying topology of the
+nificantly enhances and extends the information transmission                network and the diverse attributes of nodes and edges, we
+                                                                            introduce a node importance measurement method and define
+   Received 27 April 2025; revised 26 May 2025 and 13 June 2025;
+accepted 26 June 2025. Date of publication 1 July 2025; date of current     the network’s actual service capability to establish a resilience
+version 8 September 2025. This work was supported in part by the National   evaluation model for LEO satellite networks. Additionally,
+Science and Technology Major Project under Grant 2024ZD1300400, and         to address disrupted networks, we propose a bottleneck
+in part by the Natural Science Foundation of China under Grant 92367102.
+(Corresponding author: Xiaorong Zhu.)                                       identification and global optimization edge-addition strategy
+   The authors are with the School of Communication and Information         to enhance network resilience. This strategy leverages real-
+Engineering and the Wireless Communications Key Laboratory of Jiangsu       time network environment awareness to adaptively optimize
+Province, Nanjing University of Posts and Telecommunications, Nanjing
+210003, China (e-mail: xrzhu@njupt.edu.cn).                                 network resilience. The main contributions of this article are
+   Digital Object Identifier 10.1109/JIOT.2025.3584536                      summarized as follows.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                               37941
+
+
+
+   1) This article comprehensively considers multiple time-        In the field of complex engineering systems, resilience dif-
+      varying attributes, including network topology, node         fers from traditional studies on robustness, reliability, and
+      computing capacity, and link quality, and proposes a         risk assessment. Robustness is largely a scenario-independent
+      node functionality measurement method centered on            system survivability approach embedded in component design,
+      computing power as well as an absolute flow between-         referring to the ability of the system to resist, absorb, and
+      ness measurement method based on intersatellite link         maintain functionality. In contrast, the resilience of complex
+      quality to systematically evaluate node importance.          systems refers to the capability of a network system to sustain
+      Furthermore, based on entropy theory, a resilience eval-     basic safe operations even under disruption and to gradually
+      uation method tailored for large-scale LEO satellite         recover to near-normal states within an acceptable time and
+      networks is introduced, providing a comprehensive char-      at an acceptable overall cost [8]. The recovery aspect of
+      acterization of the network’s interference resistance and    resilience introduces an active, scenario-dependent component,
+      service capability.                                          embedded in system operation processes and human decision-
+   2) To address the recovery problem of LEO satellite             making. At this stage, resilience not only includes the ability
+      networks under disruptions, this article for the first       to absorb disturbances but also requires adaptability and recov-
+      time integrates multiple attributes, including node          erability. If a system architecture can deliver the functionality
+      load, computational capacity, link signal-to-noise ratio     necessary for mission success with a high probability under
+      (SNR), and link duration, into an optimization decision-     adversarial actions or adverse conditions, it is considered
+      making framework and establishes a resilient recovery        resilient.
+      optimization model. This approach enables the intel-            After defining the concept of resilience, it is essential
+      ligent allocation of computing and communication             for resilience system developers and providers of effective
+      resources after network failures or attacks, ensuring that   resilience strategies to have methods and metrics for the
+      the network can rapidly recover and maintain service         quantitative evaluation of resilience characteristics. These
+      capabilities.                                                methods are crucial for conducting rigorous and traceable
+   3) Furthermore, we propose an adaptive resilience               comparisons of resilient systems under study. With the
+      optimization method for disrupted LEO satellite              widespread application of complex networks in critical infras-
+      networks—the bottleneck identification and global            tructures, such as power systems, transportation systems,
+      optimization-based     edge     augmentation      strategy   and communication networks, scientifically quantifying the
+      (BIGOS). Based on the minimum-cut theorem and                resilience of these systems against natural disasters, cyber-
+      load-balancing strategies, this method dynamically           attacks, and other emergencies has become a vital research
+      adjusts link configurations in real time by perceiving       question. In recent research on the quantitative evaluation of
+      changes in the network environment, thereby optimizing       network resilience, Li et al. conducted a systematic review
+      the network topology and enhancing the network’s             of resilience modeling methods and evaluation metrics for
+      resilience and adaptive recovery capability. Simulation      cyber–physical power systems. Their work explored advanced
+      results demonstrate that this method effectively improves    topics, such as component recovery sequence optimization,
+      service assurance and ensures stable task execution          critical node identification, and physical-network coupling pat-
+      when handling satellite failures and network disruptions.    tern optimization, providing valuable theoretical guidance for
+   The remainder of this article is organized as follows.          enhancing resilience in the future [9]. Dong et al. focused on
+Section II discusses related work. Section III introduces the      resilience design for electric vehicle charging networks. They
+system model. Section IV presents the resilience character-        optimized charging station layouts using percolation-fractal
+ization method for time-varying LEO networks. Section V            analysis and developed a resilience metric that correlates load
+formulates the resilience recovery optimization problem and        loss with topological characteristics, offering a more compre-
+proposes an optimization strategy for its solution. Section VI     hensive understanding of network resilience [10]. Combining
+provides specific case studies and discusses the results.          traditional resilience indices with topological complexity mea-
+Section VII concludes the work of this article.                    surements, a resilience measurement method based on network
+                                                                   theory and graph energy was proposed. This method predicts
+                                                                   critical points of system collapse and validates in fields, such
+                    II. R ELATED W ORKS
+                                                                   as ecosystem collapse and supply chain sustainability [11].
+A. Definition and Quantification of Resilience                     Sang et al. studied the resilience of gas–electric interdependent
+   The concept of system resilience was first proposed by          networks under extreme events. Using a percolation model,
+ecologist Holling [7] and introduced into the field of ecosys-     they defined system collapse conditions and emphasized the
+tems. He defined system resilience as the ability of a system      impact of flow heterogeneity on cascading failures in gas–
+to persist and respond to changes (or disturbances) while          electric networks [12]. Wu et al. [13] proposed a Markov
+maintaining the same relationships between populations or          process-based resilience evaluation framework for multicom-
+state variables. Since then, research on system resilience         ponent critical infrastructure and used simulations to validate
+has received increasing attention and has gradually extended       the resilience performance of seismic-resistant systems.
+the concept of resilience has gradually been extended to              These studies collectively provide foundational knowledge
+fields, such as critical infrastructure systems, communica-        and innovative methodologies for understanding the resilience
+tion networks, rail transit networks, and power networks.          of complex networks. They offer significant references for
+37942                                                              IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+evaluating and improving the resilience of critical infrastruc-    proposed, including methods based on deep reinforcement
+tures across various domains.                                      learning, evolutionary algorithms, distributed topology recon-
+                                                                   figuration, and recovery control. These advancements have
+                                                                   significantly improved system recovery capabilities and task
+B. Network Resilience Optimization                                 execution stability in complex threat scenarios.
+   In recent years, research on network resilience has garnered
+significant attention. The focus of this field has shifted from
+building flawless systems capable of resisting all attacks         C. LEO Satellite Networks
+to dynamically responding to current and future network               In recent years, with the deployment of ultralarge-scale
+threats through a combination of strategies and technologies,      constellations, such as Starlink and OneWeb, research on LEO
+including defense, detection, adaptability, and self-healing       satellite networks has gradually evolved from “connectivity”
+recovery [14]. As network threats grow more complex, adap-         to “efficiency, intelligence, and collaboration.” Existing studies
+tive, and persistent, it is becoming impractical to completely     can be roughly categorized into four directions. The following
+defend against all threats. Consequently, the focus of network     summarizes them by topic to highlight the distinctions between
+defense is transitioning from solely protecting the network to     this work and prior research.
+ensuring mission effectiveness even after an attack, which is         1) Multipath Transmission and Routing Optimization: To
+at the core of network resilience research.                        address throughput bottlenecks caused by high latency and
+   While enhancing system robustness can contribute to             frequent disconnections of single links, Ouyang et al. proposed
+improving resilience, elevating robustness to extremely high       the integrated multipath network coding transmission scheme.
+levels as a primary means of achieving long-term performance       This approach integrates network coding and multipath aggre-
+is neither practical nor economical. From an economic per-         gation on MP-QUIC and utilizes SDN-based domain control
+spective, optimizing recovery capabilities is a more feasible      to significantly reduce latency and retransmission rates [20].
+approach, especially when responding to extreme events.            To reduce rerouting overhead caused by dynamic topologies,
+Therefore, maintaining and restoring critical system functions     Li et al. employed a knowledge graph-aided satellite network
+under potential threats or failures has become another critical    representation and routing method. The optimal relay is
+direction in network resilience research. To date, numer-          selected via relationship prediction, which reduces packet loss
+ous scholars have conducted extensive research on network          and average latency [21]. For ultradense constellations, a deep-
+resilience and proposed various resilience optimization            reinforcement-learning-based multipath cooperative routing
+methods.                                                           scheme has been proposed, in which distributed agents make
+   Liu et al. proposed a new method combining resilience           autonomous decisions to discover multiple paths, thereby
+importance measures and an enhanced pigeon-inspired                improving concurrent transmission efficiency [22].
+optimization algorithm to optimize system resilience under            2) Service Scheduling and Load Balancing: Due to uneven
+staged recovery conditions. The study significantly reduced        population distribution, hotspot regions in LEO satellite
+system resilience loss by jointly optimizing recovery              networks are often overloaded. Li et al. [23] proposed
+sequences and task allocation [15]. Yang et al. [16] studied       a multinetwork-region cooperative scheduling algorithm to
+the resilience of power distribution networks during hurricane     migrate low-priority services to cold zones, thereby improving
+disasters and proposed a two-step resilience optimization          overall throughput. He et al. introduced the load-balanced
+strategy that combines predisaster preparation with post-          collaborative offloading (LBCO) strategy. At the link layer,
+disaster resource redistribution procedures. Faramondi et al.      LBCO achieves proportional traffic transfer through a
+proposed a comprehensive recovery model based on a nonlin-         two-level strategy combining “terminal association + ISL col-
+ear optimization problem of maximum flow, integrating flow         laborative offloading,” improving weighted utility by 3.3% and
+management, fault propagation, and response team schedul-          accelerating convergence by 47.6% in saturated scenarios [24].
+ing into a unified framework. This method is applicable to         In addition, He et al. developed a joint data compression
+multiple emergency scenarios prone to a domino effect, such        and task scheduling model. By constructing a multiresource
+as crowd evacuation or critical infrastructure failures [17].      conflict graph, the model balances task weights and data loss,
+Li et al. [18] proposed a new network topology optimization        significantly improving the efficiency of data offloading in
+algorithm using deep reinforcement learning to improve key         satellite networks [25].
+performance indicators of the network, such as link utilization,      3) Computing and Resource Coordination: To compen-
+throughput, and delay. Feng et al. [19] studied online topology    sate for the limitations of onboard computing power and
+control methods for multiagent systems and proposed a dis-         limited buffering capacity, Peng et al. proposed a blocked-
+tributed topology reconfiguration strategy that allows agents      job-offloading strategy for intersatellite computing resource
+to autonomously adjust local topologies, thus achieving online     sharing. It enables satellites to offload blocked tasks hop-
+optimization of the overall topology.                              by-hop in meridian/parallel directions, with analytical models
+   In summarizing the progress in network resilience               revealing the tradeoff between task execution probability
+optimization research over recent years, it is evident that cur-   and energy consumption [26]. For computation-intensive
+rent studies primarily focus on areas, such as power systems,      SAGIN scenarios, Wei et al. [27] proposed an energy-
+IoT, large-scale network topologies, and critical infrastruc-      efficient optimization method combining UAV caching and
+tures. Various optimization strategies and models have been        user selection, aiming to maximize residual energy while
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                   37943
+
+
+
+ensuring rapid decision-making. Jia et al. addressed the
+dynamic scheduling of service function chains in space–air–
+ground integrated networks. A reconfigurable time-extended
+graph was introduced, and deep reinforcement learning was
+applied for dynamic resource orchestration, which significantly
+improved the success rate of multitask deployment [28].
+   4) Network Modeling, Access, and Positioning: Choi [29]
+developed a downlink communication model for heteroge-
+                                                                     Fig. 1.   Service scenarios in LEO satellite network.
+neous multiconstellation networks based on a Cox point
+process, demonstrating the coverage advantage of open access
+over closed access. In passive intersatellite positioning scenar-
+ios, Zhu et al. [30] proposed a mixed Gaussian distribution
+reinforcement learning framework, which jointly optimizes
+active/passive satellite selection and power allocation to
+improve passive localization accuracy.
+   Although significant progress has been made in LEO
+satellite network research across areas, such as multipath
+routing, traffic scheduling, computing coordination, and
+                                                                     Fig. 2.   Constellation parameter diagram.
+precise modeling, most existing studies focus on performance
+enhancement (e.g., throughput, latency, and energy efficiency)
+and lack systematic analysis of network resilience under             follow uniform constellations, where the orbits and satellites
+large-scale failures or attacks, as well as proactive recovery       within each constellation are evenly distributed. This study
+mechanisms. This article addresses this gap by proposing             focuses on satellite networks constructed using the Walker-
+an entropy-theory-driven time-varying resilience metric and a        Delta constellation, with its parameters illustrated in Fig. 2.
+joint global optimization recovery strategy based on bottleneck         Each orbital plane shares the same inclination angle α,
+identification, providing new theoretical and methodological         which determines the highest latitude the satellites can cover,
+support for the large-scale deployment and secure operation          thereby influencing the coverage area. The subsatellite point
+of LEO constellations.                                               trajectory of a satellite does not reach regions with latitudes
+                                                                     exceeding the orbital inclination. The spatial positioning of
+                     III. S YSTEM M ODEL                             the orbital planes is primarily defined by the right ascension
+A. Service Scenarios and Constellation Model of LEO                  of the ascending node (RAAN), , which represents the geo-
+Satellite Networks                                                   graphic location where the satellite crosses the equator heading
+                                                                     north. The RAANs of different orbital planes usually vary to
+   LEO satellite networks can provide efficient and flexible
+                                                                     ensure uniform coverage of the entire Earth. The difference
+services to a large number of ground users within their cover-       in RAAN between adjacent planes depends on the number
+age areas. Users can directly connect to satellites within their
+                                                                     of orbital planes, calculated using formula  = 2π/NP .
+line of sight using mobile devices, satellite ground stations,
+                                                                     The phase difference between adjacent satellites within the
+or dedicated satellite terminals (as shown in Fig. 1). When
+                                                                     same plane depends on the number of satellites in the plane,
+multiple satellites are within the line of sight, users prioritize
+                                                                     calculated using formula  = 2π/NQ . The phase difference
+connecting to the nearest satellite to achieve more stable and
+                                                                     between orbital planes is adjusted by the phase factor F ∈
+efficient data transmission. This flexible access method ensures
+                                                                     {0, 1, . . . , NP − 1} of the Walker constellation. This ensures
+seamless data relay within different satellite coverage areas
+                                                                     that satellites in different orbital planes are staggered along
+and improves the overall network’s transmission efficiency and
+                                                                     their orbits to optimize Earth surface coverage. The phase
+robustness.
+                                                                     difference between adjacent satellites in neighboring orbital
+   Specifically, users can utilize satellite–ground links and
+                                                                     planes is denoted as ωf = 2π F/N. Each satellite establishes
+ISLs for long-distance data transmission. For example, User
+                                                                     permanent ISLs with four neighboring satellites, including two
+1 can send data packets to s0,0 within its line of sight, which
+                                                                     intraplane links and two interplane links [31].
+are then forwarded through four satellites and three ISLs
+to s2,1 , ultimately reaching User 5. Meanwhile, User 2 can
+directly connect to a satellite via a smartphone, enhancing the      B. Time-Varying Network Topology Modeling for LEO
+convenience of data transmission. Additionally, Users 3 and 4        Satellites
+are within the range of a satellite ground station, which is in        In satellite communication networks, the relationships
+the line of sight of Satellites s1,0 and s2,0 , allowing users to    between a large number of nodes form a complex network
+easily access the nearest satellite through the ground station.      topology. We abstract the network into a time-sequenced,
+   Satellites can operate along circular or elliptical orbits.       weighted undirected graph, where the nodes represent individ-
+Considering the need for consistent coverage in satellite            ual satellites in different orbital planes, and the edges represent
+networks, communication satellites typically adopt circular          ISLs established through laser communication. Together, these
+orbits. Satellite networks based on circular orbits generally        components constitute the topology of the LEO satellite
+37944                                                                  IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+                                                                          Thanks to the periodicity and predictability of satellite
+                                                                       networks, the following content analyzes and models the LEO
+                                                                       satellite network within a single orbital period T = [t0 , tM ].
+                                                                       The topology of the satellite network during one period can
+                                                                       be divided into a series of snapshots. The set of snapshot
+                                                                       time intervals is denoted as T = {τ1 , τ2 , . . . , τk , . . . , τM },
+                                                                       where τk = [tk−1 , tk ]. The satellite network is represented as
+                                                                       G = (A, C, S, T), and the corresponding static subtopologies
+                                                                       within a single period are expressed as {G1 , G2 , . . . , GM }. The
+                                                                       topology snapshot at time tk is denoted as Gk = {Ak , Ck , Sk },
+                                                                       where A = {A1 , A2 , . . . , AM } represents the adjacency matrix,
+                                                                       C = {C1 , C2 , . . . , CM } denotes the set of edge capacities, and
+Fig. 3.   Spatiotemporal extended graph for satellite network.         S = {S1 , S2 , . . . , SN } is the set of satellites. By considering the
+                                                                       connections between snapshot graphs at adjacent time steps, a
+                                                                       time-space extended graph G is obtained. This extended graph
+network. Both the edge relationships and the states of the             has M + 1 layers, each containing N satellites. Therefore, the
+nodes in the satellite network change over time. To con-               time-space extended graph contains a total of N(M + 1) nodes
+struct the time-varying topology model of the LEO satellite                                 ⎛ t                          ⎞
+network, we adopt a time-space extended graph model based                                     a11 at12        . . . at1N
+on temporal snapshots. This model integrates the dynamic                                    ⎜ at at           · · · at2N ⎟
+                                                                                            ⎜ 21 22                      ⎟
+                                                                                         A =⎜ .
+                                                                                          t
+                                                                                                    ..        ..      .. ⎟                 (1)
+characteristics of ISLs and satellite nodes into a unified                                  ⎝ ..     .            . . ⎠
+topology graph.
+                                                                                             atN1 atN2        · · · atNN
+   The time-space extended graph intuitively illustrates the
+connectivity and all possible routing paths between any two
+                                                                       where atij represents the state of the ISL between nodes i and
+satellites over a given time period. If the topology is rep-
+                                                                       j at time t
+resented only by a current-time snapshot, the network only
+considers the spatial structure. In cases of network attacks                                   
+                                                                                                1 SNRtij ≥ SNRχ , lijt > 0
+or failures, suitable routing paths between nodes may not be                          atij =                                               (2)
+                                                                                                 0 SNRtij < SNRχ , lijt ≤ 0
+found. The time-space extended graph addresses this limita-
+tion by extending the topology into the temporal dimension,
+                                                                       where SNRtij is the SNR of the link between nodes i and
+combining different spatial structures at different times. Unlike
+                                                                       j at time t, lijt represents the ISL duration, and SNRχ is
+defining ISL states in snapshot graphs as simply “open” or
+                                                                       the SNR threshold. A link between nodes is considered to
+“closed,” this model assigns attributes and quality metrics to
+                                                                       exist if the SNR is no less than the specified threshold
+each link. These metrics dynamically map the state changes
+                                                                       and the link duration is greater than 0, otherwise, the link
+of ISLs at different times, influencing the path selection for
+                                                                       is deemed unestablished. This article assumes that an ISL
+data packet routing. As shown in Fig. 3, when satellite S1
+                                                                       exists between nodes only if the SNR is not lower than a
+transmits a data packet to the destination satellite S4 , there
+                                                                       predefined threshold and the link duration is greater than zero;
+are two available paths (marked in red and green). The
+                                                                       otherwise, the link is considered unavailable. Although low-
+red path involves caching the packet at S1 during time τ1 ,
+                                                                       SNR links can be physically established, they exhibit poor
+followed by a direct link transmission to S4 at τ2 . Here,
+                                                                       stability and low communication efficiency, which may lead
+dashed lines represent caching, while solid lines represent
+                                                                       to a high BER and severe transmission delays. Therefore,
+transmission. The green path represents the process where
+                                                                       during data transmission, this study considers only links with
+the data packet is transmitted to S2 during time interval τ1 ,
+                                                                       an SNR above the threshold to prevent situations where
+then transmitted to S3 during τ2 , and finally delivered to
+                                                                       a link is treated as available in the network topology but
+the destination satellite S4 during τ3 . This demonstrates a
+                                                                       is practically incapable of reliable data transmission. This
+multihop transmission strategy based on the availability of
+                                                                       approach reduces errors in network resilience assessment,
+intersatellite links at different time intervals. It can be observed
+                                                                       improves the reliability of resilience evaluation, and ensures
+that the red path results in lower latency, allowing the data
+                                                                       the effectiveness of optimization strategies. At time t, the
+packet to reach the destination node more quickly, highlighting
+                                                                       capacity matrix of all edges in the network is represented as Ct
+the advantages of the spatiotemporal extended graph. The
+presence of the spatiotemporal extended graph enables satellite                                ⎛ t                       ⎞
+                                                                                                c11 ct12      . . . ct1n
+routing to go beyond selecting the optimal path solely based                                   ⎜ct ct         · · · ct2n ⎟
+                                                                                               ⎜ 21 22                   ⎟
+on the current moment. Instead, it considers the evolution of                             Ct = ⎜ .     ..     ..      .. ⎟                 (3)
+the network topology and link attributes over a future time                                    ⎝ ..     .         . . ⎠
+horizon, integrating information from multiple time instances                                   ctn1 ctn2     · · · ctnn
+to dynamically determine the optimal routing strategy. This
+enhances the service capability and reliability of the satellite       for any ISL atij = 1, condition ctij ≥ 0 is satisfied; otherwise,
+network.                                                               condition ctij = 0 applies.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                                               37945
+
+
+
+C. Communication Model for LEO Satellite Networks                         Rayleigh distribution [34], the probability density function of
+   As described in Section III-A, the service scenarios of                θate is given by
+LEO satellite networks indicate that the evaluation of system                                         θate               θate
+                                                                                                                          2
+resilience for such networks cannot rely solely on traditional               fθate (θate ) =                 exp −                                         . (6)
+graph theory analysis. It is essential to consider specific
+                                                                                                   2 ω2 + ω2
+                                                                                                 γtur V    H
+                                                                                                                      2 ω2 + ω2
+                                                                                                                   2γtur  V   H
+communication scenarios to accurately assess the system’s                   The probability density function of lij is expressed as
+performance. This section introduces several key metrics
+involved in the resilience evaluation framework proposed in                                            ω02
+                                                                          fl (lij (t)) =       2 ω2 + ω2 l (t)
+this article.                                                                               8γtur V    H ij
+   1) Signal-to-Noise Ratio: In the wireless transmission of                                                      ω02                   π ω02 Lij (t)lij (t)
+data packets, the SNR determines the maximum information                                    × exp −         2 ω2 + ω2
+                                                                                                                                   ln                             .
+transmission rate of a link, ensuring reliable transmission.                                             8γtur V    H
+                                                                                                                                                2
+When the SNR at the receiving satellite falls below the                                                                                                         (7)
+reception threshold, the data packet transmission becomes
+                                                                            At any time t, the SNR of the ISL between Si and Sj can
+prone to interruption, and the quality of the ISL transmission
+                                                                          be expressed as
+cannot be guaranteed. In laser ISLs, the free-space propagation
+                                                                                                         
+loss of the signal is the primary factor affecting the SNR. The                                   lij (t)2 L−ε (t)Pt
+                                                                                                              ij
+signal is transmitted via laser pulses and propagates through                             SNRij =
+                                                                                               t
+                                                                                                                       .        (8)
+                                                                                                            N0
+a free-space channel. At the receiving satellite, the received
+signal experiences intensity fluctuations due to misalignment                Therefore, the probability density function of |lij (t)|2 is
+and noise interference. The signal transmission process can be            given by
+modeled as [32]
+                                                                                                                             ω02
+                                                                                    f|l (t)|2 (lij (t)) =
+                                 Pt Lij−ε lij Xi + Nij
+                                                                                                                 2 ω2 + ω2 l2 (t)
+                     Yij =                                         (4)                 ij                    16γtur V    H ij
+                                                                                                                                         ω02
+where Xi is the transmission intensity, lij is the link loss                                                   × exp −            2 ω2 + ω2
+factor, Yij is the final received signal, and Nij represents                                                                   8γtur V    H
+additive Gaussian white noise independent of the signal, with                                                           π ω02 Lij (t)lij (t)
+a variance of N0 = σn2 . Additionally, Pt is the transmission                                                   × ln                                            (9)
+                                                                                                                                2
+power, Lij is the distance between Satellite i and Satellite j, and
+ε is the path loss exponent. It can be seen that the statistical          when the SNR falls below the given threshold SNRχ , trans-
+characteristics of laser transmission between satellites are              mission interruptions may occur during the routing process,
+reflected in the link loss factor lij . In free-space links, the losses   affecting the quality of the ISL. The interruption probability
+in laser ISLs include geometric losses caused by tracking                 of data packets between Si and Sj can be derived as
+errors and path losses due to long-distance transmission. When
+the tracking error angle is θate and the Gaussian beam has a                                pij (t) = Pr {SNRtij < SNRχ }
+                                                                                                                                           
+beam divergence half-width of ω0 , the link loss factor lij can                                                2     SNRχ N0 Lij (t)
+                                                                                                               
+                                                                                                    = Pr lij (t) <
+be expressed as                                                                                                                  Pt
+                                                                                                       +∞
+                                                      2
+                                 2                  2θate                                           = SNRχ N L (t) f|l (τ )|2 (lij (τ )) dτ.                   (10)
+               lij (t) =                    exp −         .        (5)                                         0 ij     ij
+                           π ω02 Lij2 (t)            ω02                                                     Pt
+
+                                                                             2) Data Arrival and Service Process: During operation,
+   In satellite laser ISLs, the pointing error angle [33] θate            satellites continuously receive data from users and other
+primarily accounts for misalignment caused by the high-speed              satellites. The amount of user data received depends on the
+motion of satellites. The pointing error angle θate is influenced         characteristics, area, and duration of the regions covered by
+by the azimuth angle θH and the elevation angle θV , which are            the satellite. The data relay process is influenced by the routing
+assumed to be independent Gaussian distributions. The overall             algorithm and the source and destination satellites of the
+pointing error is given by θi = θV2 + θH2 . The elevation angle           data packets. In this study, the Earth is divided into different
+deviation σV and the azimuth angle deviation σH are considered            regions, where the user density within each region determines
+symmetric and independently identically distributed, such that            the density of uploaded data. The amount of data received
+σV = σH = σ . Taking into account the high dynamism of                    and relayed by a satellite varies over time due to changes in
+satellites, the deviations are modeled as σV = ωV γtur and σH =           service areas and service durations. LEO satellite networks
+ωH γtur , where ωV represents the relative velocity component in          are typical communication networks. Considering that users
+the elevation direction, and ωH represents the relative velocity          exhibit diverse communication behaviors and demands, data
+component in the azimuth direction, where γtur represents                 transmission between them is noninterfering. Continuous user
+the satellite vibration coefficient. The elevation and azimuth            data requests to satellites within the line of sight are inde-
+angles follow normal distributions: θV ∼ (0, ωV γtur ) and θH ∼           pendent, and the corresponding time series is stationary.
+(0, ωH γtur ). Since the pointing error angle model follows a             Therefore, the probability of user data arriving at the satellite
+37946                                                                 IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+can be modeled as a Poisson process [35]. For a time period           Sk can process within t is related to the unprocessed data
+t, the total number of data packets arriving at satellite            packets in its buffer. The calculation formula is
+Sk ∈ S from ground users follows a Poisson process with a                                                   τ max
+parameter λu . The probability of data packet arrivals can be                              Sk (t) = Feff (dk )PS
+                                                                                          PC                                          (16)
+calculated as                                                         where Feff represents the actual processing efficiency function
+                                               k −(λu t)             of the satellite, dkτ denotes the unprocessed data stored in
+                                (λu t) e
+             P(Nu (t) = k) =                   .          (11)       the buffer, and Pmax
+                                                                                         S    refers to the maximum computational
+                                       k!                             capacity of the satellite. The actual computational efficiency
+   The average data arrival rate from ground user u to satellite      function is
+Sk is λu , and Nu (t) is the number of data packets arriving                               ⎧
+                                                                                            ⎪
+                                                                                            ⎨1           dkτ ≤ ρCSB
+within the time interval t. The amount of data received by                                        dkτ −ρCSB
+satellite Sk from ground users is calculated as                                  Feff (dkτ ) =                 ρCSB < dkτ ≤ CSB       (17)
+                                                                                                 ⎪ (1−ρ)CSB
+                                                                                                 ⎩
+                                                                                                    0         dkτ > CSB
+                DRSk (t) =         Nu (t) · s            (12)
+                            u∈ZSk (t)
+                                                                      where ρ is the congestion coefficient, representing the dif-
+                                                                      ficulty for a satellite to reach congestion. A larger ρ value
+where ZSk (t) represents the area served by satellite Sk             indicates that the satellite is less likely to experience conges-
+during the time interval t, and each data packet has a size          tion due to excessive buffered data. When dkτ ≤ ρCSB , the
+of s. Additionally, satellite Sk needs to relay data from other       satellite operates normally and can function at its maximum
+                                                                                                                               τ
+                                                                      computational capacity Pmax   S . When ρCS < dk ≤ CS ,
+satellites, calculated as                                                                                             B                  B
+                                                                    although the satellite can still receive and process data in
+                DFSk (t) =            ISt ,Sd (Sk )       (13)       this state, its actual processing capability decreases due to
+                           St ∈S\{Sk } Sd ∈S                          buffer management tasks. We assume that the degradation in
+where St is the source satellite, Sd is the destination satellite,    satellite processing capability is linearly negatively correlated
+and ISt ,Sd (Sk ) represents the data transmitted from St to Sd via   with the degree of congestion. When dkτ > CSB , the amount of
+a relay path. The relay path depends on the specific routing          unprocessed data from the previous time period exceeds the
+algorithm. The total data volume that satellite Sk needs to           satellite’s buffer capacity, causing the satellite to transition into
+handle within t is calculated as                                     an overloaded state. Specific operations are required to restore
+                                                                      the satellite to a standard state, the specific details regarding
+         DTSk (t) = DRSk (t) + DFSk (t) + DISk (t )      (14)    satellite state transitions will be elaborated in Section V.
+                                                                         The buffer capacity of a satellite is typically related to
+where t is the previous time interval before t, and DISk (t )
+                                                                      the volume of data from densely populated areas. Given that
+represents the unprocessed data stored in the buffer from
+                                                                      data throughput in these regions significantly exceeds the
+the previous time interval. For simplicity, we denote this
+                                                                      average level, satellites must have sufficiently large buffers
+quantity as dkτ in the following discussion. dkτ = DTSk (t ) −
+                                                      τ
+                                                                      to ensure smooth operation throughout their lifespan. Most
+t PC                           C     
+      Sk (t ), if DSk (t ) ≤ t PSk (t ), then dk = 0, where
+                    T
+                                                                      global Internet users are concentrated between north latitude
+         
+PCSk (t ) represents the actual data that satellite Sk can process   0◦ and 50◦ . Therefore, the maximum data received in one
+within the time interval t , which is specifically defined in       period by all satellites passing through the latitude range 0◦ –
+Section III-C3.                                                       ϕ  is used as the baseline for buffer capacity, where ϕ  =
+   3) Processing Capability and Buffer Capacity: In modern            min(α, 50◦ ) is the highest latitude the satellite can actually
+satellite communication and remote sensing, the processing            reach. The buffer capacity CSB of the satellite is calculated as
+capability and buffer capacity of a satellite are critical for its                                              
+                                                                                                   ϕ            ϕ
+efficient operation and data transmission. Processing capability           CSB = γ max DRSk t0 + DFSk t0                   ∀Sk ∈ S (18)
+determines the satellite’s ability to process data in real time,
+                                                                      where γ > 0 is the capacity factor, describing the varying
+while buffer capacity affects data storage and transmission sta-                                                         ϕ
+                                                                      buffer resources available to the satellite, and t0 is the time
+bility under high loads. Satellites within the same constellation
+                                                                      the satellite spends passing through the latitude range 0◦ –ϕ 
+are typically designed with uniform maximum computational
+                                                                      north.
+capabilities and buffer capacities. Assuming the maximum
+computational capability of a satellite is related to the amount
+of user data it needs to process within one period [36], the          IV. T IME -VARYING R ESILIENCE M EASUREMENT M ODEL
+                                                                                  FOR LEO S ATELLITE N ETWORKS
+maximum computational capability Pmax    S    is calculated as
+                                                                         A satellite communication system can be defined as a set of
+                               DRS (T) + DFS (T)                     elements and their interactions, where these elements generate
+            Pmax
+             S   = (1 + β)              k             k
+                                                              (15)
+                                            NP NQ T                   communication demands within a given area and provide
+                             Sk ∈S
+                                                                      corresponding communication services to meet these demands.
+where β > 0 is the computational capability factor, used              Each satellite is equipped with communication, sensing, and
+to describe satellites equipped with processors of varying            computing capabilities, functioning as an intelligent node. The
+processing capabilities. Considering the limited computational        entire network is constructed as a system with a distributed
+capacity of satellites, the actual amount of data that satellite      architecture.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                   37947
+
+
+
+   To effectively quantify the resilience of LEO satellite              computational tasks, such as data preprocessing, edge com-
+communication networks, we begin by addressing failure                  puting, and AI inference. Therefore, incorporating computing
+factors closely related to resilience. Network failures are             power into the evaluation method is essential. However, it is
+considered to be primarily caused by two factors: 1) satellite          important to note that satellite nodes with the same computing
+failures due to network attacks and 2) malfunctions result-             power may have different functional roles depending on their
+ing from space environmental factors and energy depletion.              network positions. Nodes in more critical positions often
+Space information systems play a crucial role in modern                 handle a higher volume of computational tasks, meaning
+warfare, and achieving space superiority is a prerequisite              that the same computing power can have a greater impact
+for victory in information-based warfare. Satellites, as core           depending on the node’s location. Thus, node functionality
+elements of space information systems, have become key                  cannot be determined solely by computing power; it must
+targets of network attacks [37]. Based on this context, this            also consider the node’s positional criticality in the network
+study focuses on satellite failures caused by strategic network         topology. To achieve this, total link weight value and K-shell
+attacks and explores resilience from the perspective of network         value are combined to assess positional criticality. The K-shell
+heterogeneity.                                                          value represents a node’s structural position in the network
+   The concept of entropy was originally introduced by Rudolf           topology; a higher K-shell value indicates that the node is in
+Clausius in 1865 to describe the disorder in the energy dis-            a core area of the network, playing a crucial role in network
+tribution of thermodynamic systems [38]. Similarly, network             connectivity and stability. However, K-shell analysis relies
+structural entropy borrows the concept of thermodynamic                 only on the topological structure and does not consider link
+entropy to describe the uncertainty in information distribution         quality, which may lead to an underestimation of some critical
+within a network, thereby assessing the quality of the network          communication nodes. On the other hand, total link weight
+topology. Network structural entropy reflects the topological           quantifies the sum of all connection qualities for a node,
+characteristics and survivability of a network from the per-            reflecting its communication capacity and data flow handling
+spective of heterogeneity. Generally, networks with higher              capability. However, this metric does not account for a node’s
+heterogeneity contain a small number of high-functionality              position in the network topology, which may overestimate the
+nodes, and the failure of these nodes during malicious attacks          significance of nodes with high-quality links that are located
+may result in significant performance degradation, leading              at the network’s periphery. Therefore, this method combines
+to lower survivability. Conversely, homogeneous networks                both K-shell value and total link weight to more accurately
+indicate decentralized structures where nodes have similar              evaluate node functionality, effectively identifying key nodes
+functions, showing higher survivability against malicious               that are both located in core areas and possess high-quality
+attacks. Inspired by this, the resilience of LEO satellite              links.
+communication networks is characterized in this article based              By combining these two methods, the importance of nodes
+on time-varying network node evaluation metrics and entropy             in the network can be comprehensively evaluated at any
+theory.                                                                 given time, providing a critical foundation for the resilience
+   The importance of a node in the network is not only related          assessment of LEO satellite networks. Define fkt as the
+to its inherent attributes but also closely tied to the attributes of   absolute flow betweenness of network node k at time t, based
+its connected edges. Therefore, node importance is evaluated            on ISL quality. This metric reflects the importance of the
+from two aspects.                                                       node in the network structure by measuring the change in
+   1) Absolute Flow Betweenness Measurement Method Based                network flow when the node is removed or its transmission is
+on Link Quality: Inspired by the concept of network flow, this          interrupted
+article proposes an absolute flow betweenness measurement                                                     
+method based on ISL quality. Absolute flow betweenness [39]                     fkt =           Wi,j − ∗k Wi,j
+                                                                                                k t          t
+
+evaluates a node’s bridging capability in network propagation                         (i,j∈Sk )
+by considering the actual flow of traffic within the network.                  Sk = {(i, j) : 1 ≤ i ≤ N; 1 ≤ j ≤ N; i = j = k}    (19)
+This metric reflects the influence of a node on network
+information dissemination, thereby revealing the structural             where W t represents the maximum flow matrix of all node
+characteristics and global importance of the node within the            pairs in the network at time t. And k W t represents the matrix
+entire satellite network.                                               obtained by removing the kth row and kth column from
+   2) Node Function Measurement Method Based on Satellite               W t , ∗k W t represents the recalculated maximum flow matrix
+Computing Power and Positional Criticality: The node func-              after removing the kth row and kth column from the original
+tion measurement method is designed with computing power                network matrix. The maximum flow matrix is solved based
+as the core factor, while also incorporating K-shell [40] value         on the edge capacity set. We consider the edge capacity to be
+and total link weight value to assess the positional criticality        related to link quality, which is analyzed and measured from
+of a node. Unlike traditional methods that consider only                the SNR and bandwidth of the satellite node pairs. The edge
+the attributes of neighboring nodes and links, this approach            capacity varies with time and is defined as follows:
+extends the evaluation to nodes and links within two hops,                               ctij = atij Btij log2 (1 + SNRtij )       (20)
+ensuring a more accurate assessment of each node’s functional
+significance. Specifically, in future satellite networks, nodes         where the SNRtij represents the SNR of the link between nodes
+will not only handle data transmission but also execute                 i and j, and Btij denotes the link bandwidth.
+37948                                                                  IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+   Here, we let Ukt represent the functional measure of node           importance of node k in the network structure at time t can
+k in the network at time t, based on the computational                 be defined as
+capability and positional criticality of the satellite. It considers                       ∗V t         ψ1 fkt + ψ2 Ukt
+                                                                                             k
+all relevant satellites within a two-hop range of the target                    Vkt = N           = N                                   (25)
+                                                                                               ∗ t
+                                                                                                      n=1 ψ1 fn + ψ2 Un
+                                                                                                                 t       t
+satellite Sk . The specific definition is as follows:                                     n=1 Vn
+
+                                                                       to avoid the formula becoming undefined when S = φ and
+                             1  t
+                      Ukt =  t    gkm                        (21)    A = φ, a  term is introduced, satisfying  ∼ O(1/N 2 ),
+                             
+                              k   t
+                                  m∈k                                 N > 1.
+                                                                          Additionally, we assume that the absolute flow measure
+where kt represents the set of neighboring nodes of satellite         of the edges and the functional measure of the satellites are
+node Sk at time t, gtkm = min{QtSm , QtSk } denotes the smaller        equally important in determining the importance of nodes in
+value of the functional metrics between nodes Sk and Sm in the         the network, ψ1 /ψ2 = 1. Therefore
+snapshot graph at time t. QtSk describes the functional metrics                                                       
+                                                                                                       k W t − ∗k W t      + Ukt + 
+of nodes, which can be expressed as                                                      (i,j∈  S )      i,j       i,j
+                                                                           Vkt =        k                                          . (26)
+                                                                                  N                       n W t − ∗n W t +  + U t
+               QtSk = KSt k · PC                                                              (i,j∈S )
+                               Sk (t) ·   wtSm Sk         (22)                     n=1              n         i,j         i,j        k
+
+                                     Sm ∈St                             The time-varying network robustness entropy is defined as
+                                            k
+                                                                                                          t
+                                                                                                        
+                                                                                                        N
+where KSt k is the k-shell value of node k at time t, PC     Sk (t)                         Entt = −          Vkt log Vkt .               (27)
+represents the computational capability of the node, while
+                                                                                                        k=1
+wtSm Sk denotes the weight of the ISL between nodes
+                                                   Sk and Sm .
+The total link weight of node Sk is given by Sm ∈ t wtSm Sk .            We argue that in communication networks, even if the
+                                                         Sk
+We assume that the ISL weight is influenced by both the link           robustness entropy of the network is the same, the overall
+disruption probability and node computing power. When eval-            resilience performance of the network may vary significantly.
+uating link quality, the SNR-based link disruption probability         This is because entropy only measures the heterogeneity of the
+is an effective measure of satellite link stability. However, the      network and does not account for the overall service capacity
+computing power of the nodes at both ends of a link also               of the network. For example, when only a few satellites are
+plays a significant role—especially in LEO satellite networks          operational, the robustness entropy may be the same as when
+where computing and communication are deeply integrated.               a large number of satellites are functioning normally, but
+In such a scenario, the computing power of a node determines           the ground service capability differs greatly. Therefore, we
+its capability to efficiently process and forward data, meaning        introduce the concept of network service capacity, defined as
+that relying solely on SNR could lead to misinterpretation of          the percentage of operational satellites, to more accurately
+low-computing-power nodes as critical hubs of high-quality             evaluate the service effectiveness and resilience of the network.
+links. For example, even if a link has a high SNR, it may still        The time-varying network resilience metric is defined as
+become a bottleneck if the satellites at both ends lack sufficient                               NOt Entt
+computing resources, ultimately affecting overall data flow                               Ret =
+                                                                                                 N t log N t
+stability and processing efficiency. Therefore, link quality                                           N t
+is determined not only by signal transmission capabilities                                         NOt         V t logV t
+                                                                                               = − t k=1 k t k
+but also by whether the nodes involved possess sufficient                                           N        log N
+computing resources to support task execution. The specific                                                                               (28)
+definitions are as follows:
+                                                                       where Gt represents the snapshot subgraph observed at time
+        wtSm Sk = (1 − pmk (t))ωS                                      t, Gt ∈ {G1 , G2 , . . . , GM }, N t is the number of nodes in the
+                                                  ωF               graph Gt at time t, and NOt is the number of nodes in Gt that
+                   × Feff DISk (t) + Feff DISm (t)     (23)          are in an operational state.
+
+where pmk (t) represents the interruption probability influenced       V. R ESILIENCE R ECOVERY S TRATEGY O PTIMIZATION FOR
+by the link’s SNR, and Feff is the actual computational                       L OW-E ARTH O RBIT S ATELLITE N ETWORKS
+efficiency of the node, ωS is the weight assigned to the SNR,
+                                                                       A. Satellite Operational State Transition Process
+ωF is the weight assigned to the computational capability, and
+ωS + ωF = 1.                                                              We classify the operational states of satellites into opera-
+   The importance of node k in the network is defined as               tional and faulty states. The operational state is further divided
+                                                                       into standard and congested states, while the faulty state
+                     ∗ t
+                      Vk = ψ1 fkt + ψ2 Ukt                    (24)    is subdivided into overloaded and completely failed states.
+                                                                       This classification aims to more accurately characterize the
+where ψ1 and ψ2 represent the weights of the absolute flow             operational characteristics of satellites and provide a basis
+measure and the functional measure of the node, respectively,          for optimizing network resilience. The satellite state transition
+and ψ1 + ψ2 = 1, 0 ≤ ψ1 , ψ2 ≤ 1. Furthermore, the relative            diagram is shown in Fig. 4.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                   37949
+
+
+
+                                                                      communication system model, the system can obtain real-time
+                                                                      state information of satellite nodes and attribute data of ISLs.
+                                                                      When the network is under attack, the system can quickly
+                                                                      leverage this data to dynamically adopt optimized recovery
+                                                                      strategies. During each complete cycle, the system evaluates
+                                                                      the network state at different time points and selects the
+                                                                      optimal ISLs as recovery links to maximize network resilience
+                                                                      throughout the cycle.
+                                                                         Based on the communication model and resilience charac-
+                                                                      terization model of LEO satellite networks, this article models
+                                                                      the network resilience recovery problem as a multiattribute
+                                                                      decision-making problem
+
+                                                                                    max            Re
+                                                                               At ,Nu ,I,ISLtopt
+Fig. 4.   Satellite state transition.                                                              ⎧
+                                                                                                   ⎪
+                                                                                                   ⎪ C1 : Reopt > Redam
+                                                                                                   ⎪
+                                                                                                   ⎪ C2 : conopt At = 1
+   At the initial time, satellites are in a standard state,                                        ⎪
+                                                                                                   ⎪
+                                                                                                   ⎪
+                                                                                                   ⎪ C3 : DegreeS At ≤ 4
+DISk (t) ≤ ρCSB , efficiently performing data processing and                                      ⎪
+                                                                                                   ⎪
+                                                                                                   ⎪
+                                                                                                   ⎨ C4 : DI t (Nu , I) ≤ ρCB
+transmission. However, due to uncontrollable factors, such as                                               Sopt           S
+                                                                                             st.                                   (29)
+equipment failures, collisions with space debris, or cyberat-                                      ⎪
+                                                                                                   ⎪ C5 : Td (ISLtopt ) ≥ Td∗
+                                                                                                   ⎪
+                                                                                                   ⎪
+tacks, some satellites may directly enter a completely failed                                      ⎪
+                                                                                                   ⎪ C6 : θijt < θmax
+                                                                                                   ⎪
+                                                                                                   ⎪
+state, permanently exiting the network. When a satellite node                                      ⎪
+                                                                                                   ⎪ C7 : Dist(ISLtopt ) ≤ Distχ
+                                                                                                   ⎪
+                                                                                                   ⎩
+transitions into a faulty state, it not only alters the routing                                      C8 : SNR(ISLtopt ) > SNRχ
+paths of certain data packets but also shifts the users originally
+served by the satellite to other satellites within its coverage
+                                                                      where Redam represents the resilience of the damaged network,
+area. As nearby satellites take on the additional data traffic
+                                                                      Reopt represents the resilience of the optimized network, At is
+from these users, their data load increases significantly. If these
+                                                                      the adjacency matrix, Nu is the number of packets reached,
+satellites lack sufficient processing power and buffer capacity
+                                                                      I is the routing relay data volume, and ISLtopt represents
+to handle the surge in load, the number of data packets in
+                                                                      the optimized ISL. Constraint C1 indicates that the resilience
+their buffer will continue to accumulate, ultimately causing the
+                                                                      of the optimized network must be greater than that of the
+satellites to enter a congested state, ρCSB < DISk (t) ≤ CSB . In
+                                                                      damaged network, in order to ensure the effectiveness of the
+the congested state, satellites can still receive and process data,
+                                                                      recovery strategy. Constraint C2 ensures that the optimized
+but additional computational resources are required for buffer
+                                                                      network is fully connected. Constraint C3 specifies that the
+management. This competition for resources significantly
+                                                                      number of edges per satellite should not exceed 4. Constraint
+reduces the satellites’ processing efficiency, potentially leading
+                                                                      C4 states that the nodes at both ends of the newly added
+them into a more severe overloaded state, DISk (t) > CSB .
+                                                                      ISL should be in a standard operational state. Constraint C5
+The overloaded state is a recoverable temporary failure where
+                                                                      indicates that the duration of the optimized edge link should
+satellites suspend services but can re-enter normal operation
+                                                                      not be less than the duration threshold Td∗ , to avoid frequent
+after load adjustments. The recovery process of satellites
+                                                                      switching. Constraint C6 mandates that the pointing angle
+from the overloaded state is referred to as self-healing action
+                                                                      required for establishing a laser communication link must
+(SHA). Through system recovery mechanisms, load pressure is
+                                                                      be smaller than the maximum deflection angle θmax , where
+gradually alleviated, allowing the satellites to return to normal
+                                                                      θmax represents the maximum range within which the laser
+operation after a period.
+                                                                      terminal can adjust relative to the satellite’s body attitude
+   Specifically, the execution of the SHA mechanism includes
+                                                                      in the platform coordinate system. Constraints C7 and C8
+the following steps. First, the satellite will temporarily shut
+                                                                      indicate that the distance of the new ISL must be less than the
+down its data reception function to avoid continuous data
+                                                                      maximum link distance Distχ , and the link’s SNR should not
+packet loss and stop receiving transmission data from ground
+                                                                      be lower than the threshold SNRχ .
+users and other satellites. During this process, the satellite
+                                                                         The objective function Re is influenced by multiple non-
+will concentrate resources on processing the data stored in
+                                                                      linear factors, such as the link’s SNR, distance, duration, and
+the buffer and, according to the routing strategy, directionally
+                                                                      so on. These attributes are typically coupled in a complex
+forward some data packets to other satellites to avoid further
+                                                                      nonlinear manner within the objective function. At the same
+losses caused by data accumulation. This process demon-
+                                                                      time, several terms in the constraints exhibit nonconvex char-
+strates the adaptability of satellite in dynamic and complex
+                                                                      acteristics. For example, the constraints on minimum duration
+environments.
+                                                                      (C5), maximum link distance (C6), and SNR threshold (C7)
+                                                                      introduce nonlinear constraints. The link duration depends
+B. Optimization Problem Formulation                                   on the dynamic orbital characteristics of the satellites, while
+  This section focuses on enhancing the resilience recovery           the link distance is closely related to the 3-D geometric
+capability of LEO satellite networks after failures. Through the      relationship between satellites. The link’s SNR is influenced
+37950                                                                IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+by the interaction of complex variables, such as distance, path         BLAS-MC exploits these “degree gaps” caused by failures:
+loss, and power.                                                     it only adds redundant links when both endpoints of a bottle-
+   Furthermore, the decision-making process of this problem          neck link currently have degrees less than 4, allowing two idle
+involves a tradeoff among multiple attributes, thus exhibiting       LCTs to directly establish a connection without dismantling
+the characteristics of a multiattribute decision optimization        any existing links. If either endpoint already maintains four
+problem. During the optimization process, dynamic balancing          links, the algorithm skips that bottleneck and proceeds to
+is required among multiple attributes, such as node status,          the next candidate, thereby avoiding temporary disconnection
+SNR, link distance, and duration. There are significant interde-     due to “disconnect-to-reconnect” operations. As orbits evolve
+pendencies and potential conflicts among these attributes. For       and self-healing mechanisms activate, failed links may recover
+example, reducing the link distance may improve the SNR,             or be replaced, and the distribution of idle LCTs changes
+but it might limit the flexibility of node selection. On the         accordingly. BLAS-MC reevaluates the topology at each time
+other hand, increasing the link duration might enhance network       step and continues adding redundancy when conditions per-
+stability but could also increase the link load.                     mit, thereby continuously improving network resilience under
+   In conclusion, this problem is a nonconvex optimization           dynamic failure conditions.
+problem with typical multiattribute decision problem char-              2) Global Optimization Strategy Based on Potential
+acteristics. Traditional optimization methods are difficult to       Intersatellite Link Quality Evaluation: The global
+apply, so heuristic or metaheuristic algorithms are considered.      optimization strategy based on potential intersatellite link
+These methods, with their efficient global search capabil-           quality evaluation (GOS-PISLQE) aims to optimize the
+ities, can explore the solution space and achieve optimal            overall load distribution and routing efficiency of the network
+recovery of network resilience under multiple constraint             by introducing new intersatellite links. This strategy filters
+conditions.                                                          potential new links based on three key physical conditions.
+                                                                     First, the distance of the new intersatellite link must be less
+                                                                     than the maximum allowable link length. Second, the SNR
+C. Optimization Problem Solving
+                                                                     of the link must exceed a predefined threshold. In addition,
+   To enhance the resilience recovery capability of LEO              the connection duration of the optimized link must exceed
+satellite networks under failure conditions, this article proposes   a minimum duration threshold to avoid frequent switching
+a bottleneck identification and global optimization strategy.        and ensure long-term link stability. Finally, the strategy must
+This strategy effectively identifies bottleneck links in the         satisfy the pointing constraints of LCTs, ensuring that the
+network by introducing the coordinated optimization of two           satellite’s LCTs can physically align and maintain the link
+edge addition strategies, and optimizes the network’s load           successfully. After these screening criteria are satisfied, further
+balancing and transmission efficiency at the global level. The       performance evaluation is carried out on the selected potential
+following sections will detail each edge addition strategy and       intersatellite links (P-ISLs) to determine the optimal links for
+its application in the overall optimization process.                 network resilience optimization.
+   1) Bottleneck Link Addition Strategy Based on Minimum                To assess the impact of the potential ISLs, the strategy
+Cut: The bottleneck link addition strategy based on minimum          introduces a comprehensive scoring mechanism, mainly mea-
+cut (BLAS-MC) first applies the minimum cut algorithm [41]           suring the impact of link changes on the network through the
+on the time-varying topology to identify bottleneck links            variance of load and changes in hop count before and after the
+that carry the majority of end-to-end traffic. These links           introduction of the new link. Specifically, the core elements of
+typically bear heavy traffic and connect critical nodes, and         this strategy include the following.
+especially under high network load or fault conditions, they            1) Change in Load Variance: After the introduction of
+are likely to become weak points that affect overall network                the new link, the reduction in the global network load
+performance. BLAS-MC improves connectivity and resilience                   variance σL2 is used to assess the improvement in
+by redundantly adding links at these identified bottlenecks to              load balancing. A decrease in variance means that the
+increase the cut capacity.                                                  load distribution has become more uniform, effectively
+   The feasibility of this strategy is constrained by onboard               preventing high-load nodes in the network from becom-
+hardware: each satellite is equipped with only four indepen-                ing bottlenecks, thus enhancing the overall network
+dent laser communication terminals (LCTs), meaning it can                   resilience. The specific definition is as follows:
+maintain at most four ISLs simultaneously, each LCT can
+independently align and track. In this study, we assume that                                                                   2
+as long as a satellite has available degree (i.e., less than four                           1    
+                                                                                                 N
+                                                                                                              1   
+                                                                                                                  N
+
+active ISLs), it is capable of establishing a new link within                         σL2 =            DISk −           DISi       .   (30)
+                                                                                             N               N
+the LCT’s pointing range. In the initial constellation topology,                                 k=1              i=1
+
+each satellite typically maintains a “2 co-orbital + 2 cross-
+orbital” full-capacity connection (as detailed in Section III-A).      2) Hop Count Optimization: During the edge addition pro-
+However, due to satellite faults—such as permanent failures               cess, the reduction in hop count H is also considered.
+caused by malicious attacks or recoverable failures due to                A decrease in hop count means that the transmission
+overload—some links may be instantly disrupted, resulting in              path becomes more efficient, resulting in reduced data
+idle LCTs on many satellites.                                             transmission latency and improved network transmission
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                               37951
+
+
+                                                                                             TABLE I
+      efficiency. The comprehensive scoring formula is                           PARAMETERS OF THE C ONSTELLATIONS
+                                H            σL2
+           Score ISLtopt = ωH ·         + ωL ·        . (31)
+                                Hmax          σmax
+                                                  2
+
+   In this formula, H is the reduction in the global hop count
+after the edge addition, σL2 is the reduction in load variance
+before and after the introduction of the new link; Hmax is
+the maximum possible change in global hop count, which
+can be estimated by recalculating the global shortest path hop
+count after adding potential links; σmax 2   is the maximum       reduced version of the Starlink Phase I-a and represents a
+possible change in load variance, which can be estimated           medium-scale configuration, making it well suited for sim-
+by the variance difference between the most unbalanced and         ulation and evaluation purposes. Therefore, except for the
+the most balanced load states in the network. ωH and ωL            cross-constellation scale comparison in Section VI-C2, all sub-
+are the weight parameters for hop count optimization and           sequent simulations use Quarter-Starlink as the baseline. At the
+load optimization, respectively, reflecting the priority of path   start of each simulation, three typical node failure modes are
+optimization and load balancing in the network, where ωH +         injected into the network to evaluate the responsiveness of the
+ωL = 1.                                                            proposed resilience metric and dynamic recovery algorithm.
+   In this scoring mechanism, the greater the reduction in         The three failure modes are as follows.
+hop count and load variance, the higher the score, indicating         1) Random Node Failure (RNF): In this mode, nodes
+that the new link contributes more significantly to the global            in the network fail randomly. That is, several nodes
+performance improvement of the network. By combining these                are randomly selected for failure simulation without
+physical and performance metrics, this strategy can identify the          considering factors, such as node position or load. This
+most impactful ISLs, maximizing the network’s load balancing              failure mode reflects the network’s resilience in the
+and transmission efficiency.                                              case of random attacks or unexpected faults. Since the
+   3) Overall Process: To fully leverage the advantages of                failure locations are unpredictable, the network must
+the two strategies mentioned above, we combine them into                  have sufficient resilience to handle the potential impacts
+a collaborative optimization process. At each time step, the              of random failures.
+minimum cut algorithm is first applied to identify the bot-           2) Node Failure Based on Load Ranking (NFLR): In this
+tleneck links in the network, with edge addition prioritized              mode, network nodes are ranked according to their load,
+on these links to ensure that the network’s critical links have           and failures occur at the nodes with higher loads. This
+redundancy and sufficient bandwidth, effectively reducing                 mode simulates the scenario where adversarial attacks
+local congestion and performance degradation caused by link               may prioritize targeting critical nodes to disrupt the
+failures. Next, the GOS-PISLQE strategy is used to evaluate               main transmission paths of the network. Since the failure
+potential new ISLs in the current network. Each new link                  of high-load nodes may cause widespread network
+is scored based on two core indicators—load balancing and                 connectivity issues, this failure mode poses a significant
+path optimization—and the highest-scoring links are selected              challenge to network resilience, particularly when high-
+for edge addition. This process significantly improves the                load nodes carry core data flows in the network.
+global load distribution, preventing high-load nodes in the           3) Hotspot Region Node Failure (HRNF): This mode
+network from becoming bottlenecks, while also optimizing                  focuses on the failure of nodes in specific hotspot
+the transmission path by reducing the hop count, further                  regions of the network, simulating localized attacks on
+enhancing the network’s transmission efficiency. After several            areas, such as natural disasters or human-made disrup-
+rounds of iterative optimization, the network is ensured to               tions that lead to regional node failures. The impact
+maintain efficient and stable operation under high load or                of HRNFs is localized but can cause severe damage
+failure conditions, significantly improving network resilience.           to the connectivity in that area. Therefore, effectively
+                                                                          bypassing or recovering the communication capabilities
+                                                                          of the damaged region is a major challenge for network
+                      VI. C ASE S TUDY
+                                                                          resilience restoration.
+A. Case Setting                                                       To simulate the satellite communication network and
+   To comprehensively validate the effectiveness of the            meet the requirements of practical applications, this article
+proposed satellite network resilience metric and optimization      adopts a multiservice quality-of-service guaranteed rout-
+algorithm, the simulations are conducted under three types         ing scheme [45], and performs routing analysis based on
+of failure modes and three different constellation scales.         the time-varying network topology modeling discussed in
+The three constellations, ranging from small-scale to              Section III-B. In this scheme, data packets are classified into
+ultralarge-scale, cover both academic prototypes and practi-       high-latency sensitive and low-latency sensitive categories,
+cal engineering deployment scenarios. Their core parameters        each accounting for 50% of the simulation. High-latency
+are listed in Table I, including the NeLS constellation [42],      sensitive packets include real-time applications, critical system
+Starlink Phase I-a constellation [43], and Quarter-Starlink        data, or emergency streaming calls, which require low latency.
+constellation [44]. The Quarter-Starlink constellation is a        Therefore, a minimum hop routing scheme (MHRS) is applied.
+37952                                                                           IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+
+Fig. 5. Comparison of the changes in different resilience metrics under the same failure mode. (a)–(c) Variations of three resilience metrics under the RNF,
+NFLR, and HRNF modes, respectively.
+
+
+                              TABLE II
+              LEO S ATELLITE C OMMUNICATION N ETWORK                           to provide physical simulation parameters. MATLAB is used
+                  M ODEL S IMULATION PARAMETERS                                for simulating and analyzing network behavior to support
+                                                                               performance evaluation.
+
+                                                                               B. Dynamic Satellite Network Resilience Analysis
+                                                                                  To validate the rationality of the resilience characterization
+                                                                               method for LEO satellite communication networks proposed
+                                                                               in this article, this section monitors the satellite network under
+                                                                               three different failure modes over a span of five orbital cycles.
+                                                                               The first section compares the proposed method with two other
+                                                                               resilience indicators to verify its superiority, and analyzes the
+                                                                               trends and reasons for resilience changes under each failure
+Low-latency sensitive packets, including Internet browsing and                 mode. The second section analyzes the specific impact of
+data backup, can tolerate some delay, so a load balancing                      different communication model parameters on the network’s
+routing scheme (LBRS) is used.                                                 resilience.
+   In MHRS, the routing path is determined by the minimum                         1) Resilience Analysis Under Default Parameters: This
+number of hops from the source satellite to the destination                    section investigates the variation of three network resilience
+satellite. When multiple paths have the same number of hops,                   metrics over five satellite orbital periods under three different
+high-latitude paths are prioritized to shorten the distance,                   failure modes. To comprehensively verify the effectiveness
+simulating a satellite routing algorithm focused on delay                      and advantages of the proposed resilience metric Re, two
+optimization. For LBRS, the routing path is selected based                     commonly used network resilience evaluation metrics are
+on the minimization of link weights along the path to avoid                    introduced for comparison: algebraic connectivity and natural
+congestion. If paths have the same level of congestion, high-                  connectivity. These two metrics are widely applied in the fail-
+latitude paths are prioritized to reduce distance.                             ure analysis and resilience assessment of traditional complex
+   In terms of telecommunications service generation, each                     networks and are normalized in this experiment as the ratio
+source user randomly selects a target user. The probability of                 relative to their respective maximum values.
+choosing a communication target is proportional to the number                     Fig. 5 presents the comparative changes of the three
+of Internet users in the respective area                                       resilience metrics under the same failure mode. Compared
+                                    Num(z)                                     to traditional metrics, the proposed Re metric provides a
+                      PTS =                 
+                                                .                      (32)    more refined characterization of the network state evolution.
+                                  z ∈Z Num(z )
+                                                                               Simulation results show that the satellite network rapidly
+   The variable Num(z) represents the number of Internet users                 enters an “avalanche effect” after the initial failure, reaching
+in region z. In this experiment, a time step of 4 min is used,                 its most severe state within one orbital period. The resilience
+synchronized with the SHA cycle. Table II provides reference                   drops by up to 50% between the optimal and worst network
+values for the variables of the LEO satellite communication                    states. During the best recovery phase, resilience drops by only
+network model [32], [46]. Unless stated otherwise, the analysis                12%, with a total fluctuation amplitude of up to 38%, showing
+will default to these reference values. In the initial stage of                multiple prominent oscillations.
+the experiment, it is assumed that the network is attacked by                     In contrast, natural connectivity reflects global network
+a failure mode, causing 5% of the satellites to fail completely.               resilience to a certain extent, but its overall variation is
+The simulation is implemented using STK and MATLAB.                            limited and often exhibits small-scale oscillations within 30–
+STK is used to create the geometric scenario of the satellite                  50-min time windows. When the resilience curve fluctuates
+network, including the construction of the satellite constel-                  too slightly, it becomes difficult to distinguish between high-
+lation, addition of ISLs, access analysis, and orbit analysis                  resilience and low-resilience states, which hinders timely
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                   37953
+
+
+
+warnings and responses to sudden performance drops, poten-            deeper troughs in the curve, with overall Re values signifi-
+tially delaying recovery actions.                                     cantly lower than RNF, indicating greater difficulty for the
+   Algebraic connectivity, though capable of reflecting               network to self-recover to an ideal state under HRNF. Notably,
+resilience changes to some degree, has two main limitations.          the resilience cycle is most prominent under the HRNF mode,
+First, when the network topology remains largely intact, its          with its lowest points often occurring at integer multiples
+value tends to stay at a high level with limited variation,           of the orbital period. For instance, in Fig. 5(c), the green
+which often leads to an overestimated resilience—consistent           curve shows sharp drops at 216 and 324 min (i.e., two and
+with the observation that algebraic connectivity values are           three times the orbital period), followed by gradual recovery,
+generally higher than those of Re in Fig. 5. This is because          reflecting a highly regular periodic evolution.
+algebraic connectivity primarily focuses on the network’s                It is evident that Re responds differently under various
+structural connectivity, whereas network resilience in practice       failure modes. This is because each failure mode introduces
+is not solely determined by topology—it also depends on               different disturbances to the initial network, and the network’s
+intersatellite link quality, satellite node status, and other         state evolves differently over time. The significant variance
+practical communication factors. Furthermore, we observe              in resilience response caused by these mode differences
+multiple occurrences in the figure where the resilience metric        demonstrates that the proposed model can dynamically cap-
+“drops sharply to zero and then rapidly recovers.” While              ture the operating state of the network under multifactor
+such steep drops may be reasonable for scenarios purely               interactions and accurately portray the evolution trajectory of
+dependent on topological connectivity (as algebraic connec-           system resilience. This thoroughly confirms the rationality and
+tivity reflects weak linkages in local topology), they are less       adaptability of the proposed method.
+appropriate for real satellite networks. Even when partial               Fig. 6 illustrates the satellite state evolution under the
+failures result in isolated subgraphs, the core network may           HRNF mode, revealing how real-world traffic propagation
+still maintain essential data processing and communication            influences the global network dynamics. The yellow area
+services. In other words, actual network resilience does not          represents the hotspot region.
+collapse instantaneously as the algebraic connectivity metric            Fig. 6(a) and (b) depicts the early aggregation stage, where
+suggests.                                                             initially failed satellites gradually move into the hotspot
+   Therefore, compared to algebraic and natural connectiv-            region. As a result, the number of operational satellites
+ity, the proposed Re metric integrates not only topological           covering this area decreases. The remaining active satellites
+structure but also dynamic factors, such as node computing            are then forced to handle large volumes of user data from
+capacity, link stability, and traffic load, providing a more          the ground and also bear the burden of relaying routing
+accurate reflection of the service capability and recovery            traffic into the region. The resulting surge in data traffic
+potential of satellite networks under complex “partial failure–       leads to an increasing load, and signs of congestion begin to
+global functioning” conditions. Even if isolated subnetworks          appear.
+occur, as long as the core services remain operational, the              Fig. 6(c) and (d) corresponds to the extreme congestion
+Re value stays within a reasonable range. This metric better          stage, where a large number of initially failed satellites cluster
+aligns with the real-world performance of satellite networks          in the hotspot region. At this point, a small number of
+under “partially damaged but still serviceable” conditions and        operational satellites are required to handle the majority of
+more effectively reflects the system’s capacity for disturbance       regional traffic. These satellites quickly enter a congested
+response and recovery.                                                or even overloaded state. Additionally, neighboring satellites
+   In addition, all resilience metrics exhibit a certain degree       must take on a significant amount of diverted traffic, as
+of quasi-periodic oscillation, indicating that the network does       they compensate for failed satellites and route data to bypass
+not recover linearly after being disrupted but instead enters a       the congested area. At this point, load balancing is severely
+cyclical pattern of “recovery–collapse.” This phenomenon is           disrupted, regional throughput drops sharply, and network
+referred to in this article as the “resilience cycle.” The observed   resilience hits a low point.
+periodic fluctuations align with the “bathtub curve” in reli-            Fig. 6(e) represents the relief and transition stage. As the
+ability theory [47], and the three-stage resilience process of        failed satellites gradually exit the hotspot region, normal-
+anticipation–absorption–recovery [48]. Among all metrics, Re          state satellites begin to approach and enter the area. Under
+shows the clearest manifestation of this cyclical pattern, further    ideal conditions, this would alleviate local congestion to
+validating its advanced capability to capture comprehensive           some extent. However, previously overloaded satellites may
+system behavior.                                                      remain in a degraded state, and the proportion of faulty
+   We then further compare the Re curves across the three             nodes in the region remains high. Consequently, a small
+failure modes. It is observed that after the initial failure, the     number of satellites continue to bear most of the traffic, and
+network resilience declines rapidly, among the three failure          the average satellite load and congestion level remain high,
+modes: 1) RNF mode declines the slowest; 2) NFLR mode                 keeping resilience at a low level.
+declines at a moderate rate; and 3) HRNF mode declines                   Fig. 6(f) shows the resilience recovery stage. Most failed
+the fastest. Specifically, in the HRNF mode, the resilience           satellites have exited the hotspot region, while low-load,
+value drops to 0.7 within approximately 8 min, whereas the            normal-state satellites gradually move in and surround the
+NFLR and RNF modes reach 0.7 at around 20 and 76 min,                 region. Meanwhile, some overloaded satellites are restored
+respectively. Additionally, the HRNF and NFLR modes exhibit           to normal operation via SHA. As load distribution within
+37954                                                                                IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+
+Fig. 6. Satellite state evolution under hotspot region attack. (a) Initially failed satellites gradually enter the hotspot region. Signs of congestion begin to
+appear among satellites in the area. Although the network is disturbed, it can still maintain basic services. (b) As failed satellites continue to enter the region,
+some operational satellites begin to carry and forward routing data into the hotspot, resulting in increasing load and the emergence of mild congestion on
+certain links. (c) Large number of initially failed satellites enter the hotspot region. Data traffic converges on a few operational satellites within and around
+the area, causing them to rapidly become congested or even overloaded. (d) With many failed satellites in the hotspot, satellites within the region can no
+longer support the routing burden. Traffic is forced to divert to neighboring satellites, increasing their load significantly. (e) Failed satellites start to leave the
+hotspot region while normal satellites approach. The network’s “health issues” begin to ease, but a considerable number of failed satellites remain, and the
+average load across satellites is still high. (f) Most of the initially failed satellites have exited the hotspot. The clustering of faulty satellites dissipates, and
+more low-load, normal-state satellites surround and enter the region. Satellite load gradually balances out, and network resilience begins to recover.
+
+
+the region becomes more balanced and the number of over-                                Based on the satellite state evolution depicted in Fig. 6
+loaded or congested satellites significantly decreases, the                          and the corresponding analysis, we conclude that network
+network transitions toward stable operation, and resilience                          resilience exhibits a periodic pattern of sharp decline and
+steadily recovers. When the next wave of initial satellite                           recovery. This observation is highly consistent with the sim-
+failures enters the hotspot region again, the same cycle is                          ulation results of Re under the HRNF mode shown in Fig. 5.
+reinitiated.                                                                         It further confirms the effectiveness of the proposed resilience
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                              37955
+
+
+
+
+Fig. 7.   Network resilience under different failure modes and ρ parameters.
+
+
+metric, demonstrating its ability to capture and amplify key                   also test two extreme cases: ρ = 0.3 (early-triggered flow
+fluctuations in global network resilience.                                     control) and ρ = 0.9 (late-triggered). A value of ρ = 0.3
+   Through the analysis of simulation results in Figs. 5 and 6,                triggers rate-limiting when only 30% of the buffer is used,
+it can be observed that the proposed Re metric is capable of                   indicating a highly sensitive policy, while ρ = 0.9 delays
+more accurately, dynamically, and holistically reflecting the                  action until the buffer is nearly full, representing a highly
+true resilience status of LEO satellite networks. Unlike existing              tolerant strategy. Simulation results comparing resilience under
+methods, this approach combines principles from complex                        these settings allow us to evaluate the role of ρ in resilience
+network theory and satellite communication engineering, con-                   tuning.
+sidering not only the topological structure of the network                        As shown in Fig. 7, under the same failure mode, varying
+but also link performance, traffic transmission efficiency, and                ρ has limited impact on network resilience. Even when set to
+node-level computing and load-bearing capacity. This ensures                   extreme values, the resulting resilience curves remain nearly
+that the metric is comprehensive and precise.                                  identical. This indicates that ρ functions more as a “fine-
+   Furthermore, the proposed metric captures not only static                   tuning” parameter, and its influence on overall resilience is
+characteristics but also system behaviors under dynamic                        relatively marginal.
+changes (e.g., topology evolution and traffic fluctuations),                         b) Computation capacity factor β: The computing capac-
+making it more applicable to real-world LEO satellite                          ity factor β is defined as the ratio of a satellite node’s peak
+networks under various disturbances. Compared to existing                      processing capacity to its average computational load over an
+approaches, the proposed method provides precise assessment                    orbital period according to (15). It quantifies the redundancy of
+of global network state transitions across different failure                   onboard computing resources—i.e., how much excess capacity
+modes, enabling rapid awareness and early warning, and                         is available to handle traffic bursts. Fig. 8 illustrates the effect
+offering critical data support for adaptive adjustment and                     of β = 0, β = 1, and β = 2 under different failure modes.
+scheduling optimization strategies in satellite communica-                        According to public specifications of current aerospace
+tion systems—ultimately enhancing network stability and                        processors (e.g., SpaceCube v3.0 and Xiphos Q8S), peak
+resilience.                                                                    processing capacities typically range from several hundred
+   2) Impact of Variable Parameters on Resilience: This                        to over one thousand GFLOPS, while average task loads
+section analyzes the impact of three variable parameters—                      fall within several tens to hundreds of GFLOPS [50]. Thus,
+congestion factor ρ, computation capacity factor β, and buffer                 β ≈ 1 reflects the typical configuration of commercial LEO
+capacity factor γ on network resilience under three different                  constellations, and is used here as the baseline. And β = 0
+failure modes.                                                                 indicates no redundancy—the processing capacity just meets
+      a) Congestion factor ρ: The congestion factor ρ charac-                  average load. Any traffic fluctuation may cause immediate
+terizes how sensitively a satellite node triggers flow control                 bottlenecks, representing the lower resilience bound. β = 2
+once buffer occupancy reaches a certain threshold. In engi-                    represents double the required capacity, approaching the upper
+neering practice, this parameter can be mapped to the                          bound under practical hardware constraints (power, mass, and
+buffer occupancy threshold in telemetry data [49], commonly                    heat).
+used to trigger active queue management schemes, such                             Simulation results show that increasing β significantly
+as AQM or RED. In this article, once the buffer usage                          enhances resilience: When β → 0, unprocessed data rapidly
+exceeds ρCSB , the node’s processing capability decreases                      accumulates, and nodes frequently enter congestion or over-
+linearly according to (17), inducing a transition among the                    load states. The overall resilience index Re drops to 0.5–0.6,
+“normal–congested–overloaded” states.                                          showing clear vulnerability. As β increases, the system
+   In practical systems, this threshold is typically set between               becomes more resistant to disturbances—resilience declines
+50% and 70%. Here, we select ρ = 0.6 as the baseline,                          more slowly, and the early-stage “avalanche effect” is mit-
+which ensures that flow control is triggered when 60% of                       igated. At β = 2, network resilience stabilizes around 0.9
+the buffer is occupied—striking a balance between avoiding                     with minimal fluctuation, reflecting robust and stable service
+premature throttling and preventing packet drops due to buffer                 capability. Beyond this point, the marginal gain from further
+overflow. To assess the sensitivity of resilience to ρ, we                     increasing β diminishes.
+37956                                                                          IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+
+Fig. 8.   Network resilience under different failure modes and β parameters.
+
+
+
+
+Fig. 9.   Network resilience under different failure modes and γ parameters.
+
+
+   Furthermore, regardless of the failure mode, when β = 0                        Fig. 9 illustrates the variation in network resilience under
+or β = 2, the fluctuation in resilience is significantly reduced.              different failure modes for γ = 2.7, γ = 2, and γ = 3.5.
+This suggests that computing capacity has a greater influence                  When γ = 2, satellites tend to experience buffer overflow
+on network resilience than the failure pattern itself. It can be               and quickly enter an overloaded state when passing through
+concluded that computing power is one of the primary factors                   hotspot regions. This causes a large number of nodes to
+determining resilience in LEO satellite networks. Moderate                     continuously perform SHA, resulting in a reduced number
+overprovisioning of processing capacity not only enhances                      of active nodes and prolonged low resilience levels that are
+fault tolerance and recovery ability but also alleviates cascad-               difficult to recover from.
+ing degradation caused by traffic surges—serving as a key                         In contrast, when γ = 3.5, resilience generally remains
+foundation for stable system operation.                                        above 0.8 across all failure modes. However, sharp drops
+      c) Buffer capacity factor γ : The buffer capacity factor γ               in resilience are still observed. This is because, in scenar-
+determines the maximum buffer size of a satellite node, as                     ios involving high traffic loads and delay-sensitive services,
+defined in (18). It reflects the node’s capability to temporarily              insufficient computing capacity prevents buffered data from
+store data, measured as the ratio between onboard storage                      being processed in time. Consequently, data retention and
+and peak traffic volume over an orbital cycle. Prior studies                   frequent retransmissions occur, leading to congestion and load
+have shown that system performance stabilizes when buffer                      imbalance, which in turn cause a secondary decline in network
+capacity is approximately 2–3 times the peak load [51]. The                    resilience.
+typical value range of γ is approximately 2.3–3.1 based on                        Therefore, moderately increasing γ enhances the system’s
+industry references, and γ = 2.7 is selected in this article                   ability to absorb sudden disturbances and provides more time
+as the baseline configuration. In addition, experimental results               for data processing. However, its effect on improving resilience
+show that under failure scenarios, network resilience often                    is limited and cannot substitute for sufficient computing
+drops below 0.6 and is difficult to recover when γ ≤ 2,                        power. Even with large buffer space, if processing capacity
+indicating that γ = 2 represents a critical point of “buffer                   is inadequate, retransmissions and queuing delays will keep
+shortage.” Conversely, when γ ≥ 3.5, resilience stabilizes                     nodes under high load for extended periods. Conversely,
+around 0.8–0.85, but further increases in capacity bring                       when γ is too small, the system is more prone to overload,
+negligible improvement—demonstrating diminishing returns.                      and some regions may experience “coverage gaps,” lead-
+Therefore, γ = 3.5 can be considered the threshold for “over-                  ing to communication outages or even large-scale network
+provisioning.” In this study, γ = 2 and γ = 3.5 are used to                    collapse.
+represent the under-provisioned and over-provisioned scenar-                      In summary, the three critical system parameters have
+ios, respectively, and are evaluated alongside the baseline to                 markedly different impacts on the resilience of LEO satellite
+analyze the impact of γ on network resilience.                                 networks.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                                37957
+
+
+
+  1) The computing capacity factor β has the most significant       Algorithm 1 Bottleneck                    Identification        and      Global
+      influence. It directly determines the service capability      Optimization Strategy
+      of satellite nodes under high load or burst traffic and        1: Input: Constellation parameters
+                                                                     2: Output: Optimized network elasticity for low Earth orbit satellites
+      plays a decisive role in the stability and recoverability      3: Initialize the satellite set S and the coordinates of the subsatellite points.
+      of overall network resilience.                                 4: Initialize the topology of the low Earth orbit satellite network.
+  2) The buffer capacity factor γ ranks second, primarily            5: Initialize the maximum processing capacity Pmax  S    and cache capacity CSB
+                                                                        of the satellites according to equations (15) and (18).
+      helping to delay the onset of congestion and providing         6: Initialize the node’s maximum connectivity, maximum link distance
+      time for computation. However, its effectiveness is               Distχ , minimum signal-to-noise ratio SNRχ , and minimum link duration
+      notably limited in scenarios with insufficient processing         Td∗ .
+                                                                     7: Initialize the maximum iteration count m and set the cycle count = 0.
+      capacity or strict latency requirements.                       8: Initialize the time step interval t.
+  3) The congestion factor ρ has the least impact and mainly         9: The satellite cycle is T, and each satellite cycle is divided into multiple
+      adjusts the sensitivity of flow control triggering, with          time steps Nstep = T/t.
+                                                                    10: Initialize failed satellites and remove them from the set S.
+      limited influence on overall resilience under different       11: Initialize LAdd = [], Rini = [], Ropt = [].
+      configurations.                                               12: while count < m do
+  This comparative result indicates that enhancing satellite        13:      Set ts = 0.
+                                                                    14:      while ts < Nstep do
+computing capabilities is the most effective way to improve         15:         Update the relevant attributes of nodes and links according to the
+network resilience, followed by moderate increases in buffer                    low Earth orbit satellite network time-varying topology model and
+capacity. Congestion control strategies should be treated as                    communication model.
+                                                                    16:         Calculate the current network resilience Rini (tc ).
+auxiliary mechanisms.                                               17:         Use the Push-Relabel algorithm to identify the bottleneck link LB
+                                                                                in the network.
+                                                                    18:         for each l in LB do
+C. Dynamic Satellite Network Resilience Optimization                19:             if Degree(Nodes) < 4 then
+                                                                    20:                Add l to LAdd .
+Analysis                                                            21:             end if
+   In this section, we compare the proposed resilience              22:         end for
+                                                                    23:         Find the potential optimized link LP .
+optimization algorithm, BIGOS, with an improved genetic             24:         Create an array LC = [] to store the valid potential links and an
+algorithm (IAGA) [52] and a deep-learning-based graph search                    array SC = [] for the link scores.
+algorithm (DRL-GS) [18]. We analyze the effectiveness of            25:         for each l in LP do
+                                                                    26:                         t ) > SNR , Dist(ISLt ) ≤ Dist , T (ISLt ) ≥
+                                                                                    if SNR(ISLopt
+BIGOS under three different failure modes and explore the                                                   χ           opt          χ   d      opt
+                                                                                    Td∗ , Degree(Nodes) < 4, θijt < θmax then
+underlying reasons for its performance. Additionally, we inves-     27:                Add l to LC .
+tigate the impact of key variable parameters of BIGOS on            28:                Calculate Score(l), and add Score(l) to SC .
+optimizing the network’s resilience.                                29:             end if
+                                                                    30:         end for
+   Given the constellation parameters, the resilience               31:         Select the top k links with the highest scores and add to LAdd .
+optimization algorithm for the LEO satellite network is             32:         Calculate the current network resilience value Ropt (tc ).
+shown in Algorithm 1. Lines 1–10 initialize the network             33:         Update the network topology and satellite coordinates.
+                                                                    34:         Increment ts .
+topology and satellite parameters based on the definitions          35:      end while
+in Sections III and IV, execute initial failures, and define        36:      Increment tc .
+simulation time-related parameters. Here, LAdd stores the           37: end while
+                                                                    38: return Ropt .
+optimized edges, and Rini and Ropt store the network’s initial
+and optimized resilience at each time step, respectively. Lines
+11–38 include the main function loop, where count records
+the number of loop cycles, and ts records the current time
+step. Lines 16–21 add edges to the bottleneck links according       demonstrating a certain degree of recovery capability. Among
+to Section V-C1, and lines 22–31 add edges to potential ISLs        them, although IAGA shows some recovery effect in specific
+according to Section V-C2. Line 34 updates the time step, and       scenarios, its overall performance is limited. The resilience
+line 36 updates the cycle. Lines 15 and 32 store the initial and    recovery process exhibits significant fluctuations, and in some
+optimized network resilience, respectively. Line 38 returns the     time intervals, resilience even further deteriorates. This indi-
+results. The minimum cut of the network is calculated using         cates that the link augmentation solutions obtained by IAGA
+the Push-Relabel algorithm.                                         are not always optimal.
+   Regarding the selection of the number of optimized edges,           In contrast, BIGOS and DRL-GS achieve comparable over-
+ten bottleneck links and ten potential ISLs are selected first.     all recovery performance. Both significantly improve network
+For the bottleneck links, the ten with the smallest capacity are    resilience and are able to maintain a high level of resilience
+chosen; for potential ISLs, the ten with the highest scores are     in multiple test scenarios. Notably, in cases where the system
+selected. If there are fewer available links, the available links   starts at a low-resilience state and experiences severe network
+are chosen based on the actual situation.                           failures, BIGOS outperforms, providing more stable recovery.
+   1) Performance Validation of the Resilience Optimization         Its resilience curve is smoother with less fluctuation, indicating
+Algorithm BIGOS: Fig. 10 illustrates the impact of three            a stronger ability to maintain continuous service. This stability
+optimization strategies on network resilience recovery under        advantage stems from BIGOS’s minimum-cut-based edge
+three typical failure modes. The results show that all strategies   augmentation strategy. Even when high-quality P-ISLs are
+are effective in mitigating the sharp initial drop in resilience,   difficult to identify, the minimum-cut edges can still effectively
+37958                                                                           IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+
+Fig. 10.   Comparison of recovery effects on network resilience by different optimization algorithms.
+
+
+restore the network’s resilience, ensuring reliable recovery                    online decisions directly based on the current network state,
+performance.                                                                    offering strong interpretability, cross-scenario adaptability, and
+   Furthermore, we conduct a theoretical analysis of BIGOS’s                    efficient deployability.
+advantages from the perspectives of algorithmic complexity                         Moreover, the computational complexity of DRL-GS is
+and computational efficiency. The time complexity of the                        approximately O(N 2 /ε2 ). When the target precision is set
+two core modules in BIGOS is analyzed separately in the                         to ε = 10−3 , BIGOS can reduce computational resource
+following discussion. First, we analyze BLAS-MC, whose                          consumption by approximately 103 ∼ 104 times for medium-
+algorithm complexity mainly originates from the Push-Relabel                    scale constellations (hundreds of satellites), and still achieve
+algorithm, which is used to solve the maximum flow problem.                     a reduction of 102 ∼ 103 times for large-scale constellations
+In the worst case, each node’s label updates and flow pushes                    (thousands of satellites). In other words, BIGOS is capable
+may occur multiple times, resulting in a time complexity of                     of compressing a recovery process that would otherwise
+O(N 2 E), where N represents the number of nodes, and E                         take several days into a minute-level response, effectively
+represents the number of edges. Since each satellite has at most                meeting the real-time and efficiency demands of future LEO
+four edges, we have E·N ≤ 4N, meaning that in the worst case,                   constellation self-healing mechanisms.
+the algorithm’s time complexity can be expressed as O(N 3 ).                       In summary, BIGOS demonstrates superior performance
+Next, we analyze GOS-PISLQE. The evaluation of potential                        in terms of computational efficiency, interpretability, online
+ISLs adopts a comprehensive scoring mechanism, where the                        deployability, and recovery stability. It provides a resilience
+calculation of load variance changes requires iterating through                 optimization strategy that is better aligned with the practical
+all node load data, resulting in a time complexity of O(N).                     needs of future LEO satellite networks. Even in resource-
+The change in hop count depends on the global hop count                         constrained environments, it enables efficient and stable
+calculation, which is computed using the Dijkstra algorithm                     resilience recovery, showing strong potential for engineering
+in the simulation experiments. The time complexity of this                      application and deployment.
+shortest path calculation is O(E + N log N). Since the scoring                     2) Impact of Key Algorithm Parameters on Network
+process must be applied to each potential link, the overall                     Resilience Optimization: This section focuses on how key
+complexity is O(P·(E+N log N)), where P denotes the number                      adjustable parameters in the resilience recovery strategy affect
+of potential ISLs. Finally, the overall algorithm complexity                    the network’s resilience restoration, with all other parameters
+of BIGOS is O(N 3 ). Compared to the O(N 4 ) complexity                         kept at their default values. For the BIGOS algorithm, the
+of IAGA, BIGOS demonstrates higher algorithmic efficiency                       main variable parameters include the SNR threshold, min-
+for large-scale constellations while also achieving superior                    imum connection duration, and maximum link distance. In
+resilience recovery performance.                                                the experiment, the minimum connection duration is set to
+   While DRL-GS achieves comparable recovery performance,                       4 min. Since the link SNR is mainly determined by the link
+it relies on a opaque strategy search based on a combination                    distance, this section focuses on analyzing the impact of the
+of deep reinforcement learning and graph neural networks.                       maximum link length (Distχ ) on the recovery of network
+This approach requires large amounts of orbital and traffic                     resilience. The simulation centers around two core questions:
+data for offline training, leading to high training costs and                   1) how does Distχ affect resilience recovery under different
+lacking transparency and interpretability at the algorithmic                    failure modes? and 2) how does the optimal range of Distχ
+level. In contrast, the proposed BIGOS algorithm avoids                         correlate with resilience recovery across different constellation
+such trial-and-error learning processes by explicitly embedding                 scales?
+the physical mechanisms of network resilience optimization                         Fig. 11 shows the recovery performance under three failure
+into its structure. It first identifies critical bottleneck links               modes (RNF, NFLR, and HRNF) using the Quarter-Starlink
+using the minimum-cut principle, then selects the optimal                       constellation and varying maximum link lengths. When Distχ
+edge augmentation paths based on a scoring mechanism that                       is set to 2000 km, the network struggles to form valid
+combines link load and path hop count. This approach does not                   P-ISLs across all failure modes. Recovery relies primarily on
+require any historical data training and can make goal-oriented                 structural link augmentation at bottlenecks, leading to limited
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                                       37959
+
+
+
+
+Fig. 11.   Impact of maximum link length on network resilience recovery under different failure modes.
+
+
+
+
+Fig. 12. Impact of maximum link length on network resilience recovery across different constellation scales. (a)–(c) Impact of setting different maximum link
+lengths on the resilience recovery of the network is shown for the NeLS, Quarter Starlink, and Starlink I-a constellations under the HRNF mode, respectively.
+
+
+improvement in resilience. When Distχ increases to 3000 km,                     is very limited. At 3000 km, some intersatellite connections
+RNF and NFLR benefit significantly, with many high-quality                      are possible, but under actual failure conditions, the number
+ISLs found, resulting in substantial resilience improvements.                   of suitable links remains insufficient to support rerouting.
+However, in the HRNF scenario, where nodes cluster near orbital                 Resilience enhancement still depends largely on bottleneck link
+period nodes and create “regional voids,” valid P-ISLs tend to                  augmentation, explaining why the curves for 2000 and 3000 km
+be long-distance, limiting the recovery effect even at 3000 km.                 are close. When Distχ is increased to 4000 km, the algorithm
+Further increasing Distχ to 4000 km enables the network in                      can identify longer-lasting, higher-SNR links, alleviating the
+HRNF scenarios to quickly match cross-regional long-distance                    resilience bottlenecks caused by a shortage of short-range links
+links during resilience troughs and peaks, enabling faster and                  in small constellations. The recovery performance of GOS-
+more effective recovery. In contrast, the improvement for RNF                   PISLQE improves significantly in this case.
+and NFLR is marginal, indicating that 4000 km serves more                          We find that a larger Distχ allows for more potential links
+as an insurance parameter for extreme failure scenarios rather                  that meet the required connection duration. For instance, a link
+than a necessity for general recovery.                                          within 3000 km may last 7 min, while one within 4000 km
+   Notably, the proposed recovery algorithm demonstrates                        may last 9–10 min. This seemingly small increase of 2–3 min
+good adaptability—it can restore network resilience to nearly                   can provide critical redundancy in real-world failure scenarios.
+the same level under different failure modes, showing robust-                   In some cases, the shortest possible link between two satellites
+ness and broad applicability.                                                   starts at 3000 km, meaning its duration under 3000 km is
+   Fig. 12 further investigates the impact of Distχ under the                   effectively zero, but it maintains 6–7 min of connectivity
+most severe HRNF failure mode across constellations of                          within the 3000–4000 km range. Such edge-condition P-ISLs
+different scales, including NeLS (small scale), Quarter-Starlink                are often crucial for failure recovery. These two cases illustrate
+(medium scale), and Starlink I-a (large scale). For Starlink I-a,               that longer maximum link distances can significantly expand
+with dense satellite distribution, a Distχ of 2000 km already                   the candidate pool of viable P-ISLs, supporting better path
+provides partial recovery. When set to 3000 km, optimal                         selection and enhancing recovery effectiveness.
+ISLs can be retrieved in most time steps, with resilience                          However, longer link distances also pose new challenges.
+approaching saturation. Increasing to 4000 km yields only                       They require higher transmission power and more precise
+marginal gains during a few extreme oscillation points.                         pointing, potentially increasing link losses and reducing actual
+The Quarter-Starlink constellation follows a similar trend—                     SNR. This must be considered in light of the physical
+3000 km suffices for recovery under both normal and failure                     limitations of satellite equipment—if Distχ exceeds a certain
+conditions, while the benefits of 4000 km remain limited.                       value without corresponding laser terminal power and beam
+   For the NeLS constellation, P-ISLs only begin to appear at                   accuracy, the number of usable links may actually decrease.
+around 1200 km. Within 2000 km, the number of valid ISLs                        Moreover, increasing Distχ enlarges the search space, increasing
+37960                                                                 IEEE INTERNET OF THINGS JOURNAL, VOL. 12, NO. 18, 15 SEPTEMBER 2025
+
+
+
+computational time and processing power demands. For                  optimization problem, a network resilience bottleneck iden-
+medium and large constellations, setting Distχ too high may           tification and global optimization edge addition strategy is
+result in many invalid searches and wasted computation,               designed to enable rapid recovery of network resilience. In
+as suitable ISLs are often already found within 3000 km.              the experimental simulation section, the proposed resilience
+Conversely, setting Distχ too low drastically reduces the number      evaluation model is validated by comparing it with two tradi-
+of links that meet the minimum connection duration, making            tional resilience indicators under different failure modes. The
+it difficult to construct effective recovery paths.                   trends and causes of resilience variations are analyzed, and the
+   Simulation results clearly indicate that the effect of Distχ       specific impacts of three communication model parameters on
+on network resilience recovery is highly dependent on con-            network resilience are discussed. Additionally, by comparing
+stellation scale. When Distχ is set to 2000 km, it becomes            with other search algorithms, the superiority of the proposed
+increasingly difficult to find valid P-ISLs as the constellation      optimization method is validated, and the underlying reasons
+scale decreases, and resilience optimization performance drops        are analyzed. Finally, the impact of key variable parameters
+sharply. For medium and large constellations, such as Quarter-        in BIGOS on optimizing network resilience is explored,
+Starlink and Starlink I-a, 3000 km is typically sufficient to         and optimization recommendations for different scenarios and
+cover most potential cross-plane connections and significantly        requirements are proposed.
+boost resilience. Raising the value to 4000 km yields limited             Based on the simulation results, the following conclusions
+additional benefits, only during extreme oscillation periods.         can be drawn. First, the proposed resilience evaluation model
+In contrast, for small-scale constellations like NeLS, sparse         can effectively reflect the damage resistance and transmission
+orbital distribution and greater intersatellite distances result in   capability of LEO satellite networks, with each failure mode
+fewer redundant nodes. This leads to sparse spatial distribution      having distinct effects on network resilience. Second, the
+of nodes under failure scenarios, and most P-ISLs within              computing power of satellites is critical; strong computational
+3000 km fail to meet link establishment conditions. Increasing        capabilities can effectively reduce the decline in resilience
+Distχ to 4000 km allows the network to detect more distant,           when the network encounters failures, ensuring service avail-
+higher quality, and longer-duration links, effectively break-         ability throughout the entire time period. Third, BIGOS can
+ing through link density bottlenecks and greatly enhancing            rapidly restore network resilience under failure conditions.
+resilience in extreme scenarios. In conclusion, under the most        Key parameters of the optimization algorithm can be adjusted
+severe failure modes, a maximum link length of 3000 km                based on satellite constellations and failure modes to maximize
+is sufficient for resilience recovery in medium and large-            optimization benefits.
+scale constellations, with further increase to 4000 km yielding           Future work will incorporate real in-orbit telemetry data to
+only marginal gains. For small-scale constellations, however,         further calibrate and validate the proposed network resilience
+a 4000-km setting offers essential redundancy during critical         evaluation model and recovery optimization algorithm. At
+failures, ensuring connectivity and service continuity.               present, due to the limited public availability of telemetry data
+   Based on multiscenario simulation results, we consider             from large-scale LEO constellations, the simulation environ-
+constellation scale to be the key determining factor for setting      ment in this study is primarily constructed based on publicly
+Distχ in the BIGOS algorithm, exerting a greater influence            available hardware specifications and industry-standard simu-
+than the failure mode. Therefore, in practical engineering            lation configurations to ensure strong engineering relevance.
+applications, Distχ should be selected based on constellation         Once adequate data becomes accessible, we plan to refine
+scale: for Starlink-class medium and large-scale constellations,      model parameter settings and key algorithmic mechanisms
+3000 km is recommended to achieve optimal cost-performance            to enhance the interpretability, adaptability, and deployability
+tradeoffs; For NeLS-class small-scale constellations, 4000 km         of the proposed approach in real-world dynamic network
+is advised to ensure resilience under extreme failure conditions      environments—ultimately providing a more robust theoretical
+and maintain stable network operation.                                foundation and engineering support for future intelligent
+                                                                      satellite communication systems.
+
+                      VII. C ONCLUSION                                                               R EFERENCES
+   This study aims to construct effective models to evaluate           [1] B. Al Homssi et al., “Next generation mega satellite networks for access
+the resilience of LEO satellite networks and provide recom-                equality: Opportunities, challenges, and performance,” IEEE Commun.
+mendations for managing and improving system resilience.                   Mag., vol. 60, no. 4, pp. 18–24, Apr. 2022.
+                                                                       [2] H. Al-Hraishawi, H. Chougrani, S. Kisseleff, E. Lagunas, and
+First, considering the time-varying characteristics of the                 S. Chatzinotas, “A survey on nongeostationary satellite systems: The
+network, a spatiotemporal extension graph is proposed for                  communication perspective,” IEEE Commun. Surveys Tuts., vol. 25,
+network topology modeling, and a network communication                     no. 1, pp. 101–132, 1st Quart., 2023.
+                                                                       [3] X. Wu et al., “Threat analysis for space information network based
+model based on node state transitions is constructed. Then, a              on network security attributes: A review,” Complex Intell. Syst., vol. 9,
+comprehensive resilience evaluation model for LEO satellite                no. 3, pp. 3429–3468, 2023.
+networks is established, which integrates the network’s actual         [4] Y. Gu, X. Fu, Z. Liu, X. Xu, and A. Chen, “Performance of trans-
+                                                                           portation network under perturbations: Reliability, vulnerability, and
+service capacity and node importance. For networks suffer-                 resilience,” Transp. Res. Part E, Logist. Transp. Rev., vol. 133, Jan. 2020,
+ing from failures, factors, such as link SNR, link duration,               Art. no. 101809.
+node load, and computational power, are incorporated into              [5] Y. Zhu, D. Zhou, M. Sheng, J. Li, and Z. Han, “Stochastic delay
+                                                                           analysis for satellite data relay networks with heterogeneous traffic
+the optimization decision framework, forming a resilience                  and transmission links,” IEEE Trans. Wireless Commun., vol. 20, no. 1,
+recovery optimization problem. To address the proposed                     pp. 156–170, Jan. 2021.
+ZHOU et al.: RESILIENCE EVALUATION AND OPTIMIZATION METHOD OF LARGE-SCALE LEO SATELLITE NETWORKS                                                            37961
+
+
+
+ [6] P. Wang, H. Li, B. Chen, and S. Zhang, “Enhancing Earth observation          [30] Y. Zhu et al., “Passive inter-satellite localization accuracy optimization
+     throughput using inter-satellite communication,” IEEE Trans. Wireless             in low Earth orbit satellite networks,” IEEE Trans. Wireless Commun.,
+     Commun., vol. 21, no. 10, pp. 7990–8006, Oct. 2022.                               vol. 24, no. 4, pp. 2894–2909, Apr. 2025.
+ [7] C. S. Holling, “Resilience and stability of ecological systems,” Annu.       [31] W. Wang, Y. Zhao, Y. Zhang, X. He, Y. Liu, and J. Zhang, “Intersatellite
+     Rev. Ecol. Syst., vol. 4, no. 1, pp. 1–23, 1973.                                  laser link planning for reliable topology design in optical satellite
+ [8] S. Geng, S. Liu, and Z. Fang, “A demand-based framework for resilience            networks: A networking perspective,” IEEE Trans. Netw. Service
+     assessment of multistate networks under disruptions,” Reliab. Eng. Syst.          Manag., vol. 19, no. 3, pp. 2612–2624, Sep. 2022.
+     Saf., vol. 222, Jun. 2022, Art. no. 108423.                                  [32] Z. Han, C. Xu, G. Zhao, S. Wang, K. Cheng, and S. Yu, “Time-varying
+ [9] Z. S. Li, G. Wu, R. Cassandro, and H. Wang, “A review of resilience               topology model for dynamic routing in LEO satellite constellation
+     metrics and modeling methods for cyber-physical power systems                     networks,” IEEE Trans. Veh. Technol., vol. 72, no. 3, pp. 3440–3454,
+     (CPPS),” IEEE Trans. Rel., vol. 73, no. 1, pp. 59–66, Mar. 2024.                  Mar. 2023.
+[10] Q. Dong, G. Zhou, Z. Xu, and Y. Jia, “Resilient topology design for EV       [33] J. Yang, B. Li, K. Fan, L. An, and Q. Zhang, “Analysis of laser intersatel-
+     charging network based on percolation-fractal analytics,” IEEE Trans.             lite links and topology design for mega-constellation networks,” IEEE
+     Smart Grid, vol. 15, no. 3, pp. 3341–3344, May 2024.                              Internet Things J., vol. 11, no. 21, pp. 34554–34566, Nov. 2024.
+[11] C. M. Edwards, M. Vierlboeck, R. R. Nilchiani, and I. M.
+                                                                                  [34] J. Ma, G. Lu, S. Yu, L. Tan, Y. Fu, and F. Li, “Acquisition performance
+     Miller, “Method for measuring resilience of complex systems using
+                                                                                       analysis for intersatellite optical communications with vibration influ-
+     network theory and graph energy,” IEEE Open J. Syst. Eng., vol. 2,
+                                                                                       ence,” Chin. Phys. B, vol. 29, no. 1, 2020, Art. no. 14205.
+     pp. 15–25, Feb. 2024.
+[12] M. Sang, M. Bao, Y. Ding, C. Ye, and Y. Song, “Defining and character-       [35] E. Papapetrou, S. Karapantazis, and F.-N. Pavlidou, “Distributed on-
+     izing resilient region of interdependent gas and power networks under             demand routing for LEO satellite systems,” Comput. Netw., vol. 51,
+     extreme events,” IEEE Trans. Smart Grid, vol. 15, no. 4, pp. 3554–3570,           no. 15, pp. 4356–4376, 2007.
+     Jul. 2024.                                                                   [36] L. Zhang, Y. Du, and Z. Sun, “Modeling and analysis of cascading
+[13] B. Wu, Z. Tan, A. Che, and L. Cui, “A novel resilience assessment                 failures in LEO satellite networks,” IEEE Trans. Netw. Sci. Eng., vol. 11,
+     framework for multi-component critical infrastructure,” IEEE Trans.               no. 1, pp. 807–822, Jan./Feb. 2024.
+     Eng. Manage., vol. 71, pp. 14011–14031, 2024.                                [37] H. Guo, J. Li, J. Liu, N. Tian, and N. Kato, “A survey on space-air-
+[14] J. Chen, A. J. Gallo, S. Yan, T. Parisini, and S. Y. R. Hui, “Cyber-attack        ground-sea integrated network security in 6G,” IEEE Commun. Surveys
+     detection and countermeasure for distributed electric springs for smart           Tuts., vol. 24, no. 1, pp. 53–87, 1st Quart., 2022.
+     grid applications,” IEEE Access, vol. 10, pp. 13182–13192, 2022.             [38] R. Clausius, “Über verschiedene für die Anwendung bequeme Formen
+[15] M. Liu et al., “Resilience importance measure and optimization consid-            der Hauptgleichungen der mechanischen Wärmetheorie,” Poggendorffs
+     ering the stepwise recovery of system performance,” IEEE Trans. Rel.,             Ann. Phys. Chem., vol. 201, no. 7, pp. 353–400, 1865.
+     vol. 72, no. 3, pp. 1064–1077, Sep. 2023.                                    [39] M. Cai, Y. Cui, and H. E. Stanley, “Analysis and evaluation of the
+[16] Z. Yang, A. Martí, Y. Chen, and J. R. Martí, “Optimal resource allocation         entropy indices of a static network structure,” Sci. Rep., vol. 7, no. 1,
+     to enhance power grid resilience against hurricanes,” IEEE Trans. Power           p. 9340, 2017.
+     Syst., vol. 38, no. 3, pp. 2621–2629, May 2023.                              [40] X. Liu, S. Ye, G. Fiumara, and P. De Meo, “Influential spreaders
+[17] L. Faramondi, S. Guarino, G. Oliva, and R. Setola, “A recovery model              identification in complex networks with TOPSIS and K-shell decom-
+     for faulty networked system,” IEEE Syst. J., vol. 18, no. 1, pp. 146–149,         position,” IEEE Trans. Comput. Soc. Syst., vol. 10, no. 1, pp. 347–361,
+     Mar. 2024.                                                                        Feb. 2023.
+[18] Z. Li et al., “Network topology optimization via deep reinforce-
+                                                                                  [41] V. K. Akram, “Distributed detection of minimum cuts in wireless
+     ment learning,” IEEE Trans. Commun., vol. 71, no. 5, pp. 2847–2859,
+                                                                                       multi-hop networks,” IEEE Trans. Comput., vol. 71, no. 4, pp. 919–932,
+     May 2023.
+                                                                                       Apr. 2022.
+[19] Y. Feng, F. Wang, Z. Liu, and Z. Chen, “An online topology control
+     method for multi-agent systems: Distributed topology reconfigura-            [42] R. Suzuki and Y. Yasuda, “Study on ISL network structure in LEO
+     tion,” IEEE Trans. Netw. Sci. Eng., vol. 11, no. 5, pp. 4358–4370,                satellite communication systems,” Acta Astronaut., vol. 61, nos. 7–8,
+     Sep./Oct. 2024.                                                                   pp. 648–658, 2007.
+[20] M. Ouyang et al., “Network coding-based multipath transmission for           [43] I. Del Portillo, B. G. Cameron, and E. F. Crawley, “A technical
+     LEO satellite networks with domain cluster,” IEEE Internet Things J.,             comparison of three low earth orbit satellite constellation systems to
+     vol. 11, no. 12, pp. 21659–21673, Jun. 2024.                                      provide global broadband,” Acta Astronaut., vol. 159, pp. 123–135,
+[21] C. Li, W. He, H. Yao, T. Mai, J. Wang, and S. Guo, “Knowledge graph               Jun. 2019.
+     aided network representation and routing algorithm for LEO satellite         [44] Q. Chen, G. Giambene, L. Yang, C. Fan, and X. Chen, “Analysis of
+     networks,” IEEE Trans. Veh. Technol., vol. 72, no. 4, pp. 5195–5207,              inter-satellite link paths for LEO mega-constellation networks,” IEEE
+     Apr. 2023.                                                                        Trans. Veh. Technol., vol. 70, no. 3, pp. 2743–2755, Mar. 2021.
+[22] X. Liu, H. Zhou, Z. Zhang, Q. Gao, and T. Ma, “Multipath cooperative         [45] T. Zhang, H. Li, S. Zhang, J. Li, and H. Shen, “STAG-based QoS support
+     routing in ultradense LEO satellite networks: A deep-reinforcement-               routing strategy for multiple missions over the satellite networks,” IEEE
+     learning-based approach,” IEEE Internet Things J., vol. 12, no. 2,                Trans. Commun., vol. 67, no. 10, pp. 6912–6924, Oct. 2019.
+     pp. 1789–1804, Jan. 2025.                                                    [46] W. Wei et al., “Iris: Toward intelligent reliable routing for software-
+[23] C. Li et al., “Multi-network-region traffic cooperative scheduling in             defined satellite networks,” IEEE Trans. Commun., vol. 73, no. 1,
+     large-scale LEO satellite networks,” J. Syst. Eng. Electron., vol. 35,            pp. 454–468, Jan. 2025.
+     no. 4, pp. 829–841, Aug. 2024.                                               [47] Y.-M. Du, L.-X. Cui, and X.-F. Guo, “The scientific research of reliabil-
+[24] P. He, J. Hu, X. Fan, D. Wu, R. Wang, and Y. Cui, “Load-balanced                  ity: From classical to quantum,” Physics, vol. 53, no. 3, pp. 147–156,
+     collaborative offloading for LEO satellite networks,” IEEE Internet               2024.
+     Things J., vol. 10, no. 21, pp. 19075–19086, Nov. 2023.
+                                                                                  [48] A. M. Stanković et al., “Methods for analysis and quantification of
+[25] L. He, S. Li, Z. Jia, J. Wang, and Z. Han, “Joint data compression and
+                                                                                       power system resilience,” IEEE Trans. Power Syst., vol. 38, no. 5,
+     task scheduling for LEO satellite networks,” IEEE Trans. Veh. Technol.,
+                                                                                       pp. 4774–4787, Sep. 2023.
+     early access, Apr. 29, 2025, doi: 10.1109/TVT.2025.3565571.
+[26] P. Peng, T. Xu, X. Chen, C. C. Zarakovitis, and C. Wu, “Blocked-             [49] Y. Feng, Y. Sun, and M. Peng, “Performance analysis in satellite commu-
+     job-offloading-based computing resources sharing in LEO satellite                 nication with beam hopping using discrete-time queueing theory,” IEEE
+     networks,” IEEE Internet Things J., vol. 12, no. 2, pp. 2287–2290,                Internet Things J., vol. 11, no. 7, pp. 11679–11692, Apr. 2024.
+     Jan. 2025.                                                                   [50] J. Cao, S. Zhang, Q. Chen, H. Wang, M. Wang, and N. Liu,
+[27] Q. Wei, Y. Chen, Z. Jia, W. Bai, T. Pei, and Q. Wu, “Energy-efficient             “Computing-aware routing for LEO satellite networks: A transmission
+     caching and user selection for resource-limited SAGINs in emergency               and computation integration approach,” IEEE Trans. Veh. Technol.,
+     communications,” IEEE Trans. Commun., vol. 73, no. 6, pp. 4121–4136,              vol. 72, no. 12, pp. 16607–16623, Dec. 2023.
+     Jun. 2025.                                                                   [51] N. Zhang, Z. Na, J. Tao, B. Lin, N. Zhang, and K. Zhao, “Time-varying
+[28] Z. Jia et al., “Service function chain dynamic scheduling in space-air-           graph and binary tree search based routing algorithm for LEO satellite
+     ground integrated networks,” IEEE Trans. Veh. Technol., early access,             networks,” IEEE Trans. Veh. Technol., vol. 72, no. 10, pp. 13683–13688,
+     Feb. 21, 2025, doi: 10.1109/TVT.2025.3543259.                                     Oct. 2023.
+[29] C.-S. Choi, “Modeling and analysis of downlink communications in a           [52] D. He et al., “Topology design and optimization of train communication
+     heterogeneous LEO satellite network,” IEEE Trans. Wireless Commun.,               network based on industrial Ethernet,” IEEE Trans. Veh. Technol.,
+     vol. 23, no. 8, pp. 8588–8602, Aug. 2024.                                         vol. 71, no. 1, pp. 844–855, Jan. 2022.
+

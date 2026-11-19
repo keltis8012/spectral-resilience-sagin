@@ -1,0 +1,591 @@
+Received September 18, 2017, accepted October 21, 2017, date of publication November 3, 2017, date of current version March 9, 2018.
+Digital Object Identifier 10.1109/ACCESS.2017.2769964
+
+
+
+
+Invulnerability Measure of a Military
+Heterogeneous Network Based on
+Network Structure Entropy
+XIUE GAO            1,2 , KEQIU LI1 , (Senior Member, IEEE), AND BO CHEN2
+1 School of Computer Science and Technology, Dalian University of Technology, Dalian 116024, China
+2 School of Information and Engineering, Dalian University, Dalian 116622, China
+
+Corresponding author: Bo Chen (chenbo20040607@126.com)
+This work was supported by the National Natural Science Foundation of China under Grant 61571074, Grant 61540024, Grant 61540023,
+Grant 91338104, and Grant 61301151.
+
+
+
+
+  ABSTRACT Military heterogeneous networks often suffer from node or edge failures due to attacks, which
+  lead to whole network topology segmentation or even paralysis. Therefore, structural invulnerability is the
+  major technical bottleneck that impedes the combat capability of military heterogeneous system. Nodes are
+  mainly considered in current methods, with little attention paid to edges. As such, current methods cannot
+  accurately evaluate the structural invulnerability of military heterogeneous networks. This paper presents a
+  new method of evaluating the survivability of military heterogeneous networks, based on network structure
+  entropy. A model of survivability is proposed based on the network irreversibility which considers not only
+  the nodes but also the edges. The node criticality is calculated by the level flow betweenness. Edge criticality
+  is put forward based on the edge correlation factor and information transmission efficiency. Simulation
+  results show that this invulnerability measure has the characteristics of high sensitivity and high precision,
+  which will provide a theoretical basis for designing and optimizing the structure of the military heterogeneous
+  network.
+
+  INDEX TERMS Complex network, invulnerability measure, military heterogeneous network, structure
+  entropy.
+
+
+I. INTRODUCTION                                                                                 network become the focus of attacks on both sides [4]. Mili-
+Maintaining the stability of modern infrastructures such as                                     tary heterogeneous networks often suffer from node or edge
+power systems, traffic networks, financial systems, military                                    failures due to attacks, which cause the topology partition or
+heterogeneous networks, and protecting them from failures                                       paralysis of the entire network [5]. The high invulnerability
+(random failures or intentional attacks) is an active topic of                                  of a military heterogeneous network is the basic premise to
+research in the study of network security [1]. A military het-                                  improve the combat capability of the integrated joint opera-
+erogeneous network is the carrier of modern warfare informa-                                    tional command system [6] as well as the efficient evaluation
+tion transmissions and the basis of integrated joint operations                                 of the entire combat efficiency and ability to complete the
+as well as the basic networks that ensure interconnection,                                      combat mission. Currently, researchers carry out research
+intercommunication and interoperability between each sys-                                       primarily on structure modeling and network robustness in
+tem [2]. A military heterogeneous network is the basis of seiz-                                 the field of military heterogeneous network based on complex
+ing information superiority, which is converted into decision                                   network theory and super network theory. In particular, the
+superiority and battle operation superiority in information                                     robustness of the network is mainly studied from the aspects
+warfare. A military heterogeneous network is not only the                                       of anti-survivability and invulnerability measurement. Fur-
+link to connect the early warning detection systems with the                                    ther analysis shows that static invulnerability and cascad-
+command and control systems, and firepower systems, etc.,                                       ing failure [7], [8] are the two main directions of network
+but is also important in guaranteeing that the operational ele-                                 invulnerability research. However, in terms of invulnerability
+ments provide a full and synchronized operations [3]. There-                                    measures, there is no suitable measurement to measure the
+fore, the key nodes and links of the military heterogeneous                                     invulnerability of military heterogeneous network. Therefore,
+
+                                            2169-3536 2017 IEEE. Translations and content mining are permitted for academic research only.
+6700                                              Personal use is also permitted, but republication/redistribution requires IEEE permission.      VOLUME 6, 2018
+                                           See http://www.ieee.org/publications_standards/publications/rights/index.html for more information.
+X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+the invulnerability of military heterogeneous networks has                   verification. Deller [27], [28] performed further research
+become a research hotspot [9], [10].                                         based on Cares’s IACM theoretical model, and simulation
+   Initial research focused on the invulnerability of complex                was performed based on Netlogo. This study preliminarily
+networks included work by Albert, who proposed an invul-                     verified the rationality of PFE as an evaluation index of the
+nerability measure index based on the maximum connected                      network operational effectiveness, but the simulation exper-
+subgraph and average path length [11]. At present, graph                     iments had significant limitations, including: the decision
+theory, complex network theory and super network theory                      nodes were not connected to the network, network scale was
+are the main basic theories used to study network invul-                     too small, and the difference of the node’s own ability was
+nerability. The research is primarily devoted to their influ-                not considered.
+ence on the topology and network performance. However,                          The evaluation indexes based on the network efficiency
+in the field of nonlinear control theory, such as adaptive                   include the network diameter, average diameter, average path
+fuzzy control [12], [13], adaptive intelligent control [14], and             length and network efficiency. Bian [29] proposed an effi-
+adaptive neural tracking control [15], the research core of                  cient algorithm for calculating the average diameter of a
+system robustness is the influence of external factors such as               directed double loop network when researching the minimum
+time delay and input saturation on system stability, rapidity                path graphs of double loop networks, and then simulated
+and accuracy. Therefore, some mature control theories cannot                 the relationship between the network and average diameters.
+be used directly in the research of network invulnerability.                 The study found that the average diameter is better than
+Subsequently, many scholars began to research the evalua-                    the network diameter to measure the efficiency of network
+tion methods of network invulnerability. This is mainly from                 transmission. Yen [30] put forward CENDY, a kind of algo-
+several aspects of research, such as the network connectivity,               rithm for network transmission efficiency, which can quickly
+network efficiency, node criticality and network dynamic                     calculate the betweenness centrality and average path length
+evolution [16].                                                              of a dynamic network. Wang [31] presented a new measure
+   On the topic of network connectivity, Ming [17] proposed                  of survivability, which is characterized by strong versatility
+the Network Recovery Degree (NRD) as the measure of com-                     and scalability, and the new measure can be applied to many
+plex network invulnerability; abstracted the connectivity of                 network models. However, the algorithm complexity of this
+nodes, service quality and connection degree; and defined the                method was high. Considering multiple failures, the connec-
+concept of Source-Destination Pair (SD Pair), which reflects                 tion state of the mobile terminal and the continuous Markov
+the overall network performance. Wu [18], [19] established                   chain are considered. Peng [32] proposed an evaluation model
+the theory of the spectral measure for complex network invul-                for survivability of Mobile Ad-hoc Networks (MANETs).
+nerability and proposed a natural connectivity index; this                   Ming [33] proposed new index architecture with 24 indicators
+measure calculated the weighted sums of different lengths                    based on the protection-detection-response (PDR) security
+of the closed loop, which described the redundancy of alter-                 model and R3 invulnerability rules, which can fully reflect the
+natives in the network. Wu [20] proposed the invulnerabil-                   invulnerability and apply to a variety of network models. Due
+ity measure of natural connectivity, which establishes the                   to the problem of the algorithm complexity, this index archi-
+relationship between the spectral characteristics and invul-                 tecture was not applicable to a large scale network. Yu [34]
+nerability of the complex network. Ernestro et al. [21], [22]                redefines the network efficiency to measure the efficiency of
+further researched the natural connectivity and local natural                information transmission for the multi class network, which
+connectivity of the weighted network. Wang [23] defined                      uses time-based decision criterion (TBDC) and monetary-
+the estimation rule of the network distance based on the                     based decision criterion (MBDC) standards to measure the
+characteristics of a large-scale network, which proposed an                  rationality of this index. The study shows that this index is
+invulnerability measure based on the subsystem failure dis-                  very effective.
+tance and entropy theory. This approach is applicable to                        In the aspect of node criticality, Dekker [35] used the
+the large-scale network, and the algorithm is simple but                     edge weight to measure key nodes in the large-scale complex
+imprecise. Rak [24] researched the invulnerability problem                   network, proposed an evaluation model of the network invul-
+of regional failure for a Wireless Mesh Network (WMN),                       nerability measure and the network invulnerability obtained
+which proposed three applicable invulnerability quantitative                 by calculating the node invulnerability. Yang [36] proposed
+evaluation methods, including the Regional Failure invul-                    an invulnerability evaluation index matrix for an instant
+nerability Function (RFS), p-partition invulnerability func-                 messaging network, which provided an instant messaging
+tion and expected total flow ratio as well as performing                     network invulnerability influence factor and the evaluation
+simulation and analysis of these three evaluation methods.                   index, determined by the entropy method.
+Li and Dekker [25], [26] proposed the use of the Perron-                        In terms of network dynamic evolution, Hwang [37]
+Frobenius characteristic value (PFE) for the Information Age                 proposed invulnerability evaluation methods aimed at both
+Combat Model (IACM) network adjacency matrix to measure                      dynamic and static combat systems, integrated the Dis-
+the network performance, but the author did not introduce                    crete Event Simulation Specification(DEVS) form theory,
+the specific application methods of IACM, validity of PFE                    System Equity Structure/Model Base (SES/MB) frame-
+and other problems by theoretical derivation or experimental                 work and agent technology, which has strong relevance.
+
+VOLUME 6, 2018                                                                                                                         6701
+                                                                      X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+Khalid [38] proposed a quantified invulnerability evaluation        levels, giving commanding orders to fire a strike node after
+model, which applied the time that the network switches to          cooperation and decision, providing battle effectiveness. The
+a normal working state under attack. And it conducted invul-        ability of information processing and transmission for the
+nerability analysis on the unreliable multi service queue with      military heterogeneous network is an important protection
+the processes of ‘‘arrive, services, fault and maintenance’’.       to improve the system combat capability. At the same time,
+Sazia [39] proposed two kinds of DEVS invulnerability eval-         nodes and links in the network guarantee the reliable opera-
+uation models based on soft recovery with reconstruction and        tion of the system. Therefore, both nodes and edges need to
+key revocation, verifying the feasibility of the two models at      be considered for the evaluation of survivability in military
+the same time.                                                      heterogeneous network.
+   The invulnerability measure not only reflects the ability of
+the infrastructure network to resist attacks, but also evaluates    A. NODE CRITICALITY
+the hazards caused by infectious diseases, rumors or viruses,       As a huge and complex system, the military heterogeneous
+and it is of great significance to evaluate the robustness          network not only has the typical characteristics of a complex
+of the network. Nevertheless, the invulnerability measures          network, it also has peculiar characteristics of structure hier-
+described above consider only the nodes, not edges, which           archy, load non-uniformity and more. An undirected network
+cannot accurately evaluate the structure invulnerability of         graph G=(V,E) can describe the military heterogeneous net-
+the military heterogeneous network. Inspired by the above           work structure, where V represents the node collections and
+discussion, in this paper, a new invulnerability measure is         E represents the edge collections. The number of nodes is N ,
+proposed for military heterogeneous network based on net-           and the number of edges is m. A = [aij ] is the adjacency
+work structure entropy. Compared with the existing results,         matrix of G, the element aij = 1, when there is an edge
+the main contributions of this paper are concluded as follows:      between node i and node j, otherwise, aij = 0.
+   • In this paper, a new method to evaluate the invulnerabil-         The initial information of all nodes in the military hetero-
+     ity of military heterogeneous networks based on network        geneous network is 1 (H (vj ) = 1), and only one node sends
+     structure entropy is proposed.                                 information at a time, other nodes receive information. Dur-
+   • A model of survivability that considers both the nodes         ing the information walk through the military heterogeneous
+     and the edges, is proposed based on the network irre-          network, if the degree of the node vj is kj and the information
+     versibility. In particularly, the node criticality is calcu-   content is H (vj ), the information content for nodes, which are
+     lated by the level flow betweenness, and edge criticality      connected to node vj , directly receives H (vj )/kj . In order to
+     is defined based on edge association factor and informa-       make sure that the total content of information is a fixed value,
+     tion transmission efficiency.                                  the value is returned to 0 after the node’s message is sent
+   • Simulation, and the comparison with existing related           out. The Level Flow Betweenness in military heterogeneous
+     results are provided to verify the rationality and effec-      network can be obtained, as:
+     tiveness of the metrics proposed by this paper.
+                                                                                                   N
+   • The invulnerability measurement proposed by this paper                                        X Hn−1 (vj )
+     would better reflect the network invulnerability against                         Hn (vi ) =                    · aij                   (1)
+                                                                                                            kj
+                                                                                                   j=1
+     both failure and attack, and it provides a theoretical basis
+     for designing and optimizing the structure of the military        where kj is the degree of node vj and Hn−1 (vj ) is the amount
+     heterogeneous network.                                         of information after an iteration. n is the iteration time, which
+   The rest of this paper is organized as follows: In Section II,   is not larger than the military heterogeneous levels.
+we propose node criticality based on the Level Flow Between-           Assuming that the adjacency matrix A of military hetero-
+ness (LFB) and, edge criticality based on edge correla-             geneous network is as follows:
+tion factors combined with information transfer efficiency.                                                         
+Section III establishes a model of structure entropy based on                            a11     a12    · · · a1N
+network invulnerability and provides its procedure algorithm.                           a21     a22     . . . a2N 
+                                                                                 A= .            .               .. 
+                                                                                                                    
+Experimental validation, analysis of the effectiveness and                              ..       ..               . 
+practicability of this invulnerability measure are given in
+                                                                                         aN 1 aN 2 · · · aNN
+Section IV. Section V is devoted to conclusion and future
+research direction.                                                    It can be seen from the algorithm description, the infor-
+                                                                    mation random walk for each time period requires N − 1
+II. NETWORK INVULNERABILITY                                         iterations. During the first time of the information random
+According to the combat theory of Orient – Observe – Decide         walk, it randomly selects the node vj as the start node in
+– Act (OODA), the combat processes of the Command and               the first iteration and searches for the nodes that are directly
+Control systems are as follows: observe node collection and         connected to node vj from other N − 1 nodes. The algorithm
+converge the situation information to intelligence processing       complexity of this step is as follows:
+nodes. These nodes distribute information after data fusion
+and processing to command nodes of all kinds and at all                                       f1 = o(N − 1)
+
+6702                                                                                                                             VOLUME 6, 2018
+X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+TABLE 1. Algorithm complexity chart.                                           1) EDGE CORRELATION FACTOR
+                                                                               The edge correlation factor is defined as the degree of influ-
+                                                                               ence of a certain edge by its two endpoints. The bigger the
+                                                                               node criticality is, the greater the influence on its edge is.
+                                                                               At the same time, with increasing command and control flow
+                                                                               distributed by nodes, the criticality of the edge is increased.
+                                                                               Thus, the edge correlation factor is obtained by quantifying
+                                                                               the influence coefficient of nodes. The edge correlation factor
+                                                                               between nodes vi and vj is as follows:
+                                                                                                       max(CV (vi ), CV (vj ))
+                                                                                               ηij =                                         (4)
+   Similarly, the algorithm complexity of the second iteration                                          CV (vi ) + CV (vj )
+is also approximately f2 = o(N − 1); in the same way, the
+complexity of the Nth iteration is fN = o(N − 1).                              2) INFORMATION TRANSMISSION EFFICIENCY
+   Thus, the algorithm complexity of one step is:                              The edge properties of military heterogeneous networks
+                                                                               include the transmission distance and link bandwidth. This
+                         F = f1 · f2 · · · · · fN                              paper constructs the coefficient matrix LE = [lij ]N ×N
+                                                                               between nodes as the transmission efficiency, where lij
+  After the D information random walk, the entire algorithm
+                                                                               satisfies:
+complexity of the key nodes identification is as follows:                                               (
+                                                                                                           1
+                                                                                                             , i 6= j
+      F 0 = DF = D(f1 · f2 · · · · · fN )                                                          lij = dij
+                                                                                                          1,   i=j
+           = D(o(N − 1) · o(N − 1) · · · · · o(N − 1))
+           = o(D(N − 1)N ) = o(DN 2 − DN ) ≈ o(DN 2 ) (2)                      dij is the space distance between nodes vi and vj .
+                                                                                  The average transmission efficiency Ii of any node vi can
+   The complexity of the eigenvector (EIG) in the common                       be calculated through lij as follows:
+matrix is almost close to o(N 4 ), algorithm complexity of
+                                                                                                     N                 N
+betweenness (BET) is about o(N 3 ), and complexity of the                                      2     X           2     X 1
+                                                                                    Ii =               lij =                                 (5)
+approximation flow betweenness (AFB) is about o(dia×N 2 ).                                 N (N − 1)         N (N − 1)   dij
+                                                                                                       j=1,j6=i                  j=1,j6=i
+The algorithm complexity of the LFB is proposed in this
+paper as o(D × N 2 ). The complexity comparisons of these                        This equation describes the transmission efficiency of the
+four methods are shown in Table 1.                                             node in a military heterogeneous network.
+   Level flow betweenness takes into account the character-
+istics of military heterogeneous network topologies (global                    3) EDGE CRITICALITY
+superiority) and network information walk paths (local supe-                   Combined with the edge correlation factor and information
+riority), which reduces the complexity of the algorithm and                    transmission efficiency, the edge criticality matrix W =
+becomes increasingly precise. Level flow betweenness can                       [wij ]N ×N is defined as:
+precisely describe node criticality. The definition of node
+                                                                                                         a12 I1 η12 · · · a1N I1 η1N 
+                                                                                                                                    
+criticality in the military heterogeneous network is as follows:                                I1
+                                                                                             a21 I2 η12             · · · a2N I2 η2N 
+                                                                                                                                    
+                                                                                                             I2
+                                                                                         
+                                                                                                                                    
+                           CV (vi ) = Hn (vi )                           (3)       W =            ..          ..      ..       ..      (6)
+                                                                                         
+                                                                                                  .           .       .        .    
+                                                                                                                                     
+                                                                                            aN 1 IN ηN 1
+                                                                                                                                    
+                                                                                                            ···     ···      IN
+                                                                                                                                    
+B. EDGE CRITICALITY
+The edge of military heterogeneous network is the path to                      where wij = aij Ii ηij is the edge criticality between nodes vi
+connect the two nodes, which plays an important role in the                    and vj , aij is the element of the adjacency matrix A. For
+structure and properties of military heterogeneous network.                    convenience of expression, set CE(eij ) = wij = aij Ii ηij .
+The communication of the two nodes will be interrupted if
+the edge is attacked, which makes the network performance                      III. INVULNERABILITY MEASURE BASED ON NETWORK
+decline and even results in paralysis of the global network.                   STRUCTURE ENTROPY
+Accordingly, the invulnerability evaluation of the military                    A. CRITICAL COEFFICIENT OF NETWORK
+heterogeneous network needs to consider the criticality of                     We consider both the node and edge criticality when mea-
+the network edge. The edge is affected by many factors in                      suring the criticality of the military heterogeneous network.
+military heterogeneous networks, the edge correlation factor                   The comprehensive critical degree of the node is defined
+and information transmission efficiency is the most important                  as CS(vi ):
+factors. Therefore, the quantitative results of the correlation                                                       1 X
+factor and information transmission efficiency can describe                             CS(vi ) = γ · CV (vi ) + µ ·        CE(eij )     (7)
+the edge criticality.                                                                                                |S|
+                                                                                                                          j∈S
+
+VOLUME 6, 2018                                                                                                                              6703
+                                                                         X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+where γ and µ are the weights of the node and edge criticality,
+γ + µ = 1. S is a set of nodes that are directly connected to
+the node vi .
+   The critical coefficient of node vi in the military heteroge-
+neous network is defined as Si :
+                                   N
+                                   X
+                   Si = CS(vi )/         CS(vi )               (8)
+                                   i=1
+
+B. MODEL OF NETWORK STRUCTURE ENTROPY
+Entropy is a uniformity measure of the network. Rudolf first
+proposed this concept in 1950 [40]. Entropy was originally            FIGURE 1. Military heterogeneous network model.
+used in thermodynamics. The more uniform the energy dis-
+tribution of the system is, the greater the entropy value is.         leapfrog-level command. A cooperative relationship consists
+By analogy, the distribution of this key coefficient of the           of internal and external cooperations. The number of nodes is
+network node reflects the invulnerability of networks when            N = 453 in the military heterogeneous network model, which
+they suffer attack. The more uniform the critical coefficient         includes 85 military heterogeneous nodes, 256 fire nodes
+distribution is, the stronger the invulnerability of the military     and 112 sensing nodes. The command level is 4. As shown
+heterogeneous network is. The network structure entropy is            in FIGURE 1, the red circles in the topology represent a
+calculated as:                                                        military heterogeneous node, blue square represents a fire
+                               n
+                               X                                      node, and black triangles, the sensing nodes. This paper uses
+                      E =−           Si InSi                   (9)    random and deliberate attack strategies to verify the network
+                               i=1                                    invulnerability.
+                                                                         With random attacks, the changes of the node struc-
+C. ALGORITHM REALIZATION
+                                                                      ture entropy and edge structure entropy are shown as in
+The detailed process steps of the invulnerability measure
+                                                                      FIGURE 2.
+model based on network structure entropy are as follows:
+   Step 1: Calculate node criticality. According to the struc-
+tural characteristics of a military heterogeneous network, and
+considering both global and local information, the criticality
+CV(vi ) of each node is calculated. CV(vi ) is equal to the level
+flow betweenness of node vi on the numerical value.
+   Step 2: Calculate edge criticality. The edge critical matrix
+is set up by computing the two factors that influence the
+edge criticality, yielding the criticality CE(eij ) of all edges in
+the military heterogeneous network, with eij being the edge
+between nodes vi and vj .
+   Step 3: Calculate the critical coefficient Si of network. The
+criticality of nodes and edges in a military heterogeneous
+network is obtained, which maps to the node comprehensive
+criticality CS(vi ). The critical coefficient Si of the network is
+then calculated.
+                                                                      FIGURE 2. The changes of the node and edge structure entropy under
+   Step 4: Calculate the network structure entropy. This paper        random attack.
+uses the critical coefficient Si of the network to calculate the
+network structure entropy                                                As shown in FIGURE 2, the changes of structure entropy
+                                                                      are different when the node and edge are attacked randomly
+IV. SIMULATION AND ANALYSIS                                           in a military heterogeneous network. The structure entropy
+To verify the rationality and effectiveness of the invulnera-         rapidly declines when the node is attacked. By contrast, the
+bility measurement for the military heterogeneous network             structure entropy decreases relatively gently when the edges
+based on the network structure entropy, a typical military            suffer attack. In other words, the military heterogeneous net-
+heterogeneous network model is shown in FIGURE 1. The                 work appears more vulnerable under node-based attack than
+command entities are abstracted into nodes and relation-              under edge-based attack, which implies that the node-targeted
+ships between entities are abstracted into edges. Addition-           attack is more destructive than the edge-targeted attack. This
+ally, different edges represent different links, which include        finding is consistent with the results of current studies [7].
+command and cooperative relationships. Among the relation-            When the nodes are attacked, the edges directly connected
+ships, the command relationship consists of the step-level and        with them will also be affected. Therefore, the nodes are
+
+6704                                                                                                                                VOLUME 6, 2018
+X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+more important than the edges in the military heterogeneous                  network connectivity coefficient and the network natural con-
+network. When assigning the parameters γ and µ in the                        nectivity. For the convenience of analysis, all the survivability
+structure entropy of a military heterogeneous network, we                    measures are normalized.
+need to notice that the weight of node criticality is bigger than               The average efficiency η is the sum of an inverse distance
+the edge. Two curves fit into one straight line in FIGURE 2.                 of any node pairs [24]. η is calculated as:
+   The fitting straight slopes of node kn and edge ke are                                                 2     X 1
+calculated when nodes or edges are under random attack. The                                      η=                                      (11)
+                                                                                                     N (N − 1)      dij
+solution formula of λ and µ is calculated as follows:                                                                 i6=j
+                         λ     kn    3                                          Obviously, η ∈ [0, 1], when there are no connecting paths
+                            =     ≈                          (10)
+                         µ     ke    1                                       linking any nodes, η = 0; and when the network is a complete
+   Based on λ + µ = 1, the weight of the node criticality is                 graph, η = 1. η stands for the transmission capability of infor-
+λ = 0.75 and weight of the edge criticality is µ = 0.25.                     mation flow in the network. The network average efficiency
+   The result of the network structure entropy is shown in                   measures the invulnerability of the military heterogeneous
+FIGURE 3 when the military heterogeneous network is under                    network from the information transmission path perspective.
+random and deliberate attack. The deliberate attack con-                     After a military heterogeneous attack, the efficiency is higher,
+tains a variety of attacks, including the random, degree-rank,               while there is better network survivability.
+approach degree-rank, eigenvector-rank, betweenness-rank,                       The relationship of the survivability and component num-
+and approximate flow betweenness-rank attacks.                               ber of subgraphs is reflected by the network connectivity
+                                                                             coefficient. It is defined as follows [41, 42]:
+                                                                                                                 1
+                                                                                                   C=              ω                     (12)
+                                                                                                             w Ni
+                                                                                                                  P
+                                                                                                         2    N         li
+                                                                                                                  i=1
+
+                                                                                where ω is the number of the connected subgraphs, Ni rep-
+                                                                             resents the number of nodes and li indicates the average
+                                                                             distance in the ith connected subgraphs. The average dis-
+                                                                             tance of the connected subgraphs reflects the invulnerability;
+                                                                             the smaller the average distance, the better the survivability.
+                                                                             However, when there are too many connected subgraphs in
+                                                                             the whole network, the network survivability will decrease
+                                                                             sharply.
+                                                                                In the literature [18], [19], it has been proven that the
+                                                                             natural connectivity and edge removal or addition are strictly
+                                                                             monotonic, so the natural connectivity can be used to describe
+FIGURE 3. The effect of network structure entropy by different attacks.
+                                                                             the network survivability. The natural connectivity of graph G
+                                                                             is defined as:
+   As shown in FIGURE 3, the network structure entropy
+                                                                                                                  N
+decreases slowly when the military heterogeneous network                                                     1 X λi
+suffers random failure. However, the network structure                                            λ = In(       e )                      (13)
+                                                                                                             N
+entropy drops swiftly when the network suffers deliberate                                                       i=1
+
+attack. From FIGURE 3, we can learn that the network                            where λi is the eigenvalue of adjacency matrix A(G) which
+structure entropy is still greater than 0.7 after 50 nodes are               belongs to graph G.
+removed randomly; there is little damage to network. How-                       The variation trend of invulnerability in a military het-
+ever, when 20 nodes are deliberately deleted, the network                    erogeneous network under six different attack strategies is
+structure entropy is less than 0.5, leading to the network com-              shown as FIGURE 4. Furthermore, FIGURE 4 (a) shows the
+munication capabilities becoming very poor. In particular,                   relationship between four invulnerability measures and ran-
+the network structure entropy is even less than 0.2 when 40                  dom failure. FIGURE 4(a)-(f) shows the relationship between
+nodes are deliberately attacked, which leads to poor network                 four invulnerability measures and different kind of deliberate
+connectivity and many isolated nodes. The results show that                  attacks.
+the military heterogeneous network is matched with the scale-                   As shown in FIGURE 4, when the military heterogeneous
+free characteristics of a complex network. This is to say,                   network is under random attack, the variation trend of net-
+the military heterogeneous network is much more robust to                    work structure entropy is relatively smooth, the curve is
+random attack but extremely fragile to deliberate attack.                    between the network average efficiency and network con-
+   To verify the effectiveness and rationality of the proposed               nectivity coefficient, which is close to network natural con-
+invulnerability measure, this study compares the network                     nectivity. This is due to the equal failure probability of each
+structure entropy with the network average efficiency, the                   node in the military heterogeneous network, so the network
+
+VOLUME 6, 2018                                                                                                                           6705
+                                                                             X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+       FIGURE 4. Effect of network invulnerability by different attacks.
+
+
+invulnerability decays slowly. Network connectivity coeffi-                   When the military heterogeneous network is deliberately
+cient and improved Albert algorithm in [42] have a similar                 attacked, the increase in the number of attacked impor-
+changing curve, and it modifies the error of Albert algorithm              tant nodes causes, the network invulnerability index to drop
+during the calculation of the network connectivity after a                 rapidly, raising the signigicance of deliberate attacks on
+large attack [11], so the simulation work in this paper also               network invulnerability. From the FIGURE 4, the decreasing
+supports the correctness of the research results in that litera-           trend of the network structure entropy is obviously faster
+ture [42].                                                                 than network average efficiency and network connectivity
+
+
+6706                                                                                                                                    VOLUME 6, 2018
+X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+coefficient. In particular, after the first 20 important nodes                    [3] X. Song, W. Shi, G. Tan, and Y. Ma, ‘‘Multi-level tolerance opinion
+are removed, the downtrend of network structure entropy is                            dynamics in military command and control networks,’’ Phys. A, Stat. Mech.
+                                                                                      Appl., vol. 437, pp. 322–332, Nov. 2015.
+the same as network connectivity coefficient. However, when                       [4] H. Yu, Z. Liu, and Y. J. Li, ‘‘Using local improved structural holes method
+the number of removed nodes exceeds 20, the downward                                  to identify key nodes in complex networks,’’ in Proc. 5th Conf. Meas.
+trend of network structure entropy is most obvious. This is                           Technol. Mechatronics Autom., Hong Kong, Jan. 2013, pp. 1292–1295.
+                                                                                  [5] N. Ghazisaidi, M. Scheutzow, and M. Maier, ‘‘Survivability analysis of
+because network invulnerability is less than 0.5 when the                             next-generation passive optical networks and fiber-wireless access net-
+number of deliberately deleted nodes is more than 20, and                             works,’’ IEEE Trans. Rel., vol. 60, no. 2, pp. 479–492, Jun. 2011.
+the network communication capabilities are very poor. Thus,                       [6] G. Yan, T. Zhou, B. Hu, Z.-Q. Fu, and B.-H. Wang, ‘‘Efficient routing
+                                                                                      on complex networks,’’ Phys. Rev. E, Stat. Phys. Plasmas Fluids Relat.
+the results show that the network structure entropy is more                           Interdiscip. Top., vol. 73, no. 4, pp. 046108-1–046108-4, Apr. 2006.
+sensitive than other invulnerability indices. In addition, when                   [7] S. Li, L. Li, Y. Yang, and Q. Luo, ‘‘Revealing the process of edge-based-
+20 nodes were deliberately attacked, the network structure                            attack cascading failures,’’ Nonlinear Dyn., vol. 69, no. 3, pp. 837–845,
+                                                                                      Aug. 2012.
+entropy was already less than 0.5. When the number of delib-
+                                                                                  [8] S. Li, L. Li, Y. Jia, X. Liu, and Y. Yang, ‘‘Identifying vulnerable nodes of
+erately removed nodes increased from 20 to 40, the network                            complex networks in cascading failures induced by node-based attacks,’’
+is at its most sensitive, with the largest drop is the network                        Math. Problems Eng., vol. 2013, pp. 938398-1–938398-10, Nov. 2013.
+structure entropy. When the number of deliberately removed                        [9] D. Scheidt and K. Schultz, ‘‘On optimizing command and control
+                                                                                      structures,’’ in Proc. 16th Int. Command Control Res. Technol. Symp.,
+nodes is larger than 40, the network structure entropy is less                        Quebec City, QC, Canada, 2011, pp. 1–26.
+than 0.2, there is almost no changes. This is because at this                    [10] Z.-H. Qu, P. Wang, C.-M. Song, and Z.-G. Qin, ‘‘Enhancement of
+time many nodes become isolated nodes which cannot com-                               scale-free network attack tolerance,’’ China Phys. B, vol. 19, no. 11,
+                                                                                      pp. 110504-1–110504-6, Jul. 2011.
+municate properly, the network communication capabilities                        [11] R. Albert, H. Jeong, and A.-L. Barabási, ‘‘Error and attack tolerance of
+are very poor. In brief, the network structure entropy has                            complex networks,’’ Nature, vol. 406, pp. 378–382, Jul. 2000.
+high precision and can better reflect the invulnerability of a                   [12] H. Wang, P. X. Liu, and P. Shi, ‘‘Observer-based fuzzy adaptive output-
+                                                                                      feedback control of stochastic nonlinear multiple time-delay systems,’’
+military heterogeneous network.                                                       IEEE Trans. Cybern., vol. 47, no. 9, pp. 2568–2578, Sep. 2017.
+                                                                                 [13] X. Zhao, H. Yang, W. Xia, and X. Wang, ‘‘Adaptive fuzzy hierarchical
+V. CONCLUSIONS                                                                        sliding-mode control for a class of MIMO nonlinear time-delay sys-
+                                                                                      tems with input saturation,’’ IEEE Trans. Fuzzy Syst., vol. 25, no. 5,
+To characterize the needs of the information war, the form                            pp. 1062–1077, Oct. 2016.
+of the warfare changes from platform-centric to network-                         [14] H. Wang, W. Sun, and P. X. Liu, ‘‘Adaptive intelligent control of nonaffine
+centric warfare, highlighting the confrontation between the                           nonlinear time-delay systems with dynamic uncertainties,’’ IEEE Trans.
+                                                                                      Syst., Man, Cybern., Syst., vol. 47, no. 7, pp. 1474–1485, Jul. 2017.
+two systems of systems (SoS) based networks. This paper
+                                                                                 [15] T. Zhang, X. Shi, Q. Zhu, and Y. Yang, ‘‘Adaptive neural tracking control of
+proposes an invulnerability measure based on the network                              pure-feedback nonlinear systems with unknown gain signs and unmodeled
+structure entropy for the military heterogeneous network,                             dynamics,’’ Neurocomputing, vol. 121, no. 18, pp. 290–297, Dec. 2013.
+and establishes a network structure entropy model. Simu-                         [16] K. Anand and G. Bianconi, ‘‘Entropy measures for networks:
+                                                                                      Toward an information theory of complex topologies,’’ Phys. Rev. E,
+lations analyze the impacts on the military heterogeneous                             Stat. Phys. Plasmas Fluids Relat. Interdiscip. Top., vol. 80, no. 2,
+network under random, deliberate and other kinds of attacks.                          pp. 045102-1–045102-4, Oct. 2009.
+Compared with other invulnerability measures, the measure                        [17] L. Ming et al., ‘‘A novel method for survivability test based on end nodes
+                                                                                      in large scale network,’’ KSII Trans. Internet Inf. Syst., vol. 9, no. 2,
+proposed by this paper has high sensitivity and precision, and                        pp. 620–636, Feb. 2015.
+it is able to reflect the invulnerability of military heteroge-                  [18] J. Wu, M. Barahona, Y.-J. Tan, and H.-Z. Deng, ‘‘Natural connectivity
+neous networks. The research method of this paper provides                            of complex networks,’’ Chin. Phys. Lett., vol. 27, no. 7, pp. 295–298,
+                                                                                      Jul. 2010.
+a new research approach for the measurement and analysis of                      [19] J. Wu, M. Barahona, Y.-J. Tan, and H.-Z. Deng, ‘‘Spectral measure of struc-
+military heterogeneous network invulnerability. At the same                           tural robustness in complex networks,’’ IEEE Trans. Syst., Man, Cybern. A,
+time, the invulnerability measurement proposed in this paper                          Syst., Humans, vol. 41, no. 6, pp. 1244–1252, Nov. 2011.
+                                                                                 [20] J. Wu, H.-Z. Deng, and Y.-J. Tan, ‘‘Spectral measure of robustness for
+can be used to evaluate the resilience capability of military                         Internet topology,’’ in Proc. 3rd IEEE Int. Conf. Comput. Sci. Inf. Technol.,
+networks.                                                                             Chengdu, China, Jul. 2010, pp. 50–54.
+   So far, the present research has only focused on the static,                  [21] E. Estrada, N. Hatano, and M. Benzi, ‘‘The physics of communicability in
+                                                                                      complex networks,’’ Phys. Rep., vol. 514, no. 3, pp. 89–119, May 2012.
+single layer, non-interacting network model. In fact, the mil-
+                                                                                 [22] Y.-L. Shang, ‘‘Local natural connectivity in complex networks,’’ Chin.
+itary heterogeneous network is a dynamic, interdependent                              Phys. Lett., vol. 28, no. 6, pp. 068903-1–068903-4, Jun. 2011.
+network, liable to attack. To this end, the research on the                      [23] C. Wang, L. Li, and G. J. Chen, ‘‘An entropy theory based large-scale
+invulnerability of the dynamic military heterogeneous net-                            network survivability measurement model,’’ in Proc. IEEE Int. Conf. Netw.
+                                                                                      Infrastruct. Digit. Content, Beijing, China, Sep. 2014, pp. 240–246.
+work model or cascading failures on military heterogeneous                       [24] J. Rak, ‘‘Measures of region failure survivability for wireless mesh net-
+network would be further research directions.                                         works,’’ Wireless Netw., vol. 21, no. 2, pp. 673–684, Sep. 2015.
+                                                                                 [25] X. Li, M. K. Ng, and Y. Ye, ‘‘MultiComm: Finding community structure
+                                                                                      in multi-dimensional networks,’’ IEEE Trans. Knowl. Data Eng., vol. 26,
+REFERENCES                                                                            no. 4, pp. 929–941, Apr. 2014.
+ [1] J.-W. Wang and L.-L. Rong, ‘‘Robustness of the western United States        [26] A. H. Dekker, ‘‘Analyzing C2 structures and self-synchronization with
+     power grid under edge attack strategies due to cascading failures,’’ Saf.        simple computational models,’’ in Proc. 16th Int. Command Control Res.
+     Sci., vol. 49, no. 6, pp. 807–812, Jul. 2011.                                    Technol. Symp., Quebec City, QC, Canada, Jun. 2011, pp. 1–11.
+ [2] Y.-S. Lan, Y. Kan, and W. Heng, ‘‘Delay assessment method for net-          [27] A. Tolk et al., ‘‘Applying the Information age combat model: Quantitative
+     worked C4ISR system architecture,’’ Syst. Eng. Electron., vol. 35, no. 9,        analysis of network centric operations,’’ Int. C2 J., vol. 3, no. 1, pp. 1–25,
+     pp. 1908–1914, Sep. 2013.                                                        Jan. 2009.
+
+VOLUME 6, 2018                                                                                                                                                6707
+                                                                                        X. Gao et al.: Invulnerability Measure of a Military Heterogeneous Network
+
+
+
+
+[28] S. Deller, G. Rabadi, A. Tolk, and S. R. Bowling, ‘‘Organizing for                                         KEQIU LI (SM’04) was born in Dalian, Liaoning,
+     improved effectiveness in networked operations,’’ in Operations Research                                   in 1971. He received the Ph.D. degree from the
+     for Unmanned Systems, vol. 17, J. R. Cares and J. Q. Dickmann, Eds.                                        Graduate School of Information Science, Japan
+     Hoboken, NJ, USA: Wiley, Mar. 2016, pp. 255–270.                                                           Advanced Institute of Science and Technology,
+[29] Q.-F. Bian, T.-T. Hang, H. Liu, and M.-Y. Fang, ‘‘Research on the diameter                                 in 2005, and the B.Sc. and M.Sc. degrees from
+     and average diameter of undirected double-loop networks,’’ in Proc. 9th                                    the Department of Applied Mathematics, Dalian
+     Int. Conf. Grid Cloud Comput., Nanjing, China, Nov. 2010, pp. 461–466.                                     University of Technology, in 1994 and 1997,
+[30] C.-C. Yen, M.-Y. Yeh, and M.-S. Chen, ‘‘An efficient approach to updating
+                                                                                                                respectively.
+     closeness centrality and average path length in dynamic networks,’’ in
+                                                                                                                   He also has two-year postdoctoral experience
+     Proc. IEEE 13th Int. Conf. Data Mining, Dallas, TX, USA, Dec. 2013,
+     pp. 867–876.                                                                                               with the University of Tokyo, Japan, from 2005
+[31] C. Wang, D. Wang, and Y. Dai, ‘‘Towards a unified framework for network         to 2007. He has been a Professor of computer science with the School
+     survivability measurement,’’ in Proc. 2nd Int. Conf. Netw. Secur., Wireless     of Computer Science and Technology, Dalian University of Technology,
+     Commun. Trusted Comput., Hubei, China, Apr. 2010, pp. 129–134.                  China, since 2007. He is a Ph.D. Tutor of computer science with the Dalian
+[32] S.-C. Peng, W.-J. Jia, and G.-J. Wang, ‘‘Survivability evaluation in large-     University of Technology, Dalian, Liaoning. He has authored over 100 tech-
+     scale mobile Ad-Hoc networks,’’ J. Comput. Sci. Technol., vol. 24, no. 4,       nical papers in computer network and security, web technology, multimedia
+     pp. 761–774, Jul. 2009.                                                         application, mobile agent technology and grid computing, many of them are
+[33] L. Ming, D. Wang, L. Zhang, X. Kuang, J. Tang, and C. Wang,                     in top tier high impact journals, such as the IEEE TPDS, the ACM TOIT, and
+     ‘‘Index system of network security and survivability,’’ in Proc. Int. Conf.     the ACM TOMCCAP. His main research interests are internet technology,
+     Instrum., Meas., Comput., Commun. Control, Beijing, China, Oct. 2011,           data center networks, cloud computing and wireless networks.
+     pp. 848–851.                                                                       Prof. Li was a recipient of the National Outstanding Youth Funds in
+[34] X.-J. Yu and S. Wang, ‘‘Measuring the network efficiency and the compo-         2012. He has chaired international conferences, and he is also a reviewer for
+     nent importance for multiclass transportation network,’’ in Proc. 2nd Int.      several reputable international journals and a committee member of several
+     Conf. Inf. Sci. Control Eng., Shanghai, China, Apr. 2015, pp. 801–804.
+                                                                                     international conferences. He is an Associate Editor of the IEEE TPDS and
+[35] A. H. Dekker, ‘‘Measuring the agility of networked military forces,’’
+                                                                                     the IEEE TC.
+     J. Battlefield Technol., vol. 9, no. 1, pp. 19–24, Mar. 2006.
+[36] S. Yang and Z. Zhang, ‘‘Entropy weight method for evaluation of invulner-
+     ability in instant messaging network,’’ in Proc. Internet Comput. Sci. Eng.,
+     Harbin, China, Dec. 2010, pp. 239–243.
+[37] H.-G. Hwang, H.-K. Kim, and J.-S. Lee, ‘‘An agent based modeling and
+     simulation for survivability analysis of combat system,’’ J. Korea Inst. Inf.
+     Commun. Eng., vol. 16, no. 12, pp. 2581–2588, Dec. 2012.
+[38] K. Al-Begain, A. Dudin, V. Klimenok, and S. Dudin, ‘‘Generalized sur-
+     vivability analysis of systems with propagated failures,’’ Comput. Math.
+     Appl., vol. 64, no. 12, pp. 3777–3791, Dec. 2012.
+[39] S. Parvin, F. K. Hussain, J. S. Park, and D. S. Kim, ‘‘A survivability
+     model in wireless sensor networks,’’ Comput. Math. Appl., vol. 64, no. 12,
+     pp. 3666–3682, Dec. 2012.                                                                                 BO CHEN was born in Wusheng, Sichuan,
+[40] X. He and Y. Wu, ‘‘Analysis of supply chain system stability based on                                     in 1972. He received the B.Sc. degree from the
+     network structure entropy,’’ in Proc. Int. Conf. Mech. Sci., Electr. Eng.                                 Hubei University of Automotive and Technology,
+     Comput., Jilin, China, Aug. 2011, pp. 1326–1330.                                                          Shiyan, China, in 1999, and the M.Sc. and Ph.D.
+[41] D. J. Watts and S. H. Strogatz, ‘‘Collective dynamics of ‘small-world’                                    degrees from the Dalian University of Technology,
+     networks,’’ Nature, vol. 393, no. 6684, pp. 440–442, 1998.                                                Dalian, China, in 2002 and 2005, respectively.
+[42] S. He, J. Cao, W. He, and Q. Liu, ‘‘A measure method for network                                             He has been a Professor of control science and
+     invulnerability based on improved Albert Algorithm,’’ in Proc. Int. Conf.
+                                                                                                               engineering with the School of Information and
+     Instrum., Meas., Comput., Commun. Control, Beijing, China, Oct. 2011,
+                                                                                                               Engineering, Dalian University, Dalian, China,
+     pp. 812–815.
+                                                                                                               since 2007. He is a Distinguished Professor in
+                                                                                     Liaoning province. He is a Ph.D. Tutor of control science and engineering
+                           XIUE GAO was born in Dalian, Liaoning, in 1976.           with the Changchun University of Science and Technology, Changchun.
+                           She received the B.Sc. and M.Sc. degrees from             He has authored over 50 journal and conference papers in complex network,
+                           the Dalian University of Technology in 2002 and           command and control network, human body composition, fault diagnosis,
+                           2005, respectively.                                       machine learning, and data mining, many of them are in top tier high impact
+                              She is currently pursuing the Ph.D. degree with        journals. His main research interests are computer network, command and
+                           the School of Computer Science and Technology,            control network, complex network.
+                           Dalian University of Technology, Dalian, China.              Prof. Chen received the National Science and Technology Progress Award
+                           Her research interests are mainly within the field        in 2011. He is a reviewer for several reputable international journals and
+                           of internet technology and intelligent control.           committee member of several international conferences.
+
+
+
+
+6708                                                                                                                                               VOLUME 6, 2018
+

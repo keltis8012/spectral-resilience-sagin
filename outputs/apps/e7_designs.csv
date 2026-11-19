@@ -1,0 +1,4 @@
+design,n_u,N,E,n_space,n_air,n_ground,Delta,rho1,connected
+SAGIN_6,6,98,430,80,6,12,19,0.9898,True
+SAGIN_12,12,104,440,80,12,12,19,0.9904,True
+SAGIN_24,24,116,463,80,24,12,19,0.9914,True

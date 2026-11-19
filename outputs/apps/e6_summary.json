@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "script": "e6_certification.py",
+  "python": "3.11.1",
+  "numpy": "1.26.4",
+  "networkx": "3.2.1",
+  "packages": "RESS-v3 experiment pipeline",
+  "runtime_s": 320.9,
+  "epoch": "2026-08-10T06:00:00+00:00",
+  "tle_dir": "datasets/hf_tle",
+  "seed_global": 20260810,
+  "panel_a_n": 23,
+  "panel_b_n": 115,
+  "constellations_connected": 17,
+  "constellations_total": 19,
+  "oneweb": "largest connected component used (one isolated vertex at threshold)",
+  "telesat": "excluded: disconnected at the calibrated threshold (N=4)",
+  "capture_definition": "capture_lb = int L / int rho_feasible is a lower bound on int L / int rho_exact (panel B reports the exact ratio)",
+  "link_threshold_protocol": "CALIB (criterion_protocol.py table); Iridium 4200 km",
+  "connectivity_check": "see e6_connectivity_audit.csv"
+ },
+ "statistics": [
+  {
+   "tag": "23 instances (constellations + 5 synthetic families)",
+   "n": 23,
+   "spearman_rho1Delta_capture": -0.8864,
+   "p_value": 1.82e-08,
+   "capture_median": 0.0759,
+   "capture_min": 0.0146,
+   "capture_max": 0.678,
+   "rho1Delta_median": 9.4167
+  },
+  {
+   "tag": "18 constellation cohort",
+   "n": 18,
+   "spearman_rho1Delta_capture": -0.9216,
+   "p_value": 5.618e-08,
+   "capture_median": 0.0596,
+   "capture_min": 0.0146,
+   "capture_max": 0.4652,
+   "rho1Delta_median": 9.9006
+  }
+ ],
+ "family_stats": {
+  "star": {
+   "n": 1,
+   "capture_lb_median": 0.678,
+   "rho1Delta_median": 0.975
+  },
+  "cycle": {
+   "n": 1,
+   "capture_lb_median": 0.2629,
+   "rho1Delta_median": 1.95
+  },
+  "grid": {
+   "n": 1,
+   "capture_lb_median": 0.0953,
+   "rho1Delta_median": 3.8889
+  },
+  "scale-free": {
+   "n": 1,
+   "capture_lb_median": 0.1348,
+   "rho1Delta_median": 15.6
+  },
+  "complete": {
+   "n": 1,
+   "capture_lb_median": 0.064,
+   "rho1Delta_median": 18.05
+  },
+  "constellation": {
+   "n": 18,
+   "capture_lb_median": 0.0596,
+   "capture_lb_min": 0.0146,
+   "capture_lb_max": 0.4652,
+   "rho1Delta_median": 9.9006
+  }
+ },
+ "panel_b": {
+  "n": 115,
+  "max_L_over_exact": 0.0,
+  "max_exact_over_greedy": 0.0,
+  "capture_exact_median": 0.6029,
+  "capture_exact_min": 0.0519,
+  "capture_exact_max": 0.8547
+ }
+}

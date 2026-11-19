@@ -1,0 +1,46 @@
+{
+ "env": {
+  "python": "3.11.1",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "numpy": "1.26.4",
+  "scipy": "1.12.0",
+  "networkx": "3.2.1",
+  "sgp4": "2.27",
+  "matplotlib": "3.8.3",
+  "cpu_logical": 16,
+  "nproc_used": null,
+  "git_commit": null
+ },
+ "seconds": {
+  "total": 40.0
+ },
+ "exact_certification": {
+  "instances": 16,
+  "all_match": true,
+  "mismatches": 0,
+  "seconds": 30.0
+ },
+ "adaptive_optimality": {
+  "instances": 22,
+  "total_steps": 424,
+  "total_mismatches": 0,
+  "seconds": 0.2
+ },
+ "replay": {
+  "instances": 51,
+  "all_myopic_match": true,
+  "n_exact_checked": 9,
+  "all_exact_match": true,
+  "seconds": 9.8
+ },
+ "star100_m2": {
+  "bb_helper": 1,
+  "expected": 1,
+  "tree_dp_profile_head": [
+   100,
+   1,
+   1,
+   1
+  ]
+ }
+}

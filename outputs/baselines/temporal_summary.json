@@ -1,0 +1,22 @@
+{
+ "period_min": {
+  "iridium24": 100.40319405680918,
+  "iridium80": 100.40319405680918
+ },
+ "link_km": 4200.0,
+ "epochs": 96,
+ "classification": {
+  "iridium24": {
+   "epochs": 96,
+   "admissible_all_concave": 96,
+   "inadmissible_all_nonconcave": 96,
+   "both": 96
+  },
+  "iridium80": {
+   "epochs": 96,
+   "admissible_all_concave": 96,
+   "inadmissible_all_nonconcave": 96,
+   "both": 96
+  }
+ }
+}

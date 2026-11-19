@@ -1,0 +1,31 @@
+{
+ "script": "e7_decision.py",
+ "python": "3.11.1",
+ "numpy": "1.26.4",
+ "networkx": "3.2.1",
+ "packages": "RESS-v3 experiment pipeline",
+ "runtime_s": 284.42,
+ "epoch": "2026-08-10T06:00:00+00:00",
+ "tle_dir": "datasets/hf_tle",
+ "seed_global": 20260810,
+ "kappa_grid": [
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9,
+  0.95
+ ],
+ "lambdas": [
+  0.1,
+  0.2,
+  0.3
+ ],
+ "designs": [
+  "SAGIN3(80,6,12)",
+  "SAGIN3(80,12,12)",
+  "SAGIN3(80,24,12)"
+ ]
+}

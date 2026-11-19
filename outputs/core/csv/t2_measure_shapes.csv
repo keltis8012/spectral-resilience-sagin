@@ -1,0 +1,16 @@
+profile,measure,measure_description,n_lambda,is_concave,n_second_diff_violations,min_second_diff,value_range
+convex_additive,density_decreasing,"admissible density, phi=2(1-q)",201,1,0,-4.992e-05,0.5078
+convex_additive,density_increasing,"increasing density, phi=2q",201,0,90,-1.133e-04,0.8191
+convex_additive,origin_atom_mix,0.3 delta_0 + 0.7 2(1-q)dq (allowed by A4),201,1,0,0.000e+00,0.0000
+convex_additive,interior_atom,delta_0.5,201,0,9,-1.138e-02,0.7415
+convex_additive,cantor_singular,middle-thirds Cantor measure (level 6),201,0,134,-2.582e-04,0.6235
+concave_sqrt,density_decreasing,"admissible density, phi=2(1-q)",201,1,0,-4.681e-05,0.2000
+concave_sqrt,density_increasing,"increasing density, phi=2q",201,1,0,-4.532e-04,0.4668
+concave_sqrt,origin_atom_mix,0.3 delta_0 + 0.7 2(1-q)dq (allowed by A4),201,1,0,0.000e+00,0.0000
+concave_sqrt,interior_atom,delta_0.5,201,1,0,-2.503e-03,0.2929
+concave_sqrt,cantor_singular,middle-thirds Cantor measure (level 6),201,1,0,-1.106e-03,0.3604
+iridium24_profile,density_decreasing,"admissible density, phi=2(1-q)",201,1,0,-4.975e-05,0.3765
+iridium24_profile,density_increasing,"increasing density, phi=2q",201,0,61,-5.134e-04,0.7701
+iridium24_profile,origin_atom_mix,0.3 delta_0 + 0.7 2(1-q)dq (allowed by A4),201,1,0,0.000e+00,0.0000
+iridium24_profile,interior_atom,delta_0.5,201,0,12,-5.000e-03,0.5250
+iridium24_profile,cantor_singular,middle-thirds Cantor measure (level 6),201,0,63,-1.414e-03,0.5692

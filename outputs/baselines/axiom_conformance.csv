@@ -1,0 +1,13 @@
+key,label,source,input,profile_function,admissible,violated,witness,implementation,monotone_violations
+eps,"spectral score, phi = 1 (this paper)","this paper, T1-T5",profile,yes,yes,none,epsilon_{phi=1} = R + 1/(2N) on realised profiles (T5),faithful,-
+R_profile,Schneider robustness index R (read off the profile),schneider2011,profile,yes,affine image,A1(iii) sharp normalisation,sup over the cone R = 1-1/N = 0.975 at N=40; identity R = eps - 1/(2N) (T5),faithful,-
+R_attack,Schneider R under adaptive degree attack,schneider2011,graph,no,no,not a profile functional,4 profile-preserving augmentations move R (max |dR| = 0.0139),faithful,348/1450 decrease
+H_deg,normalised degree entropy,"heuristic; Shannon form as in gao2018 Eq.(9), zhou2025 Eq.(27)",graph,no,no,A1 monotone extension / not a profile functional,4 profile-preserving augmentations move H (max |dH| = 0.0001),faithful,539/1450 decrease
+E_glob,Latora-Marchiori global efficiency,latora2001,graph,no,no,not a profile functional,4 profile-preserving augmentations move E (max |dE| = 0.0168),faithful,0/1450 decrease
+VI_norm,normalised vertex integrity,goddard1990,profile,yes,no,A5 mixture affinity,I(mixture) = 0.6464 > 0.5 I(rho1) + 0.5 I(rho2) = 0.6250,greedy evaluation (upper bound on exact I),-
+natconn,natural connectivity,wu2010,graph,no,no,not a profile functional; unbounded in N,4 profile-preserving augmentations move it (max |d| = 0.1488),faithful,0/1450 decrease
+lambda2,algebraic connectivity (Fiedler value),fiedler1973,graph,no,no,not a profile functional; unbounded in N,4 profile-preserving augmentations move it (max |d| = 0.0000),faithful,0/1450 decrease
+zhou,Zhou 2025 time-varying resilience Re (proxy),zhou2025 Eqs.(21)-(28),graph + removal order,no,no,not a profile functional (k-shell/importance entropy),"importance entropy needs the shell decomposition, not rho","proxy: PC=1, w=1, f=0, Q=KS*deg",-
+guo,Guo 2025 SATB service retention (proxy),guo2025 Eqs.(5)-(7),graph,no,no,not a profile functional (betweenness-ranked attack),"ranking depends on betweenness, not on rho","proxy: single window, SATB=betweenness, all pairs active",-
+xiao,Xiao 2025 absorption capability R_A (proxy),xiao2025 Eqs.(7)-(10),profile,yes,no,A4 standby concavity; A1(iii),"equals rho(1/N) = eps_{delta_{1/N}}; with rho=(1-q)^2 and c=1/N the standby curve has f-second-derivative +2.0 on [0,c] (secant slopes 1.96 then 1.99): convex, so A4 fails","proxy: Y=GCC, v_d=eta_d, w=1/2; R_D/R_C/R_T omitted",-
+gao,Gao 2018 structure entropy (auxiliary),gao2018 Eqs.(1)-(9),graph,no,no,not a profile functional,"LFB/edge-criticality weighting is graph-level, not profile-level",proxy: LFB depth n = N-1,-

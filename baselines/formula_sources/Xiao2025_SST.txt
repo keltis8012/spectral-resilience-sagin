@@ -1,0 +1,1112 @@
+REVIEW ARTICLE
+
+Resilience Enhancement and Evaluation
+Methods for Space–Air–Ground                                                                                      Citation: Xiao Z, Chen B, Mao T,
+Integrated Networks                                                                                               Han Z. Resilience Enhancement and
+                                                                                                                  Evaluation Methods for Space–Air–
+                                                                                                                  Ground Integrated Networks. Space
+Zhenyu Xiao1, Bangwen Chen1, Tianqi Mao1*, and Zhu Han2                                                           Sci. Technol. 2025;5:Article 0182.
+1                                                                                                                 https://doi.org/10.34133/space.0182
+ School of Electronics and Information Engineering, Beihang University, Beijing 100191, China. 2Department
+of Electrical and Computer Engineering, University of Houston, Houston, TX, USA.                                  Submitted 31 October 2023
+                                                                                                                  Revised 18 March 2024
+                                                                                                                  Accepted 28 March 2024
+*Address correspondence to: maotq@buaa.edu.cn                                                                     Published 8 August 2025
+
+Space–air–ground integrated networks (SAGINs) have been considered to be the trend of future 6G                   Copyright © 2025 Zhenyu Xiao et al.
+network development. In the presence of hostile interferers/attackers especially under military application       Exclusive licensee Beijing Institute of
+scenarios, the resilience of the SAGIN to various threats such as physical, electronic, and cyberattacks          Technology Press. No claim to original
+                                                                                                                  U.S. Government Works. Distributed
+can be crucial to guarantee desirable networking performance. This motivates advanced enhancement
+                                                                                                                  under a Creative Commons
+
+
+
+
+                                                                                                                                                            Downloaded from https://spj.science.org on August 08, 2026
+and evaluation schemes for the resilience of SAGIN. In this paper, the SAGIN resilience enhancement               Attribution License (CC BY 4.0).
+process is divided into 4 resilience enhancement phases, namely, resistance, absorption, recovery, and
+reconfiguration. Then, different resilience enhancement methods are discussed and analyzed within each
+phase, respectively. Further, considering that SAGIN is coupled by several cross-domain subsystems, the
+indicator system for resilience capabilities evaluation and evaluation methods of SAGIN are given. Firstly, the
+resilience capability of each subsystem is evaluated based on 4 indicators, namely, resistance, absorption,
+recovery, and reconfiguration capability. Then, by combining the resilience capability of the space-based,
+air-based, and ground-based communication subnetworks, the overall resilience enhancement capability
+of SAGIN is evaluated.
+
+
+
+Introduction                                                                   the network. Electronic attacks use electromagnetic, directed
+                                                                               energy, or anti-radiation weapons to attack SAGIN, which can
+Nowadays, the demand for ubiquitous data coverage for wire-                    interfere with and disrupt the system’s use of the electromagnetic
+less communications is increasing day by day, which cannot be                  spectrum. Cyberattacks exploit vulnerabilities and security flaws
+realized merely with ground-based networks with limited                        in SAGIN to attack systems and resources, and can eavesdrop,
+transmission distance and high deployment costs. This moti-                    jam, or tamper with communications information. Each type
+vates the incorporation of nonterrestrial networks like satellite              of attack, individually or in combination, may cause SAGIN
+and airborne communications. As a new type of network archi-                   node damage system degradation and inefficiency. Therefore,
+tecture integrated with satellite networks, air platforms, and                 there is a need to safeguard the resilience of SAGIN, i.e., the
+ground communication networks, the space–air–ground inte-                      ability of the system to cope with various disruptions, attacks,
+grated network (SAGIN) is a deep integration of cross-domain                   or changes, and to resist, absorb, recover, and reconfigure against
+heterogeneous multinetworks in terms of systems, technolo-                     disruptions from natural or man-made events [10]. Resilience
+gies, and applications, which has important strategic value and                enhancement aims to maximize the quality and availability of
+is considered as an inevitable trend for the development of future             system services, resist blocking attacks to maintain the normal
+6G networks [1]. SAGIN integrates the advantages of air-based,                 state of the system; and respond to damage by attacks by adap-
+space-based, and ground-based networks [2] to achieve constant                 tive adjustments so that the system can still recover to its previ-
+coverage of urban hotspots and coverage of remote areas, oceans,               ous normal state after an attack event [11].
+and air and space domains. It can provide users with ubiquitous
+mobile communication services [3] and support future applica-                  Related works and motivation
+tions such as emergency communication [4], near-space com-                     The study of resilience enhancement methods for SAGIN has
+munications [5,6], large-scale Internet of Things, holographic                 received increasing attention from a growing number of scholars.
+communication, and ecological remote sensing [7–9].                            Secinti et al. [12] proposed an air network management protocol
+    For military applications under the so-called denied environ-              based on a software-defined network architecture by tightly inte-
+ment, the operation of SAGIN is susceptible to physical, elec-                 grating resilience measures into the design of communication
+tronic, or cyberattacks from hostile forces, e.g., base stations,              networks, in response to the fact that communication in air com-
+ships, drones, satellites, and so on. Physical attacks cause damage            munication networks can be easily disrupted by environmental
+to SAGIN hardware devices, disrupt functions such as node                      obstacles or human interference. Chen and Hero [13] combined
+mobility and information transfer, and disrupt the topology of                 graph theoretic algorithms with a centrality metric to evaluate
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                                 1
+the network connectivity, and proposed an edge rewiring method       Contributions
+to improve the resilience of network connectivity when under         The existing research on resilience enhancement has limita-
+attack. To improve the resilience capability of software-defined     tions. Many of these studies only addressed general complex
+network systems, Ashraf and Yuen [14] proposed a network             networks. They were limited to enhancing the resilience capa-
+topology resilience scheme for multiswitch failures in software-     bilities of a particular aspect of the network in a specific context.
+defined networks, which installs backup switches at critical loca-   Therefore, this paper gives a resilience enhancement scheme
+tions to maximize the total throughput and demand satisfaction       for SAGIN systems. The resilience enhancement process is cat-
+of the network in the event of multiswitch damage from attacks       egorized into 4 phases: resistance, absorption, recovery, and
+and can simultaneously satisfy the connectivity, control-plane       reconfiguration. For each resilience enhancement phase, a com-
+latency constraints, and controller correlation constraints such     prehensive analysis of SAGIN resilience enhancement methods
+as capacity. Yang et al. [15] proposed a resilient network archi-    is carried out from the perspectives of physical layer anti-
+tecture for low Earth orbit (LEO) remote sensing satellite net-      jamming and anti-interception, system redundant link band-
+works. It used path-quality-aided and lifetime-aware dynamic         width resource allocation, dynamic topology networking,
+routing techniques to enhance the routing capability to cope         network resource allocation, and network cross-domain coop-
+with dynamic topology changes, and used hop-by-hop data              erative reconfiguration.
+transmission and data caching techniques to enhance the resil-           The current research on resilience evaluation methods is
+ience of satellite intermittent communication. This architecture     mostly limited to the evaluation of a few capability indicators of
+can effectively solve the problems of dynamic satellite network      the network. Therefore, considering that SAGIN is coupled by
+topology, intermittent intersatellite communication links, and       several cross-domain subsystems, the indicator system for resil-
+satellite access switching caused by the mobility of mobile ter-     ience capabilities evaluation and evaluation methods of SAGIN
+minals, and enhance the resilience of the satellite network.         are given. Firstly, the resilience capability of each subsystem is
+    In the SAGIN system, not only the resilience enhancement         evaluated based on 4 indicators, namely, resistance, absorption,
+
+
+
+
+                                                                                                                                             Downloaded from https://spj.science.org on August 08, 2026
+method but also a reasonable resilience enhancement method           recovery, and reconfiguration capability. Then, by combining the
+is needed. Much of the current research in resilience evaluation     resilience capability of the space-based, air-based, and ground-
+for SAGIN focused on the resilience capabilities of a system to      based communication subnetworks, the overall resilience enhance-
+adapt to absorb and recover after an attack. Vugrin et al. [16]      ment capability of SAGIN is evaluated.
+proposed that resilience is a function of absorptive capacity,           The main contributions of this paper are summarized as
+adaptive capacity, and recovery capacity. Absorptive capacity        follows:
+is the degree to which a system can absorb disruptions caused            1. The architecture of SAGIN is analyzed. The lack of resil-
+by shocks, adaptive capacity is the degree to which a system         ience capability of each domain system and the overall system
+can temporarily adapt to new disruptive environments, and            is analyzed.
+resilience is the degree to which a system can rebuild if it does        2. The SAGIN resilience enhancement process is divided
+not have an effective adaptive capacity. Balchanos et al. [17]       into 4 resilience enhancement phases, namely, resisting, absorb-
+proposed a quantitative resilience evaluation methodology. This      ing, recovering, and reconfiguring, and the SAGIN resilience
+evaluation method extended the system resilience evaluation          enhancement methods are discussed and analyzed for each
+framework by adding quantitative metrics to characterize the         phase, respectively.
+extent to which a system absorbs blow disturbances and recovers          3. The indicator system for resilience capabilities evaluation
+from them. Sterbenz and Kulkarni [18] proposed a quantitative        and evaluation methods of SAGIN are given. Based on the resil-
+resilience evaluation method based on the inherent properties        ience capability of each subsystem and each subnetwork, the over-
+of network structures. The evaluation method focused on              all resilience enhancement capability of SAGIN is evaluated.
+changes in the topology of the system network. Their results
+showed that the 6 factors of defense, detection, diagnosis, cor-     Organization
+rection, improvement, and recovery contribute to the design          The remainder of this article is organized as follows. In the
+of resilient networks that can be extended to other domains.         “SAGIN System Architecture” section, we analyze the SAGIN
+Li et al. [19] constructed a topological model of heterogeneous      system architecture and analyze the characteristics of SAGIN
+communication networks. To address the integrity of the resil-       domain systems and the overall system. Then, we summarize
+ience process, a new resilience process model was established,       the problem of insufficient resilience capability of SAGIN. In
+integrating the 4 processes of resistance, absorption, recovery,     the “Resilience Enhancement Methods of SAGIN” section, we
+and reconfiguration into a whole, proposing a new resilience         divide the resilience enhancement process of the SAGIN system
+evaluation formula, and accordingly proposing a task-oriented        into 4 phases. Then, we discuss the resilience enhancement
+resilience evaluation method.                                        methods corresponding to each phase respectively. In the
+    Complex and varied physical, electronic, and cyberattacks        “Resilience Evaluation Indicator System and Evaluation Methods
+have posed new challenges to the resilience capability of SAGIN      of SAGIN” section, we give the indicator system for resilience
+systems. Effective methods for quantitative evaluation of system     capabilities evaluation and evaluation methods of SAGIN, which
+resilience capability are urgently needed. Therefore, in this        can comprehensively and effectively evaluate the overall resil-
+paper, a 4-stage process model of dynamic stabilization, capa-       ience enhancement capability of SAGIN. Finally, we conclude
+bility degradation, capability recovery, and evolutionary recon-     the article in the “Conclusion” section.
+figuration of SAGIN systems under complex attacks needs to
+be established. A resilience capability evaluation index system
+consisting of 4 types of capabilities—resistance, absorption,
+                                                                     SAGIN System Architecture
+recovery, and reconfiguration—is established from the perspec-       The SAGIN system usually consists of 3 parts, namely, a space-
+tive of the 4 stages of the system.                                  based communication network, an air-based communication
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                  2
+network, and a ground-based communication network, as shown          which can receive information as ground-based user equipment
+in Fig. 1. In SAGIN, high-orbit satellites and low-orbit satellite   or upload data or control information to space-based or air-
+networks constitute a space-based communication network, usu-        based networks.
+ally with high-orbit satellites as the space-based backbone net-        The space-based communication network in SAGIN is a
+work and low-orbit satellites as the space-based access network      multilayer network synthesized from one or more satellite net-
+or space-based user equipment; unmanned aerial vehicle (UAV)         work topologies. The network is highly dynamic, with poor
+networks constitute an air-based communication network, which        concealment of nodes, whose flight trajectories can be observed
+can be used either as an extension of the space-based access         and predicted in real time. The network is vulnerable to attacks
+network or the terrestrial network to provide network services       by missiles, lasers, and other precision-strike weapons, with
+for terrestrial terminals or as the air-based user equipment to      unpredictable node or link failures. After key satellites are
+access the resources of the space-based network. Ground-based        destroyed, the performance of the entire satellite network will
+communication base stations, mobile communication terminals,         drop dramatically. Even cascade failures will occur, rendering
+and the like constitute ground-based communication networks,         the entire network ineffective. To achieve global coverage,
+
+
+
+
+                                                                                                                                        Downloaded from https://spj.science.org on August 08, 2026
+
+
+
+
+Fig. 1. SAGIN system architecture.
+
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                             3
+space-based communication network systems are large in scale,        such as geography and meteorology. The damage to the relay
+usually consisting of dozens or even hundreds of satellites, with    node by the strike is likely to cause a marked increase in the bit
+high construction costs, so measures need to be taken to             error rate of the space–space–earth link.
+improve the resilience of the system in both the construction           4. Resource constraints: Constrained by the nodes and loads
+and use phases. The air-based communication network in               of space-based and air-based communication networks, the
+SAGIN consists of clusters of UAVs, whose topology is in a           global network performance of the SAGIN system, such as
+state of dynamic change. Air-based communication networks            throughput and link utilization, is poor. The local network is
+usually need to perform different tasks in different areas and       prone to collapse and weak in resilience.
+practical application scenarios such as air-based battlefields and      The specialized architecture of the SAGIN system presents
+heterogeneous UAV cluster networks. They need to have the            a range of resilience issues. In the denied environment of the
+functional requirements of being able to realize multinode for-      battlefield, SAGIN faces complex attacks such as physical, elec-
+warding and distributed control of nodes. Therefore, a multihop      tronic, and cyberattacks. Any kind of attack may cause SAGIN
+UAV Ad Hoc self-organized communication network com-                 node destruction, system degradation, and inefficiency. The
+posed of UAV nodes is usually constructed, whose nodes are all       combined use of various attack methods will pose a greater
+free to move and have the functional modules of receiving and        threat to SAGIN. Therefore, resilience enhancement methods
+sending information. The nodes can be used as terminals or           need to be applied to safeguard the system’s communication
+routers and have flexible adaptive multihop information for-         tasks under external disturbances and attacks. In addition, a
+warding capability. In the construction and utilization phase        suitable resilience evaluation index system and evaluation
+of the air-based communication network, it is necessary to           method are adopted to conduct a comprehensive resilience
+solve the resilience problems such as unstable quality and           evaluation of the SAGIN system.
+capacity of UAV communication links, insufficient communi-
+cation bandwidth, and insufficient security of dynamic topol-        Resilience Enhancement Methods of SAGIN
+
+
+
+
+                                                                                                                                            Downloaded from https://spj.science.org on August 08, 2026
+ogy. In the ground-based communication network in SAGIN,
+                                                                     In this section, we divide the resilience enhancement process
+the mobile communication terminal realizes data transmission
+                                                                     of the SAGIN system into 4 phases. The resilience enhancement
+and exchange through the base station and antenna or Wi-Fi,
+                                                                     methods of the SAGIN system are analyzed based on the char-
+which has problems such as a small communication coverage
+                                                                     acteristics and behavior of the system in each phase.
+area. The signal is easy to be interfered with or intercepted.
+    Nowadays, software-defined networking (SDN) and net-
+work function virtualization (NFV) technologies are widely           The resilience enhancement process of SAGIN
+used in SAGIN to make the network more programmable,                 Francia and Bekera [22] proposed a resilience capability evalu-
+automated, and virtualized [20]. They will be able to markedly       ation framework that considers distributed defense, threat
+reduce the time to complete configuration updates and deci-          identification and diagnosis, system resource redundancy, and
+sions in SAGINs. They will improve the ability of SAGINs to          critical node backup of the SAGIN system. The lower bound
+recover adaptively and reconfigure quickly after attacks. They       of system effectiveness required for a SAGIN to accomplish a
+will also enhance the resilience of SAGINs at the physical, link,    communication task is referred to as the task baseline. There
+and network layers [21].                                             are 4 resilience capabilities required for SAGIN:
+    The new architecture of SAGIN, which integrates SDN and               1. Resistance capability: In the face of a certain intensity of
+NFV technologies, is more simplified, with better-centralized        physical, electronic, or cyberattacks, SAGIN can completely resist
+control capability and dynamic scalability. Cui et al. [1] pro-      the attacks and maintain the system’s effectiveness unaffected.
+posed a new 6G SAGIN architecture based on microservices.                 2. Absorption capability: After being attacked, SAGIN grad-
+It serviced and organically integrated the core network with the     ually adapts to the attack, stops the decline of system effective-
+access network so that the core network service functions could      ness as soon as possible, and minimizes the negative impact of
+also be deployed on the satellite base station, which greatly        the attack.
+reduced the access delay. Utilizing SDN and NFV technologies,             3. Recovery capability: After an attack makes SAGIN unable
+some of the functions of the core network and access network         to work normally, the system adapts to the attack based on the
+were integrated into the software, enabling flexible allocation      available resources and restores the system effectiveness to
+and dynamic deployment of network element functions.                 above the task baseline.
+    SAGIN is challenged by many resilience issues:                        4. Reconfiguration capability: SAGIN quickly reconfigures
+    1. Large network coverage and heterogeneous complexity:          the system after the attack with the help of additional resources,
+SAGIN consists of a combination of multiple cross-domain             so that the system effectiveness reaches or is higher than the
+networks, with different communication protocols and network         system effectiveness before the attack.
+resources between the layers, resulting in weak overall compat-           The above capabilities correspond to the resistance, absorp-
+ibility, scalability, and resilience.                                tion, recovery, and reconfiguration phases of the system resil-
+    2. High dynamics of satellite nodes and UAV nodes: The           ience enhancement process, as shown in Fig. 2.
+topology of SAGIN’s space-based and air-based communica-                  1. Resistance phase: The defense phase is the time period
+                                                                     [       ]
+tion networks changes in real time. The communication links          ﻿t0 ,tth before the system is damaged by an attack. The system
+are unstable, which can bring challenges to communication            is in the initial operation period. SAGIN guarantees the stable
+data transmission and system control.                                effectiveness of the system and monitors the change in the sys-
+    3. Large signal transmission delay and poor link quality: The    tem’s communication capability and efficiency. SAGIN prevents
+large cross-domain communication distance of SAGIN will              and prepares for possible attack damage and takes measures to
+bring about a large signal transmission delay. Communication         resist the blocking attack to maintain the normal state of the
+signals will be lost during propagation due to natural factors       system.
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                 4
+                                                                                                                                                Downloaded from https://spj.science.org on August 08, 2026
+Fig. 2. The resilience enhancement process of SAGIN.
+
+
+
+[ 2. Absorption        phase: The absorption phase is the time period     the level of strike damage for a shorter time period, when
+ ﻿tth , tss after the system has been damaged by an attack. The           there may be a slow, brief, and minor rebound in system
+           ]
+ system takes adaptive measures to improve its destruction resis-         effectiveness.
+ tance to minimize the degradation of the system’s communica-
+                                                                          [ 3. Recovery     phase: The recovery phase is the time period
+ tion effectiveness caused by the attack damage.    [ After] the system
+                                                                                  ]
+                                                                          ﻿ ss tr in which the resilience enhancement system takes recov-
+                                                                           t  , t
+ is damaged by an attack during time period tth , tre , the degree        ery measures to adaptively adjust to improve effectiveness based
+ of damage from the attack is evaluated and analyzed to derive            on available, undamaged resources to restore SAGIN effective-
+ the optimal threat absorption countermeasure. The resilience             ness to the effectiveness required for the task. At a certain point
+ enhancement system should minimize the length of this time               in the rapid increase in system effectiveness, a leapfrog state
+ period to reduce the risk of the SAGIN communication effec-              may occur, where the system’s communication capabilities are
+ tiveness being below the baseline and to meet the effective-             rapidly restored to above the task baseline.
+[ness requirements
+             ]            of actual task scenarios. During time period        4. Reconfiguration phase: The reconfiguration phase is the
+ ﻿tre , tmin , the resilience enhancement system gradually absorbs
+                                                                          time period ttr , tfinal in which the resilience enhancement sys-
+                                                                                       [          ]
+ attack destruction       and coexists with the threat after the time
+ period tth , tre resistance. The SAGIN effectiveness briefly             tem is quickly restored to its preattack state with the help of
+             [      ]
+ drops to a minimum and then rises under a combination of                 additional resources after the attack and recovery phases.
+ resistance and absorption measures, with the overall trend               During the reconfiguration phase, the system will also be opti-
+ being a gradual decline to a [minimum         ] in the effectiveness     mized for weak modules that are susceptible to damage from
+ steady state. During time period tmin , tss , the resilience enhance-    an attack to further increase its resistance to damage.
+ ment system is in the recovery decision-making phase in                      Aiming at the link, structure, and resource characteristics of
+ preparation for the subsequent recovery and reconfigura-                 SAGIN, this paper will analyze the SAGIN resilience enhance-
+ tion phases of system effectiveness enhancement. SAGIN                   ment methods from the 4 resilience enhancement phases,
+ communications effectiveness fluctuates near the minimum,                namely, the resistance phase, the absorption phase, the recovery
+ and the level of system uptake may be slightly higher than               phase, and the reconfiguration phase, respectively. It covers the
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                     5
+perspectives of physical layer anti-interference and anti-inter-      detection of covert jamming is required at the receiving end of
+ception, system redundant link bandwidth resource allocation,         the same-domain or cross-domain signaling transmissions.
+dynamic topology networking, network resource allocation, and         Zhang et al. [25] proposed a method for short-period covert
+network cross-domain cooperative reconfiguration.                     interference detection based on hidden Markov models in the
+                                                                      presence of unknown channel statistics of legitimate users.
+                                                                      First, the sliding window was used to process the signal at the
+Resilience enhancement methods in the
+                                                                      receiver to calculate the logarithmic received energy. Then, the
+resistance phase                                                      hidden Markov model of the system under attack was estab-
+Both internal self-interference and external malicious inter-         lished, and the parameters of the hidden Markov model with
+ference within the SAGIN system can block and disrupt the             the Expectation Maximization Algorithm were estimated. The
+communication links. They have an impact on the normal                study finally realized to make a hidden interference verdict
+communication function of the system. Therefore, in the resis-        under the condition of low false alarm probability. The method
+tance phase of the resilience enhancement process, mutual             was able to detect covert interference very effectively with
+interference within the system needs to be effectively resisted.      unknown a priori knowledge of node transmit power, path loss,
+When physical, electronic, cyber, and other attacks come, to          and noise power in each domain of the network.
+maintain the normal function of SAGIN, the system needs                   Han et al. [26] proposed a spatial anti-jamming scheme for
+to have a certain resistance capability. That is, the capability to   space-based communication networks in SAGIN. The com-
+completely resist threats from attacks of specific intensity and      munication confrontation between the hostile force jammers
+type in order to maintain the system's own performance unaf-          and the satellite nodes of the space-based communication
+fected, for example, the physical layer’s anti-jamming capabil-       network was modeled as a Stackelberg hierarchical anti-
+ity and anti-interception capability.                                 jamming routing game. A deep reinforcement learning-based
+    During the operation of the SAGIN system, from the inter-         routing algorithm (DRLR) was proposed to obtain a subset of
+
+
+
+
+                                                                                                                                         Downloaded from https://spj.science.org on August 08, 2026
+nal viewpoint of the system, the limited spectrum resources           available routes by using deep learning techniques to extract
+need to meet the needs of large-scale nodes in various domains        the effective environmental features of the highly dynamic
+for simultaneous communication. There is bound to be mutual           space-based communication network. A fast response anti-
+interference between multiple communication links in the same         jamming algorithm (FRA) based on the subset of available
+domain or different domains. For the interference problem of          routes was proposed to make fast anti-jamming decisions by
+SAGIN, the existing interference coordination schemes mainly          utilizing reinforcement learning techniques to deal with the
+utilize multidomain communication resources such as time              interactions between satellites and unknown jamming envi-
+domain, frequency domain, code domain, power domain, and              ronments. The satellite nodes of the space-based communica-
+air domain to avoid or mitigate interference. They also com-          tion network could adaptively make anti-jamming decisions
+monly used interference coordination and interference elimina-        based on the dynamic unknown jamming environment. The
+tion techniques. Interference coordination aims to mitigate the       algorithm had lower routing overhead and better anti-jamming
+interference within SAGIN through an effective interference           performance.
+management scheme. Airspace interference coordination tech-               The presence of line-of-sight channels in the air-based com-
+niques manage the interference in the network from the airspace       munication network in SAGIN exposes the air-based nodes to
+perspective. Shipon et al. [23] described the typical Coordinated     stronger cochannel air-to-air interference and makes them
+Multiple Point technique in airspace interference management          more susceptible to malicious attacks by ground-based jam-
+technique, which enables multiple transmitters in the system          mers. A large number of air-based nodes compete for limited
+to collaborate in transmitting data for the same node on the          spectrum resources while fighting against malicious external
+same time–frequency resources. The interference cancellation          interference. Traditional anti-jamming techniques at the physi-
+technique mainly refers to the use of signal processing tech-         cal layer of air-based nodes include Uncoordinated Frequency
+niques to achieve interference cancellation within SAGIN. Zhao        Hopping and Frequency Hopping Spread Spectrum, which
+et al. [24] described the interference alignment technique com-       tend to have high spectrum consumption and low efficiency in
+monly used in interference cancellation techniques, where the         a complex and dynamic spectral environment. Du et al. [27]
+source signals were processed from the perspective of the air-        proposed a decentralized anti-jamming channel access scheme
+space. The precoding was used to merge multiple interfering           for large-scale noncooperative air-based communication net-
+signals into a direction orthogonal to the desired signal, thus       works using a game-theoretic algorithm. The objective of each
+allowing the desired signal to be transmitted in the zero-            UAV-to-UAV (U2U) communication link was to find the opti-
+interference subspace.                                                mal channel selection strategy to maximize its throughput
+    Spectrum is the basic support of SAGIN. Outside the SAGIN         while avoiding cochannel interference from other U2Us and
+system, malicious attacks can interfere with the spectrum of          malicious interference from hostile force jamming devices. The
+the system. A common type of attack is reactive jamming.              distributed multi-UAV anti-jamming problem was formulated
+Reactive jamming continuously monitors the spectrum of each           as a Partially Observable Stochastic Game (POSG). The POSG
+domain node in the network. The jamming signal attacks the            problem was simplified to a mean-field game, in which each
+part of the spectrum occupied by one or more nodes only when          U2U link interacted only with the combined jamming from
+it detects the user transmission signal in the system. It destroys    the neighboring U2U links and the external hostile force jam-
+the signal transmission between nodes of the same domain or           ming devices. An adaptive anti-jamming channel selection
+between nodes across domains by injecting jamming signals             algorithm based on mean-field multi-intelligentsia reinforce-
+into the spectrum; reactive jamming is the most stealthy and          ment learning was proposed, which had superior performance
+efficient attack commonly used by hostile systems. In the resis-      in the case of a large number of UAV nodes in the air-based
+tive phase of the SAGIN resilience enhancement process, the           communication network.
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                              6
+Resilience enhancement methods in                                    allocation algorithm based on cognitive radio is usually used.
+the absorption phase                                                 Cognitive radio technology can detect the available redundant
+                                                                     channels, utilize the available redundant bandwidth, and per-
+In the absorption phase of the resilience enhancement process,       form spectrum management, which is a reliable and efficient
+SAGIN often adopts deployment scheduling of limited physical         communication technology under the limited redundant band-
+layer channels, bandwidth, and other redundant network               width resources in the physical layer. Air-based communication
+resources in various domains to enhance the system’s antide-         networks experiencing cyberattacks need to search and allocate
+structive capability and to ensure the normal conduct of system      limited physical layer redundant bandwidth, spectrum, and
+communication tasks.                                                 channels during the resilience enhancement absorption phase.
+    The network resources of SAGIN are diversified, and the ser-     Hosen and Peng [30] proposed a fuzzy logic algorithm-based
+vice demands under different combat task scenarios are different.    prioritization method for cognitive radio channel allocation for
+Thus, in the absorption phase of the resilience enhancement          air-based communication networks. The study employed a
+process, the planning scheduling and allocation of redundant         fuzzy logic algorithm to prioritize channels based on the maxi-
+network resources are extremely challenging. Liu et al. [28]         mum usage of redundant bandwidth channels, packet error rate,
+investigated the resource allocation problem for small and           and signal-to-interference noise ratio. After prioritizing the
+medium-sized units in SAGIN. Considering the association             channels based on the 3 parameters, channels were assigned to
+between network nodes to ground control and the connection           UAVs with different priorities.
+between base stations and unmanned nodes, subchannels and
+power allocation methods were designed to maximize the gain
+of nodes on subchannels. Lagrangian dyadic theory was intro-         Resilience enhancement methods in
+duced to solve the power allocation problem. Meanwhile, edge         the recovery phase
+computing was applied to SAGIN to load the combat tasks of           During the recovery phase of the resilience enhancement pro-
+the communication network system into the edge servers to            cess, the system adaptively adjusts itself based on available
+
+
+
+
+                                                                                                                                           Downloaded from https://spj.science.org on August 08, 2026
+improve the communication rate of the small and medium units         resources that have not been damaged by attacks. To resume
+of the communication network system. On the other hand, dis-         the normal conduct of the communications tasks, SAGIN
+tributing the computation of communication tasks to each ter-        should restore the system effectiveness to the minimum level
+minal node can reduce the impact of attacks against the central      of effectiveness required to accomplish the communications
+server on the system performance and enhance the resilience of       tasks. In the recovery phase, it is usually necessary to carry out
+SAGIN.                                                               the restoration of the dynamic networking adjustment of the
+    To efficiently allocate redundant bandwidth to the cross-        topology and routing of the nodes in each domain of the sys-
+domain terminal nodes of SAGIN in the case of system damage          tem. The allocation of network resources is also necessary.
+by strikes and to provide high-quality multicast communica-              Optimizing the multimode heterogeneous architecture of
+tion services to the nodes, a hierarchical bandwidth allocation      SAGIN can better control the dynamic networking recovery
+framework was proposed in Ref. [29]. LEO satellites were uti-        and network resource allocation of the system after impact
+lized to provide the UAVs with the sky-to-space unicast band-        damage, thus enhancing the resilience recovery capability of
+width. Each UAV was utilized to provide the ground-based             the system. Deploying SDN controllers dedicated to each net-
+unmanned vehicles or other receiving terminals with the air-         work segment in SAGIN on servers or in cloud computing can
+to-ground multicast bandwidth. The hierarchical bandwidth            realize dynamic adjustment of networking and dynamic man-
+allocation problem was formulated as a 4-stage Stackelberg           agement of network resources, during the recovery phase of
+game in which each participant’s objective was to maximize its       the resilience enhancement process [31]. The system adopted
+utility. The existence of Stackelberg equilibrium was proved         a layered network structure, which was divided into an infra-
+through game analysis by inverse induction. The optimal lay-         structure layer, a control layer, and an application layer. The
+ered bandwidth allocation strategy of the system was solved by       infrastructure layer adopted resource virtualization to abstract
+using the convex optimization method and gradient descent            virtual resources from physical resources such as computing,
+iterative algorithm, which resulted in a high bandwidth utiliza-     storage, and communication in different network segments, and
+tion of the system.                                                  deployed network services on a collection of virtual resources,
+    In the air-based communication network, redundant resource       which was conducive to reducing the interference to nodes by
+scheduling faces technical challenges, such as marked time-          dynamically mapping virtual and physical resources. In the
+varying channel environment, limited coverage of multi-UAV           control layer, SDN controllers were organized in a hierarchical
+cluster multiplexing communication system, and easy mutual           manner with the functions of communicating and controlling
+interference between air-based nodes in the same channel.            physical resources in each layer. In the recovery phase of the
+These challenges lead to limited performance of resource             resilience enhancement process, the control layer efficiently
+scheduling algorithms. They also lead to a serious reduction         utilizes heterogeneous network resources and recovers network
+of throughput and transmission rate of data transmission in          functions at different layers, by adaptively adjusting the beam
+the air-based communication network under the threat of              guidance of SAGIN satellites, controlling the movement trajec-
+attack. Therefore, when using the limited physical layer of          tory of drones, allocating resource blocks, and many other
+redundant channel bandwidth resources in the absorption              means. In the recovery phase, users can operate network hard-
+phase, it is necessary to fully perceive the channel dynamic envi-   ware facilities through the application layer, carry out data traf-
+ronment and carry out dynamic adaptive allocation of redun-          fic management, etc. The application layer can direct the data
+dant channels and bandwidth of the air-based communication           traffic of communication tasks to different access points to
+network, to realize efficient and resilient communication under      achieve load balancing, or dynamically change the routing to
+limited redundant resources. The redundant channel bandwidth         avoid congestion. It can efficiently utilize the existing resources
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                7
+that have not been damaged by the attack and improve the                damaged or malfunctioning again by a strike, in-orbit recovery,
+communication performance of the system.                                reconfiguration, and upgrading are more difficult, which will
+    Low-orbit satellites in space-based communication net-              have a greater impact on the system communication and com-
+works move fast. They have highly dynamic network topologies            putation. Therefore, in the reconfiguration stage, edge comput-
+and are prone to unpredictable node failures or link failures           ing methods can be used in the SAGIN cross-domain cooperative
+after being damaged by attacks. Therefore, during the recovery          reconfiguration process to reduce the dependence of certain
+phase of the resilience enhancement process, the routing of             communication tasks on the space-based communication net-
+satellite nodes needs to be adaptively adjusted to improve the          work, thus reducing the damage to the system effectiveness
+performance of the restored space-based communication net-              caused by the damage of the space-based nodes by impact.
+work as soon as possible. Lu et al. [32] proposed a routing             Deploy mobile edge computing servers on nodes such as drones,
+scheme for fast response to link failures. The routing scheme           unmanned vehicles, and unmanned ships. Then, Compute
+is based on Dijkstra’s algorithm and a scalable routing algo-           offloading techniques are incorporated into the network archi-
+rithm to minimize the end-to-end transmission delay. This               tecture to offload tasks to appropriate offload sites for computa-
+satellite dynamic routing algorithm was capable of detecting            tion. Such an approach reduces network latency and energy
+the link state and adjusting the next hop routing according to          consumption and improves system resilience. Nguyen et al. [35]
+the link state. When a satellite detected a link failure, a notifica-   investigated the computation offloading problem in SAGIN by
+tion packet was sent to its neighbors to adjust the routing path.       jointly optimizing partial computation offloading, UAV trajec-
+The notification packet would also be sent to the head node to          tory control, node schedule, computation, and resource alloca-
+recalculate the routing table. The link status was detected by          tion. The system used multiple UAV-mounted edge servers and
+sending messages at intervals during message transmission. If           a cloud server with controllable UAV trajectories. Ground-based
+one of the links fails, the node would immediately update its           network nodes can reach the cloud server via multihop LEO
+own link status database and notify all reachable neighboring           satellite communications. In order to minimize the weighted
+
+
+
+
+                                                                                                                                              Downloaded from https://spj.science.org on August 08, 2026
+nodes. The node reduced the transmission delay and packet               energy consumption of the domain nodes while satisfying the
+loss rate of the network by measuring the delay, packet loss            maximum delay constraints for the underlying computational
+rate, route convergence time, routing overhead, and controlling         tasks, the nonconvex optimization problem was solved using an
+the sending interval with reasonable routing overhead.                  alternating optimization approach. Five subproblems, namely,
+    When an attack damages the UAV nodes of the air-based com-          node scheduling, partial offloading control and time slot bit
+munication network, adaptive adjustment based on the resources          allocation, computational resource allocation, bandwidth allo-
+of the air-based nodes that were not damaged by the attack is           cation, and multi-UAV trajectory control were solved itera-
+required to improve performance. At this time, it is necessary to       tively until convergence. Among them, the successive convex
+analyze the coverage of the communication area covered by the           approximation method was used to solve the nonconvex band-
+damaged node. It is also necessary to adjust the coverage radius        width allocation and UAV trajectory control subproblems.
+of other non-attack-damaged air-based nodes to restore the cov-         Bertaux et al. [20] proposed a multicontroller reconfiguration
+erage of the target communication area. Zhu and Zheng [33]              deployment strategy for SDN in SAGIN. The SDN control plane
+proposed to adjust the coverage radius of the node by adjusting         was divided into 2 layers, with the primary control layer
+the height or the transmit power of the air-based node to achieve       deployed on the ground-based network and the secondary
+the full coverage recovery of the target communication area. The        control layer deployed on the space-based network. The SDN
+study further conducted the coverage recovery analysis to deter-        data plane was divided into 3 layers: space-based network, air-
+mine the height adjustment range and the transmit power of the          based network, and ground network. A multiobjective optimi-
+air-based node to get the numerical results. In the recovery phase      zation algorithm was applied to reduce the average delay of the
+of resilience coverage, the allocation of existing unimpacted dam-      network and improve the controller load balancing.
+aged network resources was also required. Fan et al. [34] con-              In the reconfiguration phase, after adding new satellite node
+ducted a joint study of node placement and communication                resources to the space-based communication network, the
+resource allocation problems for air-based communication net-           intersatellite communication environment becomes more and
+works. The transmission power, bandwidth, transmission rate,            more complex, due to the increase in the size of the satellite
+and UAV position of each link were jointly optimized to maxi-           constellation and the high dynamics of the satellites. It is dif-
+mize the system throughput. A nonconvex optimization problem            ficult to avoid the loss of the topological information in the
+was constructed to solve the conditions that maximize the sum           selection of the communication transmission path, and the
+of end-to-end data transmission rates on all communication              routing path becomes more unreliable. Han et al. [36] proposed
+links of the system. The globally optimal solution was obtained         a time-varying topology model and a dynamic routing algo-
+by equivalently transforming the formulated nonconvex opti-             rithm for space-based communication networks. The algorithm
+mization problem into a monotone optimization problem that              integrated the effects of satellite topology and link attributes to
+achieved a globally optimal solution.                                   optimize the routing paths of the satellite network, improved
+                                                                        the adaptability of satellite routing, and reduced the network
+Resilience enhancement methods in the                                   delay. The study integrated link attribute models such as signal-
+reconfiguration phase                                                   to-noise ratio, link duration, and buffer queue in a time-varying
+In the reconfiguration phase of the resilience enhancement              satellite network topology model. The link utility was quantized
+process, the SAGIN system needs to be quickly restored to the           as the weights of the links. The weighted time-varying satellite
+preattack state with the help of supplemental resources after           model was constructed. A dynamic routing algorithm based
+the attack is over.                                                     on link utility is designed to select routing paths. The algorithm
+   In SAGIN, the number and type of satellites in the space-            was able to adapt to changes in the topology of the space-based
+based communication network are relatively small. After being           communication network to ensure the stability and continuity
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                   8
+of data transmission. It showed marked improvement in per-               indexes and methods for each of the 4 resilience capabilities of
+formance in terms of packet loss rate, end-to-end average delay,         the SAGIN subsystems. In the “Overall resilience enhancement
+and average throughput.                                                  capability of SAGIN system” section, we give the resilience evalu-
+    In the reconfiguration phase, after adding new air-based             ation methods for each subsystem and each subnetwork, which,
+node resources to the air-based communication network, the               in turn, gives the resilience evaluation method for the overall
+network topology needs to be dynamically reconfigured in order           SAGIN system.
+to restore the communication services of the system quickly and
+with high quality. Chen et al. [37] investigated the topology
+reconfiguration of air-based communication networks. By intel-           Resistance capability evaluation
+ligently optimizing the flight trajectories of air-based nodes,          The resistance capability metrics are used to measure the ability
+optimizing the topology of the air-based communication net-              of the SAGIN system to detect analyze and predict various
+work, and constructing a dynamic UAV Service Function Chain              types of attacks, and finally evade or counteract the attacks.
+(SFC), the latency and energy consumption of the UAVs for                The resistance capability metrics reflect the system’s resistance
+completing the service were jointly optimized to reduce the              to destruction before being attacked. The resistance capability
+latency of the UAVs for completing the communication service.            index comprehensively considers SAGIN’s physical layer anti-
+The study saved the UAVs’ energy consumption and maximized               jamming and anti-interception capabilities in the face of attacks.
+the net benefit of the SFC end-to-end communication service.             It evaluates the capability of SAGIN to completely resist a certain
+Then, a deep reinforcement learning method was applied to                degree of interference or attack so that its performance is not
+solve the optimization problem. A real-time decision-making              affected. A heuristic expression for the resistance capability
+algorithm based on deep Q-network for multi-UAV actions was              evaluation metrics is given based on the weighted sum method
+proposed to jointly plan multi-UAV trajectories.                         according to 4 metrics, namely, categories of resistance to
+                                                                         threats, systematic covertness, time for threats disposal, and suc-
+
+
+
+
+                                                                                                                                                Downloaded from https://spj.science.org on August 08, 2026
+                                                                         cess rate of resisting threats.
+Resilience Evaluation Indicator System and                                   1. Categories of resistance to threats
+Evaluation Methods of SAGIN                                                  The categories of resistance to threats Cd is defined as the
+Considering the high mobility and heterogeneous complexity               types of attacks that can be defended against, recognized, and
+of the system nodes, when SAGIN performs complex com-                    detected by the SAGIN during the defense phase of the resil-
+munication tasks, it needs to schedule and allocate the overall          ience enhancement process. They may contain threats such as
+system resources, and assign the communication tasks to mul-             physical layer node damage x1, physical layer link damage x2,
+tiple subsystems to accomplish them collaboratively. Therefore,          continuous interference x3, intermittent interference x4, and
+for the overall resilience evaluation for SAGIN, the resilience          covert interference x5. The evaluation method is:
+of all subsystems needs to be evaluated comprehensively first.               ﻿                         (    )         (     )
+                                                                                          Cd = k1 FN Edef + k2 FN Edet                   (1)
+Then, based on the different coupling relationships between
+subsystems when performing different tasks, the overall system               Among them,
+resilience capability evaluation results are obtained.                       ﻿
+    In the resilience evaluation for SAGIN subsystems, the time-
+                                                                                          {               ({               })
+                                                                                             Edef = FEdef x1 , x2 , ⋯ , xN
+liness, survivability, and scalability of the system need to be                                           ({               })            (2)
+                                                                                             Edet = FEdet x1 , x2 , ⋯ , xN
+considered comprehensively. Aiming at SAGIN with the char-
+acteristics of heterogeneous complexity, high dynamics of nodes,
+poor quality of communication links, and limited resources, and              FEdef and FEdet are defendable attack category judgment
+based on the resilience guarantee process and method, the resil-         functions and identifiable detection attack category judgment
+ience capability evaluation indicator system of SAGIN is estab-          functions, respectively. Their outputs are the set of defendable
+lished. It covers 4 resilience capabilities of resistance, absorption,   attack categories and the set of identifiable detection attack
+recovery, and reconfiguration, as shown in Fig. 3.                       categories, respectively,       are subsets of the set of all attack
+                                                                                                   which }
+                                                                         categories X = x1 , x2 , ⋯ , xN . k1 and k2 are the attack cate-
+                                                                                          {
+    The overall SAGIN system consists of 3 communications
+subnetworks, space-based, air-based, and ground-based, with              gory weights, which can be adjusted according to the actual
+each domain’s communications subnetwork consisting of mul-               usage scenario. The categories of resistance to threats Cd are the
+tiple subsystem units. The subsystems have different functions           weighted sum of the number of defendable attack categories
+and tasks, and some subsystems exist across domains. Therefore,          and the number of identifiable detection attacks.
+the resilience capability of the overall SAGIN system is not only            2. Systematic covertness
+related to the respective resilience capability of all subsystems            The systematic covertness Cc is defined as the likelihood that
+but also related to the resilience capability of subnetworks in          a SAGIN identification detects an attack and is still able to
+each domain. Therefore, the resilience capability of each sub-           communicate covertly without being accurately attacked after
+system unit is first evaluated individually by 4 indicators,             employing means of defending against the threat in the case of
+namely, resistance, absorption, recovery, and reconfiguration            a strike. The systematic covertness is evaluated as follows:
+capabilities. Then, the resilience capability of subnetworks in              ﻿
+                                                                                                       FN(CCN)
+each domain, i.e., space-based, air-based, and ground-based                                       Cc =                                    (3)
+communication subnetworks, is evaluated. Finally, the resil-                                             FN(X)
+ience capability of the overall SAGIN system is obtained.                   CCN is the set of attack categories that the system can suc-
+    In the “Resistance capability evaluation”, “Absorption capability    cessfully conceal. FN(⋅) is an elemental discriminant function
+evaluation”, “Recovery capability evaluation”, and “Reconfiguration      whose output is the number of elements within the set.
+capability evaluation” sections, we give the resilience evaluation           3. Time for threats disposal
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                     9
+                                                                                                                                                    Downloaded from https://spj.science.org on August 08, 2026
+
+
+
+
+Fig. 3. Indicator system for resilience capabilities evaluation of SAGIN.
+
+
+
+   The time for threats disposal TD,xi is the time spent by the                  The success rate of resisting against threats PD,xi is the ratio
+system from the detection of attack xi to the successful isolation          of the number of successful defense against type xi attacks to
+and blocking of attack xi. The method of evaluation is:                     the number of all type xi attacks after the system has been
+   ﻿                                                                        attacked multiple times by type xi threats over a period of time
+                TD,xi = ERTrec,xi − ERTdet,xi                  (4)
+                                                                            ﻿ . It is evaluated as:
+                                                                            T
+    ERTdet,xi is the moment when attack xi is detected. ERTrec,xi                ﻿
+                                                                                                          ∑              � �
+                                                                                                             ti ∈T ERNxi ti
+is the moment when attack xi is isolated and blocked.                                            PD,xi = ∑              � �                   (5)
+    4. Success rate of resisting against threats                                                              ti ∈T ENxi ti
+
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                        10
+   ENxi ti is the number of type xi attacks in time period ti.            The decay rate of global effectiveness vd,xi is defined as the
+        ( )
+
+﻿ RNxi ti is the number of successful defense against type xi
+E
+       ( )                                                             average rate of system effectiveness loss after a system is
+attacks on the system in time period ti.                               attacked by type xi. It is evaluated as:
+   The comprehensive evaluation metric RD for SAGIN resis-                ﻿
+                                                                                                      Y      − Ymin
+tance capability evaluation is determined by a combination of                                 vd,xi = max                            (9)
+                                                                                                       te,xi − tb,xi
+categories of resistance to threats, systematic covertness, time
+for threats disposal, and success rate of resisting against threats:      Ymax and Ymin denote the performance values before and
+   ﻿                                                                   after the system is attacked by type xi, respectively. tb,xi and te,xi
+  RD = wCd Cd + wCc Cc +
+                            ∑        (
+                                 wxi wTD e−TD,xi + wPD PD,xi
+                                                               )       denote the beginning and end moments of a type xi attack,
+                                                                 (6)   respectively.
+                           xi ∈Edef
+                                                                          The absorption capability evaluation metric RA for SAGIN
+    wxi represents the weights of different defensible attack cat-     absorptive capacity evaluation is determined by the percentage
+egories xi, and wCd, wCc, wTD, and wPD represent the weights of        of decay in effectiveness and the decay rate of global effective-
+defensible threat categories, system concealment, threat dis-          ness, which is evaluated as follows:
+posal time, and success rate of defensible threats, respectively.         ﻿                ∑      [               (           )]
+All the weights can be flexibly adjusted according to the specific                 RA =        wxi wv e−vd,xi + w𝜂 1 − 𝜂 d,xi
+                                                                                                                                       (10)
+tasks. Adaptive optimal rationing of the weights can be realized                         xi ∈Edet
+with the help of intelligent optimization technology. Setting
+                                                                          wxi denotes the weights of different detectable attack catego-
+appropriate weights can make the value of RD between 0 and
+                                                                       ries xi, and w𝜂 and wv denote the weights of the percentage of
+1, i.e., realize the normalization of resilience evaluation indexes.
+                                                                       decay in effectiveness and decay rate of global effectiveness,
+                                                                       respectively. The appropriate weights are set to normalize the
+Absorption capability evaluation
+
+
+
+
+                                                                                                                                                Downloaded from https://spj.science.org on August 08, 2026
+                                                                       absorption capability evaluation index RA.
+The absorption capability metric is used to measure how much
+the effectiveness of the communication capability of a SAGIN           Recovery capability evaluation
+system is affected by an attack, reflecting the system’s ability to    Recovery capability is used to measure the ability of the SAGIN
+resist destruction after an attack. The absorption capability          system to recover the system communication performance based
+index synthesizes a number of efficiency values of SAGIN after         on the adaptive adjustment of the existing resources after the
+an attack. It includes the efficiency of redundant bandwidth           system has been damaged or downgraded by an attack, reflecting
+allocation at the physical layer, redundant node link allocation       the ability of the system to partially or completely recover the
+at the network layer, resource conflict management, and cross-         initial operation state after a perturbation. The recovery capabil-
+domain node collaboration. It evaluates the capability of SAGIN        ity index comprehensively considers the effectiveness of dynamic
+to gradually absorb and adapt to the attack after it has been          networking, heterogeneous distributed deployment, node topol-
+attacked, to stop the degradation of system performance as soon        ogy and routing adjustment, and network resource scheduling
+as possible, and to minimize the negative impact of the attack.        after the system has been damaged by different degrees of attack.
+The heuristic expression of the absorption capacity evaluation         It evaluates the capability of SAGIN to adaptively adjust based
+metrics is given based on the weighted sum method according            on existing resources to improve system performance to guar-
+to 2 metrics: percentage of decay in effectiveness and decay rate      antee the normal fulfillment of combat or communication tasks
+of global effectiveness.                                               after the attack makes the system unable to work normally. Based
+    The effectiveness of the SAGIN system is reflected by the          on the 3 metrics of effectiveness recovery factor, rate of effective-
+network capacity index, which refers to the maximum data               ness recovery, and success rate of recovery, a heuristic expression
+transmission capacity that the whole network can achieve under         for the recovery capability evaluation index is given based on
+certain conditions. It is an important evaluation index of the         the weighted sum method.
+network carrying capacity. The network capacity C is the prod-             1. Effectiveness recovery factor
+uct of the number of service flows in the network F , and the              The effectiveness recovery factor is the maximum degree of
+maximum reachable service rate cmax. The network capacity of           the lost capability that can be recovered by executing the resil-
+a SAGIN system is characterized using the effective amount of          ience guarantee recovery measures after the system is attacked
+information transmitted by the system per unit of time:                by type xi. It is measured by the ratio of the system performance
+    ﻿                                                                  value when the system is restored to the stable state to the sys-
+                          Y = C = Fcmax                         (7)
+                                                                       tem performance value in the initial state. The evaluation
+    1. Percentage of decay in effectiveness                            method is:
+    The percentage of decay in effectiveness 𝜂 d,xi refers to the          ﻿
+rate at which a system loses effectiveness after a type xi attack.                                         Yr,xi
+It is evaluated as:
+                                                                                                     𝜌xi =
+                                                                                                            Yd                         (11)
+    ﻿
+                                Yd − Ymin,xi                              𝜌xi is the effectiveness recovery factor. Yr,xi is the system
+                       𝜂 d,xi =                                 (8)    effectiveness value at steady state. Yd is the initial state system
+                                    Yd
+                                                                       effectiveness value.
+   Yd is the initial state effectiveness of the system without an          2. Rate of effectiveness recovery
+attack. Ymin,xi refers to the minimum state threshold of system            The rate of effectiveness recovery ΔCxi is the ability of a
+effectiveness after the system has been attacked by type xi.           system to quickly return to a steady state in a finite amount of
+    2. Decay rate of global effectiveness                              time after an attack of type xi. It is evaluated by:
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                    11
+   ﻿                               Yr,xi − Ymin,xi                            ﻿                   Tcon,xi = TC2,xi − TC1,xi                 (15)
+                          ΔCxi =                                   (12)
+                                       Trec,xi
+                                                                              TC1,xi and TC2,xi are the start and end times of the resource
+     Yr,xi is the value of system effectiveness at steady state. Ymin,xi   reconfiguration scenario algorithm generation, respectively.
+is the value of system effectiveness just after the type xi attack.           2. Time for rapid deployment of resources
+﻿ rec,xi is the time required for the system to recover from the
+T                                                                             Time for rapid deployment of resources Tfd,xi is the time
+lowest point of effectiveness to steady state.                             taken to complete the generation of dynamic deployment of
+     3. Success rate of recovery                                           system resources to satisfy the task needs based on the resource
+     The success rate of recovery PC,xi is the number of attacks           replanning scheme after experiencing a type xi attack, as evalu-
+from which the system successfully recovers from type xi                   ated by:
+threats as a proportion of the number of attacks from all type                ﻿                             ∑N1
+﻿xi threats that need to be recovered over a period of time T . It                                 Tfd,xi =     Tmj,xi                 (16)
+ is evaluated as follows:                                                                                     j=1
+     ﻿
+                                                                              Tmj,xi denotes the time required for reconfiguration and
+                                  ∑            � �
+                                    ti ∈T Recxi ti
+                 PC,xi = ∑       �      � �         � ��          (13)     deployment of functional node j within a single subsystem. N1
+                            ti ∈T ENxi ti − ERNxi ti                       denotes the number of functional nodes in a single subsystem.
+     Recxi ti is the number of attacks of type xi threats success-
+            ( )                                                                3. Success rate of reconfiguration
+                                                                               The success rate of reconfiguration Pcon,xi refers to the per-
+fully recovered in time period ti. ENxi ti − ERNxi ti is the
+                                               ( )          ( )
+                                                                           centage of successful reconfiguration events of the system using
+total number of attacks of type xi threats to be recovered in time         a resilience enhancement approach over time after experiencing
+period ti. Successful recovery is defined as the effectiveness             a type xi attack, as evaluated by:
+recovery factor 𝜌xi > 𝜌0,xi. 𝜌0,xi is a specific threshold, which              ﻿
+
+
+
+
+                                                                                                                                                     Downloaded from https://spj.science.org on August 08, 2026
+                                                                                                                       � �
+ needs to be determined based on specific task requirements,
+                                                                                                         ∑
+                                                                                                           ti ∈T Conxi ti
+ scenario information, etc.                                                       Pcon,xi = ∑       �    � �            � �          � �� (17)
+     The comprehensive evaluation index RC for SAGIN recovery                                 ti ∈T ENxi ti − ERNxi ti − Recxi ti
+capability evaluation is determined by the effectiveness recov-                Conxi ti and ENxi ti − ERNxi ti − Recxi ti are the total
+                                                                                     ( )            ( )           ( )           ( )
+ery factor, rate of effectiveness recovery, and success rate of            number of successful reconfiguration events and events requir-
+recovery together. The evaluation method is:                               ing reconfiguration in time period ti, respectively. The success-
+     ﻿                      [                                 ]            ful reconfiguration is defined as the system performance after
+                    ∑                        − 1
+            RC =        wxi w𝜌 𝜌xi + wΔC e ΔCxi + wPC PC,xi       (14)     reconfiguration Ycon,xi ≥ Y0,xi . Y0,xi is a specific threshold,
+               xi ∈Edet                                                    which needs to be determined according to the specific task
+                                                                           requirements, scenario information, and other values.
+   wxi denotes the weights of different detectable attack catego-
+                                                                               The comprehensive evaluation index RT for SAGIN recon-
+ries xi. w𝜌, wΔC, and wPC denote the weights of the effectiveness          figuration capability evaluation is jointly determined by resource
+recovery factor, rate of effectiveness recovery, and success rate          replanning time, resource rapid deployment time, and recon-
+of recovery, respectively. The appropriate weights are set to              figuration success rate. The evaluation method is:
+normalize the recovery capability evaluation index RC.                         ﻿          ∑       [                                         ]
+                                                                                  RT =       wxi wcon e−Tcon,xi + wfd e−Tfd,xi + wP Pcon,xi
+                                                                                                                                              (18)
+Reconfiguration capability evaluation                                                  xi ∈Edet
+Reconfiguration capability refers to the ability to utilize avail-
+                                                                              wxi denotes the weights of different detectable attack catego-
+able supplemental resources to quickly reconstruct the SAGIN
+                                                                           ries xi. wcon, wfd, and wP denote the weights of time for resource
+and restore it to the preattack state. The reconfiguration capa-
+bility reflects the ability of the system to replan and allocate           reprogramming, time for rapid deployment of resources, and
+resources to ensure the highest efficiency of task execution when          success rate of reconfiguration, respectively. The appropriate
+the SAGIN is damaged by an attack or when the system tasks                 weights are set to normalize the reconfiguration capability
+are changed. The reconfiguration capability index comprehen-               evaluation metric RT .
+sively considers the efficiency of SAGIN to replenish network
+resources such as communication node links and network cross-              Overall resilience enhancement capability of the
+domain collaborative reconfiguration after the end of an attack.           SAGIN system
+It evaluates the capability of SAGIN to quickly reconfigure after          Combining the resistance, absorption, recovery, and reconfigu-
+the end of an attack to restore system performance at or above             ration capability evaluation methods, the resilience evaluation
+the preattack level. Based on 3 metrics, time for resource repro-          of a single system of SAGIN is carried out. Then, the resilience
+gramming, time for rapid deployment of resources, and success              capability for multisystem coupling of SAGIN is evaluated by
+rate of reconfiguration, a heuristic expression for reconfigura-           utilizing the with-or-logic relationship between the subsystems.
+tion capability evaluation metrics is given based on the weighted          The resilience evaluation process of a single subsystem is shown
+sum method.                                                                in Fig. 4. The resilience capability evaluation method of a single
+     1. Time for resource reprogramming                                    subsystem is:
+     Time for resource reprogramming is the time consumed by               ﻿
+SAGIN to generate a resource allocation scheme that meets the
+                                                                                       R0 = wRD RD + wRA RA + wRC RC + wRT RT             (19)
+requirements of new task execution after experiencing a type                  RD, RA, RC, and RT represent the system’s resistance, absorption,
+﻿xi attack, which is evaluated as:                                         recovery, and reconfiguration capability evaluation indicators,
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                         12
+                                                                    respectively. wRD, wRA, wRC, and wRT are the weights, respectively.
+                                                                    Setting appropriate weights normalizes the value of R0.
+                                                                        The next step is to evaluate the resilience capabilities of sub-
+                                                                    networks in each domain:
+                                                                        1. A space-based communications network can be repre-
+                                                                    sented by an undirected connectivity graph, where the vertices
+                                                                    of the graph represent the satellite nodes in the network and the
+                                                                    edges represent the wireless communications links. To evaluate
+                                                                    the resilience of a space-based communication network, it is
+                                                                    necessary to consider the ability of the system to accomplish the
+                                                                    communication task when the satellite or link is damaged by a
+                                                                    strike and the topology of the network keeps changing as a result
+                                                                    of the movement of the satellite and the continuous switching
+                                                                    of interplanetary links.
+                                                                        The space-based communication
+                                                                                                 {           network
+                                                                                                                }      is modeled as a
+                                                                    simple graph G(V ,E). V = v1 ,v2 , ⋯ ,vm is the set of vertices,
+                                                                          {           }
+                                                                   S﻿ = s1 ,s2 , ⋯ ,sn is the set of cut points of the graph G, and
+                                                                   S﻿ ⊆ V . E is the set of edges. The nodes are weighted according
+                                                                    to the importance of the satellite nodes in the communication
+                                                                    task of                } point weights of the vertex set V are
+                                                                           { the system. The
+                                                                   W﻿ = w1 ,w2 , ⋯ ,wm . The degree of resilience of the assign-
+                                                                    ment of the space-based communication network G(V ,E) is
+
+
+
+
+                                                                                                                                           Downloaded from https://spj.science.org on August 08, 2026
+                                                                    defined as:
+                                                                        ﻿            ∑
+                                                                              ⎧       wi + 𝜏 (G − S) ��
+                                                                                              W                                     ⎫
+                                                                              ⎪ vi ∈S                 �
+                                                                    T(G) = min⎨                       �S ⊆ V (G),𝜔(G − S) > 𝜔(G) = 1⎪
+                                                                                                                                    ⎬
+                                                                                                      �
+                                                                              ⎪        𝜔(G − S)       �                             ⎪
+                                                                              ⎩                       �                             ⎭
+                                                                                                      �
+                                                                                                                                   (20)
+                                                                      (G − S) denotes the graph G remaining after deleting the cut
+                                                                   points and their edges. 𝜔(G − S) denotes the number of con-
+                                                                   nected branches of (G − S). 𝜏 W (G − S) denotes the maximum
+                                                                   value of the weight sum of the vertices of each connected
+                                                                   branch of (G − S).
+                                                                      In the space-based communication network, the satellite
+                                                                   moves at high speed. In order to ensure the continuity of com-
+                                                                   munication when performing the communication task, the
+                                                                   satellite beam, communication link, and network topology need
+                                                                   to be switched continuously. Assume that there are n switching
+                                                                   models of (space-based communication
+                                                                                             )                 network topology at
+                                                                   moment t : G1 ,G2 , ⋯ ,G(n , and the probability
+                                                                                                          )         of occurrence of
+                                                                   each topology model is p1 ,p2 , ⋯ ,pn , ﻿p1 + p2 + ⋯ + pn = 1.
+                                                                   Then, the value of resilience capacity of space-based commu-
+                                                                   nication network at moment t is:
+                                                                      ﻿
+                                                                                                  ∑n
+                                                                                                          ( )
+                                                                                       K(G)t =        pi T G i t               (21)
+                                                                                                    i=1
+                                                                       The value of the resilience capacity of a space-based com-
+                                                                   munication network in a time period consisting of T moments
+                                                                   is:
+                                                                       ﻿
+                                                                                                 1∑
+                                                                                                    T
+                                                                                          SS0 =        K(G)t                  (22)
+                                                                                                 T t=1
+                                                                      2. In the information interaction model of the air-based
+                                                                   communication network [38], the UAV nodes in the system
+                                                                   periodically send messages to other nodes with the probability
+                                                                   of generating a message during the cycle:
+                                                                      ﻿                           𝜇 N
+                                                                                            𝜇t = 0                          (23)
+Fig. 4. The resilience evaluation process of a single subsystem.                                   Nt
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                               13
+where 𝜇0 is the initial message probability and N is the initial                                      tss − t0
+size of the air-based communication network. Nt is the number             ﻿                     𝜏=
+                                                                                                     tfinal − t0                  (31)
+of nodes of the system that have not been damaged by the strike
+at the current moment.
+    The system effectiveness is expressed in terms of the com-            ﻿                             yR
+munication capacity of the air-based communication network,                                        𝜌=
+                                                                                                        yD                        (32)
+which is defined as the total amount of messages received by
+the system at the moment t :
+    ﻿                                                                     ﻿                             1
+                                 Nt                                                      𝜍=                                       (33)
+                                 ∑
+                                                                                              1+e[ −0.25(SNRdB −15)]
+                        YA (t) =    Ri (t)                 (24)
+                                   i=1                                     The system undergoes the process of recovering from Nat
+     Ri (t) is the amount of messages arriving at the target node      attack damages. Si is the destruction recovery resilience value
+i﻿ at time t . Due to the high mobility of the nodes of the air-       of recovering from each attack damage. The value of the resil-
+ based communication network, the dynamic change of the                ience capability of the air-based communication network SA0
+ distance between the nodes, the frequent change of the topol-         is calculated as:
+ ogy of the system network, and the influence of the shortest              ﻿                        Nat
+ path of information transmission, the real-time communica-                                        �       wSi
+                                                                                            SA0 =       ∑Nt j Si                  (34)
+ tion between the UAV nodes is poor [39]. Therefore, the mes-                                                  w
+                                                                                                    i=1
+ sage time sensitivity is used to represent the system effectiveness                                      j=1 S
+ of the air-based communication network:
+     ﻿                                                                 where wRi is the weight and 𝛽 is the weighting factor:
+
+
+
+
+                                                                                                                                          Downloaded from https://spj.science.org on August 08, 2026
+                                   Nt Ri (t)
+                                  ∑   ∑ di                             ﻿
+                        YA (t) =             Δj                 (25)                          wRi = (1 − 𝛽)Nt −i                  (35)
+                                 i=1 j=1
+    Δ is the message time sensitivity factor, 0 < 𝛥 ≤ 1, and dji is       3. The number and types of equipment nodes in the ground-
+the length of the shortest path of the message j to reach UAV          based communication network are very large. The communica-
+node i . When the task performed by the air-based communica-           tion links between the nodes are complex, so we can use the
+tion network requires higher real-time system communication,           resilience evaluation method based on the redundancy of the
+the value of the time-sensitive factor is higher.                      complex network to model the network as an unweighted
+    The resilience capability of the air-based communication           graph. We characterize the resilience capability of the ground-
+network to recover after being damaged by a single attack [38]         based communication network with the natural connectivity
+is calculated as:                                                      index [40]. The higher the number of closed loops of any length
+    ﻿                                                                  in the graph, the more redundant paths between any 2 nodes,
+                    { [                    ]
+                       𝜎𝜌 𝛿 + 𝜍 + 1 − 𝜏 𝜌−𝛿 , 𝜌 ≥ 𝛿                    indicating a higher degree of redundancy and higher resilience
+               S0 =                                          (26)      capability of the ground-based communication network. The
+                       𝛿𝜌(𝛿 + 𝜍), otherwise                            value of resilience capability of ground-based communication
+    𝜎, 𝛿, 𝜌, 𝜏 , and 𝜍 are the system performance coefficient,         network is:
+absorption coefficient, recovery coefficient, recovery time coef-         ﻿                          (      NG
+                                                                                                                 )
+ficient, and fluctuation coefficient of the air-based communica-                                         1 ∑ λi
+                                                                                            SG0 = ln           e                   (36)
+tion network, respectively. All 5 coefficients are calculated                                          NG i=1
+based on the system effectiveness value of the air-based com-
+munication network, i.e., the time average      of ]the communica-        NG is the number of nodes of the ground-based communica-
+tion performance data YA (t), in time t0 , tfinal . The calculation
+                                         [                             tion network graph. λ1 ≥ λ2 ≥ ⋯ ≥ λNG are the characteristic
+formulas are as follows:                                               roots of the adjacency matrix of the graph.
+    ﻿                                                                     We normalize the resilience capability values of space-based,
+                                ∑tth                                   air-based, and ground-based communication networks:
+                                   t0 YA (t)
+                         yD =                                  (27)       ﻿                             1
+                                  tth − t0                                               ⎧ SS =                  ⋅S
+                                                                                         ⎪      SS0 + SA0 + SG0 S0
+                                                                                         ⎪               1
+   ﻿                            ∑tss                                                     ⎨ SA =                  ⋅S                (37)
+                                   tmin YA (t)                                           ⎪      S S0 + SA0 + SG0 A0
+                       ymin =                                  (28)
+                                  tss − tmin                                             ⎪               1
+                                                                                         ⎩ SG = S + S + S ⋅ SG0
+                                                                                                  S0    A0    G0
+                              ∑tfinal                                     Next, we evaluate the resilience of the overall SAGIN system
+   ﻿                           t0 YA (t)
+                        𝜎=     �            �                  (29)    during the execution of a complex communication task. The
+                             yD tfinal − t0                            communication task is divided into N subtasks in order of
+                                                                       execution, such that each subtask can be accomplished by a
+                                                                       subsystem alone. Completion of a complex communication
+   ﻿                              ymin                         (30)
+                             𝛿=                                        task requires the overall SAGIN system to schedule and allocate
+                                   yD                                  resources to complete each subtask in sequence, so the subtasks
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                              14
+have an “and” relationship with each other. The system’s resil-               Requirements, architecture and challenges. China Commun.
+ience is represented by the weakest resilience capability in the              2022;19(2):90–108.
+execution of each subtask.                                               2.   Wang H, Wang J, Ding G, Xue Z, Zhang L, Xu Y. Robust spectrum
+   Let{the set of subsystems } that can accomplish subtask n be               sharing in air-ground integrated networks: Opportunities and
+﻿Xn = Xn,1 , Xn,2 , ⋯ , Xn,Ln . Then, the subsystems in Xn are in             challenges. IEEE Wirel Commun. 2020;27(3):148–155.
+                                                                         3.   Li J, Xue K, Liu J, Zhang Y, Fang Y. An ICN/SDN-based network
+an “or” relationship with each other. The resilience in accom-                architecture and efficient content retrieval for future satellite-
+plishing subtask n depends on the subsystem with the strongest                terrestrial integrated networks. IEEE Netw. 2020;34(1):188–195.
+resilience capability. The resilience capability of the subsystems       4.   Zhao N, Lu W, Sheng M, Chen Y, Tang J, Yu FR, Wong KK.
+in Xn is RXn ,k. The degree of dependency of subtask n on the                 UAV-assisted emergency networks in disasters. IEEE Wirel
+subsystems is an,k.                                                           Commun. 2019;26(1):45–51.
+    Sn denotes the extent to which subtask n is affected by the          5.   Mao T, Zhang L, Xiao Z, Han Z, Xia X-G. Terahertz-
+resilience capabilities of subnetworks in each domain. Sn = SS                band near-space communications: From a physical-layer
+or Sn = SA or Sn = SG when networks in only one domain are                    perspective. IEEE Commun Mag. 2022;62(2):110–116.
+required to accomplish subtask n. Sn = SS ⋅ SA or Sn = SS ⋅ SG           6.   Xiao Z, Mao T, Han Z, Xia XG. Near space communications:
+or Sn = SA ⋅ SG when networks in 2 domains are required to                    A new regime in space-air-ground integrated networks. IEEE
+accomplish subtask n. Sn = SS ⋅ SA ⋅ SG when space-based, air-                Wirel Commun. 2022;29(6):38–45.
+based, and ground-based networks are all required to accom-              7.   Xiao Z, Zhu L, Xia XG. UAV communications with millimeter-
+plish subtask n.                                                              wave beamforming: Potentials, scenarios, and challenges.
+    Setting the weight of each subtask as bn, the evaluation method           China Commun. 2020;17(9):147–166.
+of the resilience capability value of the overall SAGIN system R̂ is     8.   Zhu L, Zhang J, Xiao Z, Cao X, Xia XG, Schober R.
+shown below. Set the appropriate weights to normalize R.   ̂                  Millimeter-wave full-duplex UAV relay: Joint positioning,
+    ﻿
+
+
+
+
+                                                                                                                                                   Downloaded from https://spj.science.org on August 08, 2026
+                                                                              beamforming, and power control. IEEE J Sel Areas Commun.
+             {             {                                     }}
+̂ = min bn ⋅ Sn ⋅ max an,1 RX ,1 , an,2 RX ,2 , ⋯ , an,L RX ,L
+R
+    n∈[1,N]                         n          n           n  n n             2020;38(9):2057–2073.
+                                                                (38)     9.   Zhu L, Zhang J, Xiao Z, Cao X, Wu DO, Xia XG. Millimeter-
+                                                                              wave NOMA with user grouping, power allocation and
+Conclusion                                                                    hybrid beamforming. IEEE Trans Wirel Commun.
+This paper summarizes the research background, importance,                    2019;18(11):5065–5079.
+and current research status of SAGIN, resilience enhancement,           10.   Goerger SR, Madni AM, Eslinger OJ. Engineered resilient
+and evaluation methods. It analyzes the SAGIN system archi-                   systems: A DoD perspective. Procedia Comput Sci.
+tecture and analyzes the characteristics of SAGIN domain systems              2014;28:865–872.
+and the overall system. Summarize the problem of insufficient           11.   Dobson S, Hutchison D, Mauthe A, Schaeffer-Filho A, Smith P,
+resilience capability of SAGIN. The resilience enhancement pro-               Sterbenz JPG. Self-organization and resilience for networked
+cess of the SAGIN system is divided into 4 phases, namely, the                systems: Design principles and open research issues. Proc
+resistance phase, the absorption phase, the recovery phase, and               IEEE. 2019;107(4):819–834.
+the reconfiguration phase. The resilience enhancement methods           12.   Secinti G, Canberk B, Duong TQ, Shu L. Software defined
+corresponding to each phase are discussed respectively. Then, the             architecture for VANET: A testbed implementation
+SAGIN resilience evaluation indicator system and evaluation                   with wireless access management. IEEE Commun Mag.
+method are given according to the resilience enhancement                      2017;55(7):135–141.
+method. Considering the multisystem coupling and cross-domain           13.   Chen P-Y, Hero AO. Assessing and safeguarding network resilience
+joint situation of SAGIN, the resilience capability of each single            to nodal attacks. IEEE Commun Mag. 2014;52(11):138–143.
+subsystem of SAGIN is first obtained from the 4 resilience indexes      14.   Ashraf U, Yuen C. Capacity-aware topology resilience in
+of resilience capability, absorption capability, recovery capability,         software-defined networks. IEEE Syst J. 2017;12(4):3737–3746.
+and reconfiguration capability. Then, the resilience capability val-    15.   Yang J, Li D, Jiang X, Chen S, Hanzo L. Enhancing the
+ues of space-based, air-based, and ground-based communication                 resilience of low earth orbit remote sensing satellite networks.
+networks are combined to finally evaluate the resilience capability           IEEE Netw. 2020;34(4):304–311.
+of the overall SAGIN system.                                            16.   Vugrin ED, Stamber KL, Baca M, Kao G, Le H, Mtchell M. A
+                                                                              mission resilience assessment methodology for infrastructure
+Acknowledgments                                                               disruptions 2012. In: IEEE International Carnahan Conference
+                                                                              on Security Technology (ICCST). IEEE; 2012. p. 53–58.
+Funding: This work is supported by the National Natural                 17.   Balchanos M, Li Y, Mavris D. Towards a method for assessing
+Science Foundation of China (nos. U22A2007 and 62171010).                     resilience of complex dynamical systems 2012. In: 5th
+Competing interests:﻿ The authors declare that they have no                   International Symposium on Resilient Control Systems. IEEE;
+competing interests.                                                          2012. p. 155–160.
+                                                                        18.   Sterbenz JPG, Kulkarni P. Diverse infrastructure and
+Data Availability                                                             architecture for datacenter and cloud resilience 2013. In: 22nd
+There are no data associated with this article.                               International Conference on Computer Communication and
+                                                                              Networks (ICCCN). IEEE; 2013. p. 1–7.
+References                                                              19.   Li H, Sun Q, Wang M, Liu C, Xie Y, Zhang Y. A baseline-
+                                                                              resilience assessment method for UAV swarms under
+ 1. Cui H, Zhang J, Geng Y, Xiao Z, Sun T, Zhang N, Liu J, Wu Q,              heterogeneous communication networks. IEEE Syst J.
+    Cao X. Space-air-ground integrated network (SAGIN) for 6G:                2022;16(4):6107–6118.
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                       15
+20. Bertaux L, Medjiah S, Berthou P, Abdellatif S, Hakiri A,        30. Hosen M S, Peng Y. Dynamic channel allocation technique for
+    Gelard P, Planchou F, Bruyere M. Software defined networking        cognitive radio based UAV networks 2021. In: International
+    and virtualization for broadband satellite networks. IEEE           Conference on Artificial Intelligence and Big Data Analytics.
+    Commun Mag. 2015;53(3):54–60.                                       IEEE; 2021. p. 152–155.
+21. Shi Y, Cao Y, Liu J, Kato N. A cross-domain SDN architecture    31. Zhang N, Zhang S, Yang P, Alhussein O, Zhuang W, Shen XS.
+    for multi-layered space-terrestrial integrated networks. IEEE       Software defined space-air-ground integrated vehicular
+    Netw. 2019;33(1):29–35.                                             networks: Challenges and solutions. IEEE Commun Mag.
+22. Francis R, Bekera B. A metric and frameworks for resilience         2017;55(7):101–109.
+    analysis of engineered and infrastructure systems. Reliab Eng   32. Lu Z, Zhi R, Ma W. Quick routing response to link failure
+    Syst Saf. 2014;121:90–103.                                          in low-earth orbit satellite networks 2022. In: IEEE 8th
+23. Shipon AM, Ekram H, Arafat A, Kim DI. Downlink power                International Conference on Computer and Communications
+    allocation for CoMP-NOMA in multi-cell networks. IEEE               (ICCC). IEEE; 2022. p. 690–695.
+    Trans Commun. 2018;66(9):3982–3998.                             33. Zhu Q, Zheng J. Coverage recovery analysis of UAV base
+24. Zhao N, Yu FR, Jin M, Yan Q, Leung VCM. Interference                station networks. In: GLOBECOM 2020 - 2020 IEEE Global
+    alignment and its applications: A survey, research                  Communications Conference. IEEE; 2020. p. 1–6.
+    issues, and challenges. IEEE Commun Surv Tutor.                 34. Fan R, Cui J, Jin S, Yang K, An J. Optimal node placement and
+    2016;18(3):1779–1803.                                               resource allocation for UAV relaying network. IEEE Commun
+25. Zhang C, Zhang L, Mao T, Xiao Z, Han Z, Xia XG.                     Lett. 2018;22(4):808–811.
+    Detection of stealthy jamming for UAV-assisted wireless         35. Nguyen MD, Le LB, Girard A. Joint computation offloading,
+    communications: An HMM-based method. IEEE Trans Cogn                UAV trajectory, user scheduling, and resource allocation
+    Commun Netw. 2023;9(3):779–793.                                     in SAGIN. In: GLOBECOM 2022 - 2022 IEEE Global
+26. Han C, Huo L, Tong X, Wang H, Liu X. Spatial anti-                  Communications Conference. IEEE; 2022. p. 5099–5104.
+
+
+
+
+                                                                                                                                            Downloaded from https://spj.science.org on August 08, 2026
+    jamming scheme for internet of satellites based on the deep     36. Han Z, Xu C, Zhao G, Wang S, Cheng K, Yu S. Time-varying
+    reinforcement learning and Stackelberg game. IEEE Trans Veh         topology model for dynamic routing in LEO satellite constellation
+    Technol. 2020;69(5):5331–5342.                                      networks. IEEE Trans Veh Technol. 2022;72(3):3440–3454.
+27. Du F, Li J, Lin Y, Wang Z, Qian Y. Mean-field multi-agent       37. Chen Z, Cheng N, Yin Z, He J, Lu N. Service-oriented topology
+    reinforcement learning for adaptive anti-jamming channel            reconfiguration of UAV networks with deep reinforcement
+    selection in UAV communications 2022. In: 14th International        learning. In: 2022 14th International Conference on Wireless
+    Conference on Wire-less Communications and Signal Processing        Communications and Signal Processing (WCSP). IEEE; 2022.
+    (WCSP). IEEE; 2022, p. 910–915.                                     p. 753–758.
+28. Liu Y, Zhang H, Zhou H, Long K, Leung VCM. User                 38. Tran HT. A complex networks approach to designing resilient
+    association, subchannel and power allocation in space-air-          system-of-systems. Georgia Institute of Technology; 2015.
+    ground integrated vehicular network with delay constraints.     39. Han Z, Swindlehurst AL, Liu KJR. Optimization of MANET
+    IEEE Trans Netw Sci Eng. 2023;10(3):1203–1213.                      connectivity via smart deployment/movement of unmanned
+29. Xu Q, Su Z, Fang D, Wu Y. Hierarchical bandwidth allocation         air vehicles. IEEE Trans Veh Technol. 2009;58(7):3533–3546.
+    for social community-oriented multicast in space-air-           40. Wu J, Tan SY, Tan Y, Deng HZ. Analysis of invulnerability in
+    ground integrated networks. IEEE Trans Wirel Commun.                complex networks based on natural connectivity. Complex Syst
+    2022;22(3):1915–1930.                                               Complex Sci. 2014;11(1):77–86.
+
+
+
+
+Xiao et al. 2025 | https://doi.org/10.34133/space.0182                                                                                16
+    Resilience Enhancement and Evaluation Methods for Space–Air–Ground Integrated
+    Networks
+    Zhenyu Xiao, Bangwen Chen, Tianqi Mao, and Zhu Han
+
+
+
+    Citation: Xiao Z, Chen B, Mao T, Han Z. Resilience Enhancement and Evaluation Methods for Space–Air–Ground
+    Integrated Networks. Space Sci Technol. 2025;5:0182. DOI: 10.34133/space.0182
+
+
+
+        Space–air–ground integrated networks (SAGINs) have been considered to be the trend of future 6G network
+        development. In the presence of hostile interferers/attackers especially under military application scenarios, the
+        resilience of the SAGIN to various threats such as physical, electronic, and cyberattacks can be crucial to guarantee
+        desirable networking performance. This motivates advanced enhancement and evaluation schemes for the resilience
+        of SAGIN. In this paper, the SAGIN resilience enhancement process is divided into 4 resilience enhancement phases,
+        namely, resistance, absorption, recovery, and reconfiguration. Then, different resilience enhancement methods are
+        discussed and analyzed within each phase, respectively. Further, considering that SAGIN is coupled by several cross-
+        domain subsystems, the indicator system for resilience capabilities evaluation and evaluation methods of SAGIN
+
+
+
+
+                                                                                                                                      Downloaded from https://spj.science.org on August 08, 2026
+        are given. Firstly, the resilience capability of each subsystem is evaluated based on 4 indicators, namely, resistance,
+        absorption, recovery, and reconfiguration capability. Then, by combining the resilience capability of the space-based,
+        air-based, and ground-based communication subnetworks, the overall resilience enhancement capability of SAGIN is
+        evaluated.
+        Image
+
+
+
+
+    View the article online
+    https://spj.science.org/doi/10.34133/space.0182
+
+
+
+
+Use of this article is subject to the Terms of service
+
+Space: Science & Technology (ISSN 2692-7659) is published by the American Association for the Advancement of Science. 1200 New York
+Avenue NW, Washington, DC 20005.
+
+Copyright © 2025 Zhenyu Xiao et al.
+
+Exclusive licensee Beijing Institute of Technology Press. No claim to original U.S. Government Works. Distributed under a Creative
+Commons Attribution License (CC BY 4.0).
+

@@ -1,0 +1,10 @@
+{
+ "t2_seconds": 0.06478459999198094,
+ "t4_seconds": 3.0358543999900576,
+ "t5_seconds": 0.06017139999312349,
+ "t6_seconds": 1.0153742000111379,
+ "t4_n_points": 13034,
+ "t4_sign_agreement": 12972,
+ "t5_max_residual": 3.331e-16,
+ "t6_instances": 16
+}

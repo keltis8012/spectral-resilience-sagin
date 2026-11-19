@@ -1,0 +1,5 @@
+family,N,E,eps_exact_unionfind,eps_exact_csv,delta_eps,capture_exact_unionfind,capture_exact_csv,delta_capture,runtime_s
+scale-free,22,40,0.227272727,0.227273,2.73e-07,0.186689898,0.18669,1.02e-07,19.6
+scale-free,23,42,0.20510397,0.205104,3.02e-08,0.181380592,0.181381,4.08e-07,12.4
+scale-free,24,44,0.164930556,0.164931,4.44e-07,0.209915719,0.209916,2.81e-07,34.8
+ER,23,36,0.218336484,0.218336,-4.84e-07,0.227646042,0.227646,-4.23e-08,39.1

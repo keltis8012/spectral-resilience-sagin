@@ -1,0 +1,30 @@
+{
+ "regime": "calib",
+ "witness": "grid6x6",
+ "witness_chain": [
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ]
+ ],
+ "n_cand": 1450,
+ "decreases": {
+  "H_deg": 539,
+  "E_glob": 0,
+  "natconn": 0,
+  "lambda2": 0,
+  "R_attack": 348
+ }
+}

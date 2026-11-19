@@ -1,0 +1,44 @@
+{
+ "sets": [
+  {
+   "set": "iridium24",
+   "n_sats": 24,
+   "epochs": 96,
+   "period_min": 100.40319405680918,
+   "step_min": 1.045866604758429,
+   "nominal_link_km": 4200.0,
+   "calib_link_km": 5593.2996205228665,
+   "calib_rule": "max over epochs of the minimal threshold with GCC/N>=0.99",
+   "calib_threshold_range": [
+    4035.6917456196425,
+    5593.2996205228665
+   ]
+  },
+  {
+   "set": "iridium80",
+   "n_sats": 80,
+   "epochs": 96,
+   "period_min": 100.40319405680918,
+   "step_min": 1.045866604758429,
+   "nominal_link_km": 4200.0,
+   "calib_link_km": 4035.982164750285,
+   "calib_rule": "max over epochs of the minimal threshold with GCC/N>=0.99",
+   "calib_threshold_range": [
+    4031.376047531096,
+    4035.982164750285
+   ]
+  },
+  {
+   "set": "starlink1584",
+   "n_sats": 1584,
+   "epochs": 12,
+   "period_min": 92.34077469246758,
+   "step_min": 7.695064557705631,
+   "nominal_link_km": 1500.0,
+   "calib_link_km": null,
+   "calib_rule": null,
+   "calib_threshold_range": null
+  }
+ ],
+ "seconds": 134.4003601000004
+}

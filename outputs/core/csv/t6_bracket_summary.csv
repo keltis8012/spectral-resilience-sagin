@@ -1,0 +1,17 @@
+instance,n,edges,exact_method,exact_seconds,bracket_violations,greedy_below_exact,mean_abs_gap_over_n,is_forest,total_abs_gap_over_n
+iridium24,24,45,branch_and_bound,0.57,0,0,0.0200,0,0.500
+K5,5,10,complete,0.00,0,0,0.0000,0,0.000
+P5,5,4,tree_dp,0.00,0,0,0.0333,1,0.200
+C6,6,6,branch_and_bound,0.00,0,0,0.0238,0,0.167
+K8,8,28,complete,0.00,0,0,0.0000,0,0.000
+grid3x3,9,12,branch_and_bound,0.00,0,0,0.0556,0,0.556
+star9,10,9,tree_dp,0.00,0,0,0.0000,1,0.000
+path10,10,9,tree_dp,0.00,0,0,0.0182,1,0.200
+ba12,12,20,branch_and_bound,0.00,0,0,0.0000,0,0.000
+er12,12,24,branch_and_bound,0.01,0,0,0.0321,0,0.417
+C14,14,14,branch_and_bound,0.00,0,0,0.0190,0,0.286
+grid4x4,16,24,branch_and_bound,0.05,0,0,0.1066,0,1.812
+ba16,16,28,branch_and_bound,0.01,0,0,0.0037,0,0.062
+ring_chords_18,18,24,branch_and_bound,0.02,0,0,0.0789,0,1.500
+er20,20,36,branch_and_bound,0.31,0,0,0.0452,0,0.950
+ring_chords_22,22,28,branch_and_bound,0.04,0,0,0.0731,0,1.682

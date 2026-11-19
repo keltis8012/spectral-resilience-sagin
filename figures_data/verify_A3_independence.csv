@@ -1,5 +1,0 @@
-== setup ==,phi,2(1-q),transform,f(x)=2x-x^2,pairs,200
-== A5_independence ==,axiom,status,detail
-check,"A1-A4,A4",satisfied,"f increasing, f(0)=0, f(1)=1; D2 num OK; A4 2nd-diff <= 0"
-check,A3,violated,"192/200 pairs, max gap 0.0278"
-example,a,0.551831943986,b,0.768310704530277,c,0.47340398486862967,gap,0.0228

@@ -1,2 +1,0 @@
-N,E,link_km,decr_linear,decr_uniform,decr_convex,decr_concave,incr_linear,incr_convex,incr_exp
-1584,19247,1500.0,concave,concave,concave,concave,non-monotone,non-monotone,non-monotone

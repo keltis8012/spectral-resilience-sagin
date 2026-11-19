@@ -1,0 +1,53 @@
+{
+ "all28": {
+  "n": 28,
+  "tau_vs_eps": {
+   "R_profile": 0.982737,
+   "R_attack": 0.053051,
+   "H_deg": -0.149135,
+   "E_glob": -0.270917,
+   "VI_norm": 0.737978,
+   "natconn": -0.259948,
+   "lambda2": -0.092823,
+   "zhou": 0.040108,
+   "guo": -0.156707,
+   "xiao": 0.351604,
+   "gao": 0.039841
+  }
+ },
+ "real19": {
+  "n": 19,
+  "tau_vs_eps": {
+   "R_profile": 0.964912,
+   "R_attack": -0.02924,
+   "H_deg": -0.368421,
+   "E_glob": -0.368421,
+   "VI_norm": 0.637427,
+   "natconn": -0.520468,
+   "lambda2": 0.064631,
+   "zhou": 0.157895,
+   "guo": -0.321637,
+   "xiao": 0.231184,
+   "gao": -0.111111
+  }
+ },
+ "synth9": {
+  "n": 9,
+  "tau_vs_eps": {
+   "R_profile": 0.985611,
+   "R_attack": 0.800327,
+   "H_deg": 0.716498,
+   "E_glob": 0.173931,
+   "VI_norm": 0.970143,
+   "natconn": 0.342997,
+   "lambda2": 0.285831,
+   "zhou": 0.298541,
+   "guo": 0.724714,
+   "xiao": 0.554437,
+   "gao": 0.628828
+  }
+ },
+ "R_shift_explained": "3/3",
+ "real19_R_reversals": 3,
+ "real19_R_shift_explained": 3
+}

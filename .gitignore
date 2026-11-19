@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
-figures/
-figures_pdf/
+*.pyo
+.DS_Store
+.ipynb_checkpoints/
+deploy/results/

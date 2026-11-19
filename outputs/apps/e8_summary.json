@@ -1,0 +1,15 @@
+{
+ "script": "e8_capacity_threats.py",
+ "python": "3.11.1",
+ "numpy": "1.26.4",
+ "networkx": "3.2.1",
+ "packages": "RESS-v3 experiment pipeline",
+ "runtime_s": 32.6,
+ "epoch": "2026-08-10T06:00:00+00:00",
+ "tle_dir": "datasets/hf_tle",
+ "seed_global": 20260810,
+ "iridium_link_km": 4200.0,
+ "starlink_batch_link_km": 1500.0,
+ "demand_draws": 10,
+ "source": "all graphs rebuilt from released TLE at epoch 2026-08-10T06:00Z"
+}

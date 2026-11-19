@@ -1,0 +1,1288 @@
+                                                                                                                                                                                          1
+
+
+
+
+                                                 Resilience of Mega-Satellite Constellations: How Node
+                                                 Failures Impact Inter-Satellite Networking Over Time?
+                                                     Binquan Guo, Zehui Xiong, Senior Member, IEEE, Zhou Zhang, Member, IEEE, Baosheng Li,
+                                                          Dusit Niyato, Fellow, IEEE, Chau Yuen, Fellow, IEEE, and Zhu Han, Fellow, IEEE
+
+
+
+                                           Abstract—Mega-satellite constellations have the potential to                                         I. I NTRODUCTION
+                                        leverage inter-satellite links to deliver low-latency end-to-end                 A. Motivation
+                                        communication services globally, thereby extending connectivity                     Recent advancements in space technology, particularly the
+                                        to underserved regions. However, harsh space environments
+                                        make satellites vulnerable to failures, leading to node removals                 advent of reusable rockets, have dramatically lowered satellite
+                                        that disrupt inter-satellite networking. With the high risk of                   deployment costs, leading to the rapid expansion of low Earth
+arXiv:2509.06766v1 [cs.NI] 8 Sep 2025
+
+
+
+
+                                        satellite node failures, understanding their impact on end-to-end                orbit (LEO) communication satellite constellations [1]–[3].
+                                        services is essential. This study investigates the importance of                 These systems are aimed at expanding wireless internet con-
+                                        individual nodes on inter-satellite networking and the resilience                nectivity to remote and underserved regions, with the potential
+                                        of mega satellite constellations against node failures. We repre-
+                                        sent the mega-satellite constellation as discrete temporal graphs                to reach up to 70% of the Earth’s surface that currently
+                                        and model node failure events accordingly. To quantify node                      remains unconnected [4]. Notably, SpaceX [5] stands out as
+                                        importance for targeted services over time, we propose a service-                a pioneering force in this arena, developing the expansive
+                                        aware temporal betweenness metric. Leveraging this metric, we                    Starlink constellation with tens of thousands of satellites
+                                        develop an analytical framework to identify critical nodes and                   designed to provide seamless global wireless communication.
+                                        assess the impact of node failures. The framework takes node
+                                        failure events as input and efﬁciently evaluates their impacts                   Initially, Starlink employs a “bent-pipe” architecture that relies
+                                        across current and subsequent time windows. Simulations on                       on ground stations for data relay [6]. While research suggests
+                                        the Starlink constellation setting reveal that satellite networks                that using ground station-based relays in satellite constellations
+                                        inherently exhibit resilience to node failures, as their dynamic                 may offer latency advantages over ﬁber optics [7], the deploy-
+                                        topology partially restore connectivity and mitigate the long-term               ment of ground stations worldwide is fraught with challenges.
+                                        impact. Furthermore, we ﬁnd that the integration of rerouting
+                                        mechanisms is crucial for unleashing the full resilience potential               In particular, establishing them in remote areas such as open
+                                        to ensure rapid recovery of inter-satellite networking.                          oceans, deserts, and foreign territories involves considerable
+                                          Index Terms—Satellite constellation, inter-satellite networking,               logistical and ﬁnancial obstacles, which are further com-
+                                        temporal graphs, betweenness centrality, node failures.                          pounded by varying legal restrictions in different regions [8].
+                                                                                                                         To overcome these limitations, advanced inter-satellite link
+                                                                                                                         (ISL) technologies, including laser communications [9], are
+                                                                                                                         currently being deployed to enable direct satellite-to-satellite
+                                           This work is supported by the National Natural Science Foundation of          wireless communication and support multi-hop inter-satellite
+                                        China under Grant 62171456, in part by NSF ECCS-2302469, CMMI-                   routing, thereby reducing reliance on ground infrastructure
+                                        2222810, Toyota. Amazon and Japan Science and Technology Agency (JST)            [10]–[12]. If fully implemented, ISLs can facilitate low-latency
+                                        Adopting Sustainable Partnerships for Innovative Research Ecosystem (AS-
+                                        PIRE) JPMJAP2326, in part by Singapore Ministry of Education (MOE) Tier          inter-satellite networking, potentially further decreasing end-
+                                        1 (RG87/22 and RG24/24), the NTU Centre for Computational Technologies           to-end propagation delays to the order of tens of milliseconds
+                                        in Finance (NTU-CCTF), and the RIE2025 Industry Alignment Fund -                 and paving the way for globally accessible wireless commu-
+                                        Industry Collaboration Projects (IAF-ICP) (Award I2301E0026), administered
+                                        by A*STAR, and in part by the Fund of China Scholarship Council.                 nication services in the near future [13]–[16].
+                                           B. Guo is with the School of Telecommunication Engineering, Xidian               However, in the harsh and complex space environment,
+                                        University, Xi’an 710071, China, Tianjin Artiﬁcial Intelligence Innovation       satellite nodes are inherently prone to failures [17], [18].
+                                        Center (TAIIC), Tianjin 300401, China, and also with the Pillar of Information
+                                        Systems Technology and Design, Singapore University of Technology and            Indeed, LEO satellites are exposed to high radiation levels,
+                                        Design, Singapore 487372 (e-mail: bqguo@stu.xidian.edu.cn).                      extreme temperature ﬂuctuations, solar wind, and frequent
+                                           Z. Xiong is with the School of Electronics, Electrical Engineering and        micro-collisions with space debris, all of which contribute
+                                        Computer Science, Queen’s University Belfast, BT9 5BN Belfast, U.K. (e-
+                                        mail: z.xiong@qub.ac.uk).                                                        to hardware degradation and increase the risk of software
+                                           Z. Zhang is with College of Computer Science and Electronic Engineering,      malfunctions [19], [20]. Unlike ground-based wireless in-
+                                        Hunan University, Changsha 410012, China (e-mail: zt.sy1986@163.com).            frastructure, damaged or failing satellites cannot be easily
+                                           B. Li is with the School of Mathematics and Statistics, Xidian University,
+                                        Xi’ an 710071, China (e-mail: bs.li@stu.xidian.edu.cn)                           repaired, making any failure event effectively irreversible and
+                                           D. Niyato is with the College of Computing and Data Science, Nanyang          limiting response options for network operators. According to
+                                        Technological University, 639798, Singapore (e-mail: dniyato@ntu.edu.sg).        publicly disclosed statistics, as of the end of October 2024,
+                                           C. Yuen is with the School of Electrical and Electronics Engi-
+                                        neering, Nanyang Technological University, Singapore 639798 (e-mail:             Starlink has launched a total of 7, 073 satellites, with 1, 788
+                                        chau.yuen@ntu.edu.sg).                                                           currently inactive and 604 burned, indicating a node failure
+                                           Z. Han is with the Department of Electrical and Computer Engineering          rate of approximately 25.3%. In other words, for every 4
+                                        at the University of Houston, Houston, TX 77004 USA, and also with the
+                                        Department of Computer Science and Engineering, Kyung Hee University,            satellites launched, approximately 1 satellite is either inactive
+                                        Seoul, South Korea, 446-701 (e-mail: hanzhu22@gmail.com).                        or in a malfunction state. As the scale of satellite constellations
+                                                                                                                                                     2
+
+
+
+grows and satellites age, the risk of node failures will rise
+signiﬁcantly. This poses a substantial challenge for sustaining                      6            6           6            6         6           6
+
+reliable wireless communication services, particularly when                      6            6           6            6         6           6
+
+catering to a vast number of ground users. Therefore, under-
+                                                                             6       6                6            6       6             6
+standing how node failures impact inter-satellite networking
+is essential for effective network design, maintenance, and
+evaluation. Moreover, satellite failures can lead to substantial
+economic implications due to both direct losses and service                              7LPH LQWHUYDO                     7LPH LQWHUYDO
+
+disruptions. Direct losses include the high costs associated
+                                                                      Fig. 1. An example illustrating the time-dependent and service-dependent
+with satellite manufacturing and launch, which can reach mil-         features of node failure impact in an mega-satellite constellation, with two
+lions of dollars per satellite, as well as expenses for premature     end-to-end services across two time intervals. Circles represent ground cells,
+replacements or network reconﬁgurations. Service disruptions          and highlighted satellites are actively engaged in services.
+
+may result in user attrition, penalties for breaching service-        represent active satellites along the service path for each
+level agreements, and signiﬁcant revenue losses, particularly in      service. In the ﬁrst time interval, satellites S1, S2 and S3 form
+sectors that rely heavily on service reliability, such as aviation,   the service path for Service 1, while satellites S2, S5, and S8
+maritime operations, and government communications. Con-              form the service path for Service 2. In the second time interval,
+sequently, satellite failures inevitably increase the operational     the nodes forming the service path for Service 1 change to S4,
+burdens for network operators and may further escalate costs          S5 and S6, while those for Service 2 shift to S3, S6 and S9.
+due to the potential degradation in networking performance            Obviously, if satellite S1 fails, its disruption is conﬁned to
+for users.                                                            the ﬁrst time interval, as satellite S4 takes over its role in the
+   Intuitively, for a given end-to-end communication service          second time interval. However, the failure of satellite S3 will
+between ground cells, the failure of any node along the               disrupt both the Service 1 and Service 2, in the ﬁrst and second
+service path will lead to a link disruption, interrupting data        time intervals, respectively. Conversely, a failure of satellite
+transmission and necessitating rerouting to an alternative path.      S7 has no effect on either service. This example highlight the
+However, due to the dynamic and periodical movement of                node failure impacts on inter-satellite networking depends on
+satellite nodes, both the importance of nodes and impact of           both the time and the services.
+node failures change over time. Additionally, the mesh-like              Given the above-mentioned two features, an analytical
+structure of LEO satellite constellations causes satellites to be     model is needed to accurately capture both the temporal and
+periodically replaced by adjacent satellites in the same orbit,       service-related characteristics of node failure impact. Exist-
+making the analysis of node failure impacts distinct from that        ing studies focuses either on preventing node failures or on
+in traditional static networks. Speciﬁcally, we identify that the     designing resilient methods to mitigate the effect of failures
+impact of node failures on inter-satellite networking has two         on services. However, there remains a gap in understanding
+key features that complicate analysis:                                how satellite node failures impact inter-satellite networking.
+  • Time-dependent: Due to the continuous movement of                 In this work, we aim to understand the impact of satellite
+    satellites, the importance of a satellite node ﬂuctuates          node failures by addressing the following key questions:
+    over time. A node that is critical for inter-satellite net-          • Q1: How does the importance of a satellite node to end-
+    working at one time may become less signiﬁcant as                      to-end communication services change over time?
+    satellites shift positions. Consequently, the impact of a            • Q2: How do node failures impact end-to-end services,
+    node failure on inter-satellite networking is often conﬁned            and how well can satellite networks recover from them?
+    to speciﬁc time intervals, reﬂecting the temporal nature             By exploring both questions, our work aims to provide
+    of satellite connectivity.                                        deeper insights into the importance of nodes and the impact
+  • Service-dependent: Within a given time period, a non-             of node failures in dynamic satellite networks over time. It
+    uniform distribution of service demands across the Earth          also evaluates the robustness of mega-satellite constellations
+    leads to some satellites actively engaged in operations           against failures, informing resilience and recovery strategies.
+    while others remain idle. Consequently, satellite nodes
+    are not consistently active for all services at all times.        B. Related Work
+    Therefore, the failure of a speciﬁc node will disrupt only
+                                                                         A substantial body of research has focused on leveraging
+    those services dependent on it, leaving others unaffected.
+                                                                      inter-satellite networking within mega-satellite constellations
+    This necessitates a reﬁned analytical approach to assess
+                                                                      to enhance data transmission capabilities, such as [21]–[25].
+    the service-dependent impact of each node failure, iden-
+                                                                      However, these studies do not explore scenarios involving node
+    tifying which speciﬁc services are affected based on the
+                                                                      failures in inter-satellite networking. Notably, the authors in
+    failed node’s operational role and engagement.
+                                                                      [25] proposed a theoretical model to assess the hop count of
+   Figure 1 illustrates the two key features of node failure          inter-satellite paths between ground users, providing prelimi-
+impact using a simple example, involving two end-to-end               nary insights into topology and routing design. Their follow-up
+services across two time intervals. In this example, green            studies [22] and [23] further investigated shortest path-based
+circles represent a pair of ground cells in Service 1, while          inter-satellite networking within satellite constellations without
+orange circles indicate those in Service 2. Highlighted satellites    considering node failures. Meanwhile, the authors in [24]
+                                                                                                                                     3
+
+
+
+utilized a Starlink-based simulator to verify that inter-satellite   C. Our Contributions and Insights
+networking can achieve lower latency compared to terrestrial
+networks for distances exceeding 3,000 km. It highlights the            To investigate the impact of node failures on inter-satellite
+inherent resilience of mega-satellite networks but does not          networking from the perspective of two identiﬁed factors,
+quantitatively examine the implications of node failures on          we represent mega-satellite constellations as discrete temporal
+inter-satellite networking. As a result, these studies have not      graphs and model node failure events accordingly. We propose
+delved into the risks associated with node failures, leaving a       a service-aware temporal betweenness (SATB) metric, which
+gap in understanding their impact on inter-satellite networking.     quantiﬁes the importance of each satellite node for designated
+   On the other hand, there are also many works that study           wireless communication services. Leveraging this metric, we
+the robustness and resilience of satellite networks. However,        develop an analytical framework to identify critical nodes
+these studies have either focused on reducing internal and           and evaluate the impact of node failures on inter-satellite
+external risks, or on developing resilient networking strategies     networking across different time windows. Simulations on the
+to mitigate the impact of node failures. For instance, the           Starlink constellation reveal that satellite networks inherently
+authors in [26] presented methods to enhance the survivability       exhibit resilience to node failures, as their dynamic topology
+of LEO satellite networks by protecting critical nodes. The          partially restore service connectivity and mitigate the long-
+authors in [27] proposed a secure architecture designed to           term impact of node failures. Furthermore, we ﬁnd that the in-
+safeguard satellite systems against jamming attacks. These           tegration of rerouting mechanisms is crucial for unleashing the
+works enhance LEO satellite reliability in various aspects,          full resilience potential of the satellite constellation to ensure
+and their contributions are summarized in [18]. In comparison,       rapid recovery of inter-satellite networking. Our contributions,
+numerous studies propose strategies to improve the resilience        insights, and limitations are summarized as follows:
+of satellite networks when nodes fail, such as [28], [29],             • Temporal Graph-Based Modeling of Satellite Node
+and [30]. In particular, [29] introduces an adaptive hybrid              Failures. We are the ﬁrst to model the risks of node
+routing scheme to efﬁciently manage predictable failures,                failures using discrete temporal graphs. We analyze node
+alongside a location-guided protection strategy to swiftly               failure events from a networking perspective and reveal
+address unexpected failures. The authors in [30] proposed                that their impacts on inter-satellite networking are both
+a resilient shortest path ﬁrst directional routing algorithm             time-dependent and service-dependent. Unlike existing
+for handling multiple node failures in inclined LEO mega                 works focused on preventing or mitigating failures, our
+constellations, which guarantees 100% reachability against               model acknowledges the inevitability of node failures and
+any k node failures. While these approaches can reduce the               captures their evolving impact across time windows and
+likelihood of failures or responding effectively post-failure,           services, providing a more comprehensive understanding
+they do not examine how individual node failures affect inter-           of the risks posed by node failures in satellite networks.
+satellite networking.                                                  • Time-Varying Node Importance Metric and Analyti-
+   With respect to analyzing the impact of node failures on              cal Framework. We propose the SATB metric to capture
+networking performance, betweenness centrality is a widely               time-varying node importance in satellite constellations
+used metric [31]–[33]. Originally developed for social network           for designated services. This metric enables the analytical
+analysis, it has been adapted to identify central nodes in               framework that quantitatively evaluates the impact of
+wireless communication networks. While effective, this metric            node failures on inter-satellite networking. By model-
+evaluates node importance from a topological perspective                 ing connectivity, path delays, and affected nodes, the
+based on an all-to-all service assumption, neglecting both time          framework quantiﬁes the evolving impact of node failures
+and service-dependent factors. To address this limitation, the           and identiﬁes vulnerabilities and performance bottlenecks
+authors in [34] introduced the efﬁcient betweenness, which               over time and across services.
+incorporates service-speciﬁc factors but ignores the evolving          • Real-World Starlink System Setting Evaluation and
+effects of node importance over time. Similarly, the authors             Network Design Insights. Simulations on the Starlink
+in [35] examined the robustness of satellite constellation               system setting using the proposed framework provide two
+networks using a single snapshot, disregarding the temporal              insights for satellite system design. On the one hand, we
+changes in the effects of node failures. To incorporate time-            ﬁnd that satellite networks exhibit inherent resilience to
+dependent nature of node failure impact, the authors in [36]             node failures, as their dynamic topology partially restores
+proposed the temporal centrality which captures the evolv-               service connectivity and limits long-term impacts. On the
+ing importance of nodes, but does not account for service-               other hand, our analysis demonstrates the vital role of
+dependent factor. However, these approaches fail to integrate            rerouting mechanisms in large-scale failures, with their
+both time- and service-dependent aspects of node importance.             integration into the network’s inherent resilience being
+   This paper aims to bridge these gaps by proposing a service-          essential for unleashing the full resilience potential of
+speciﬁc temporal betweenness metric that reveals both the                satellite constellations and enabling rapid recovery to near
+time-varying and service-dependent impacts of node failures              pre-failure performance.
+in dynamic satellite constellations. This approach facilitates         • Limitations. Our model considers satellite networks with
+a more comprehensive analysis of how node failures affect                end-to-end services supported by the widely adopted
+wireless communication services, paving the way for the                  shortest-path routing scheme. While these assumptions
+development of resilient mega-satellite constellations.                  reﬂect practical satellite network settings, they may limit
+                                                                                                                                                                    4
+
+
+
+
+                        ,QWHU VDWHOOLWH
+                                                                                      communication services impacted by node failures, offering
+                            OLQNV
+                                                                                      insights into the resilience of designated services.
+            /RZ RUELW
+                                                                                         Networking Model. Due to the rapid movement of LEO
+                                                                                      satellites relative to ground cells, with orbital periods typically
+                                           $FWLYH
+                                                                                      ranging from approximately 90 minutes at 500 km altitude to
+                                          VDWHOOLWHV   ,QDFWLYH                       115 minutes at 1500 km altitude, both SGLs and ISLs change
+                                                       VDWHOOLWHV
+                                                                                      dynamically. Wireless communication between nodes is only
+          7KH JURXQG                                                &HOOV
+                                                                                      possible when they are within communication range. Once
+                                                                                      nodes move out of coverage, links are disrupted. These dy-
+                                                                                      namic communication environments necessitate adaptive rout-
+Fig. 2. The scenario of the mega-satellite constellation with inter-satellite links   ing mechanisms. To address these dynamics, the networking
+(ISLs) for end-to-end routing. Due to the continuous movement of LEO satel-
+lites relative to ground cells, routing algorithms inherently require frequent        model incorporates contact graph routing (CGR) to facilitate
+updates over time. However, when some satellite nodes experience failures, the        dynamic path establishment between cells [38]. CGR iden-
+routing algorithms must dynamically avoid these inactive nodes to maintain            tiﬁes the shortest delay paths within discrete time intervals,
+end-to-end wireless communication. Consequently, node failures, especially
+those critical nodes, can signiﬁcantly impact inter-satellite networking.             dynamically selecting routes based on the predicted availabil-
+                                                                                      ity of communication links. This approach ensures seamless
+      applicability to other scenarios involving multi-user col-                      and adaptive path establishment, effectively accommodating
+      laboration or alternative routing strategies.                                   the periodic connectivity changes inherent in LEO satellite
+   The remainder of this paper is organized as follows. Section                       networks. Speciﬁcally, CGR operates based on a contact plan,
+II describes the system model and problem statement. In Sec-                          a time-ordered list of predicted communication opportunities.
+tion III, we propose a node failure impact analysis framework.                        Each contact is represented as [ts , te , u, v], indicating that there
+The simulation results are presented and discussed in Section                         is a communication opportunity between u and v during the
+IV. Finally, conclusions are drawn in Section V.                                      time interval [ts , te ]. Here, u and v can be either a satellite or
+                                                                                      a ground cell. By using the contact plan, temporal graphs can
+       II. S YSTEM M ODEL AND P ROBLEM S TATEMENT                                     be constructed, upon which CGR calculates the shortest delay
+                                                                                      paths for designated services.
+A. ISL-Empowered Mega-Satellite Networking Model
+   Mega-Satellite Constellation Model. As is illustrated in                           B. Temporal Graph Model for Mega-Satellite Network
+Figure 2, our system model focuses on a mega-satellite                                    Under conditions without satellite node failures, the evolu-
+constellation with ISLs, providing end-to-end wireless com-                           tion of the satellite network over the time period T = [0, T ]
+munication services to ground users within globally dis-                              can be modeled as a continuous temporal graph G(t) =
+tributed cells. The LEO satellites are represented by the                             {V, E(t)}, 0 ≤ t ≤ T . Here, V = S ∪ C denotes the set
+set S = {S1 , S2 , S3 , . . . , S|S| }, while the Earth’s surface                     of vertices, comprising both LEO satellites and ground cells,
+is partitioned into multiple cells, denoted as the set C =                            and E(t) represents the dynamically changing SGLs and ISLs.
+{C1 , C2 , C3 , . . . , C|C| }. Each satellite is equipped with wire-                 Each edge in E(t) is time-dependent and corresponds to a
+less transceivers, either radio frequency or laser-based, en-                         contact denoted by [ts , te , u, v], which represents a communi-
+abling the dynamic establishment of satellite-to-ground links                         cation opportunity between vertices u and v from time ts to
+(SGLs) with ground users within these cells, as well as                               te . While the continuous temporal graph effectively captures
+ISLs among the LEO satellites [29], [37]. Using spot beams,                           the topological dynamics of the satellite network, the varying
+each cell can achieve bi-directional communication links.                             durations of communication links obstruct the practical appli-
+Given the non-uniform distribution of ground users, wireless                          cation of routing algorithms for path selection. For instance,
+communication services are concentrated in designated cells                           let us consider a shortest routing path calculated by CGR,
+with active end-to-end communication demand, represented as                           comprising C1 → S1 → S2 → C2 , with three edges/contacts
+Cactive ⊆ C. Unlike the conventional all-to-all service model,                        [ts1 , te1 , C1 , S1 ], [ts2 , te2 , S1 , S2 ] and [ts3 , te3 , S2 , C2 ]. Given
+our analysis focuses on the impact of node failures within                            the durations [ts1 , te1 ] = [0, 15] s, [ts2 , te2 ] = [5, 15] s,
+Cactive . Thus, we can focus on an examination of how failures                        and [ts3 , te3 ] = [10, 20] s, the routing path is stable only
+disrupt essential service areas.                                                      during the overlapping time interval [10, 15] s. However, the
+   End-to-end Service Model. In this study, we consider that                          continuous temporal graph fails to capture the misalignment
+end-to-end service demand arises only between ground cell                             of contact times, potentially resulting in the assignment of
+pairs within Cactive . We represent all possible end-to-end cell                      time-misaligned or disconnected paths to ground cells, which
+pairs using a two-dimensional array I ∈ {0, 1}|Cactive |×|Cactive | ,                 impedes data transmission. Moreover, the extensive number
+where each element corresponds to a binary indicator Iij                              of satellites in the LEO mega-constellation results in highly
+for cells Ci and Cj in Cactive . Speciﬁcally, Iij = 1 signiﬁes                        frequent communication link changes, making the computation
+an active service demand between cells Ci and Cj , whereas                            of stable end-to-end service paths for real-time data com-
+Iij = 0 indicates no demand. For instance, Iij = 1, ∀Iij ∈ I                          munication highly challenging [8]. To support stable service
+indicates that there is end-to-end communication demand                               path establishment, we use a discrete temporal graph model,
+between every pair of active ground cells. This model allows                          following the approach used in the Iridium system [39]. This
+us to represent and analyze the speciﬁc end-to-end wireless                           method discretizes time into small time intervals, effectively
+                                                                                                                                        5
+
+
+
+managing misaligned communication windows and facilitating             Algorithm 1 Temporal graph discretization algorithm
+the identiﬁcation of stable service paths within speciﬁc time           1: Input: The continuous temporal graph G(t) = {V, E(t)},
+windows, thereby effectively enhancing CGR.                                and the divided time windows {τ1 , τ2 , τ3 , . . .}.
+   Discrete Temporal Graph Model. Based on the continuous               2: Output: The sequential series of discrete temporal graphs
+temporal graph, we utilize a virtual topology-based approach               G = {Gτ1 , Gτ2 , Gτ3 , . . .}, where Gτx = {V, Eτx }.
+that discretizes time into small time windows. Within each              3: Initialize: The empty set G = {}.
+time window, the satellite network is considered static and             4: for each time window τx = [ti−1 , ti ] do
+stable. Speciﬁcally, the time discretization method divides the         5:     Initialize Eτx as an empty edge set.
+entire time horizon based on the contact plan [38], which               6:     for each contact [ts , te , u, v] in E(t) do
+records all topology changes and resource variations caused             7:         if ts ≤ ti−1 and te ≥ ti then
+by the periodic motion of satellites. Each entry in the contact         8:             Add edge (u, v) to Eτx .
+plan, called a contact, is denoted as a tuple < ts , te , Vi , Vj >,    9:     Create discrete temporal graph Gτx = {V, Eτx }.
+representing a communication opportunity from Vi to Vj                 10:     Update G ←− G ∪ {Gτx }.
+during the time interval [ts , te ], where Vi , Vj ∈ V = S ∪ C.        11: return G = {Gτ1 , Gτ2 , Gτ3 , . . .}.
+It is worth noting that our method does not assume any grid-
+like satellite arrangement. Instead, it directly utilizes the time-    represents a possible communication link between vertex u
+varying positions and link distances derived from the contact          and v within the time window τx , with a propagation delay
+plan, which is applicable to real-world satellite constellations       Lτu,v
+                                                                          x
+                                                                             . Additionally, the availability of each vertex v ∈ V
+with non-uniform topologies. The discretization process ﬁrst           during time window τx is indicated by a binary indicator
+collects all time moments recorded in the contact plan and             Av,τx ∈ {0, 1}, where Av,τx = 1 if vertex v is available,
+arranges them in ascending order. Each pair of adjacent time           and Av,τx = 0 otherwise. Similarly, the availability of each
+moments then deﬁnes a ﬁne-grained time window. However, in             link eτx ∈ Eτx is indicated by a binary indicator Jeτx , where
+mega-satellite constellations characterized by a large number          Jeτx = 1 indicates that the link eτx is available during time
+of satellites and rapidly evolving topologies, such ﬁne-grained        window τx , and Jeτx = 0 otherwise.
+windows can be extremely short, often lasting only a few                  To maintain consistency, the availability of a vertex and its
+milliseconds. If every minor topology change is used to deﬁne          associated links must adhere to the following dependency. If
+a separate time window, the resulting frequency of path switch-        vertex v is unavailable, i.e., Av,τx = 0, then all links connected
+ing may exceed the capability of routing algorithms to respond         to v in Gτx including both incoming and outgoing links, are
+in time. Therefore, to effectively manage this high temporal           also unavailable. This relationship is formalized as:
+variability, a service duration threshold is introduced to merge
+                                                                        if Av,τx = 0, then Jeτx = 0, ∀eτx = (u, v) or (v, w) ∈ Eτx .
+excessively short time windows and control the granularity of
+                                                                                                                                       (1)
+time discretization, with the aim of ensuring path stability.
+                                                                       This formalization of node and link availability dependencies
+This threshold should be no shorter than the required service
+                                                                       provides the foundation for analyzing network resilience under
+duration speciﬁed by user applications and no longer than the
+                                                                       dynamic conditions. It allows us to model and evaluate the
+typical satellite-to-ground contact time, which is generally un-
+                                                                       networking performance of the satellite network in response
+der 15 minutes in LEO satellite networks. In our simulations,
+                                                                       to changes in node and link availability.
+we set this threshold to 60 seconds, as each LEO satellite
+                                                                          Path Model. Leveraging the discrete temporal graph model,
+typically covers a ground cell for tens of seconds up to several
+                                                                       we are able to compute paths between ground cells across
+minutes in our cell-based model. This setting balances decision
+                                                                       different time windows. Speciﬁcally, we deﬁne the shortest
+responsiveness and path stability and can be applied to general
+                                                                       path between cell C1 and cell C2 during time window τ as a
+LEO constellations, with ﬂexibility to adjust according to
+                                                                       set pτC1 →C2 . The shortest paths between all pairs of cells can be
+application needs and link dynamics. Each resulting time
+                                                                       efﬁciently computed using standard shortest path algorithms.
+window corresponds to a distinct virtual topology, forming
+                                                                       Under normal conditions, the vertex set V = S ∪ U and the
+a sequence of snapshot graphs {Gτ1 , Gτ2 , Gτ3 , . . . , Gτn }. Such
+                                                                       shortest path in each discrete temporal graph remains constant.
+a modeling process captures the heterogeneous spatial and
+                                                                       However, when a node failure occurs, the affected nodes
+temporal characteristics of satellite networks, including the
+                                                                       are removed from the temporal graph, causing corresponding
+dense connectivity in polar regions and sparse opportunities
+                                                                       disruptions in the links and paths. Therefore, we will deﬁne
+near inter-orbit seams. For clarity, the temporal graph dis-
+                                                                       the node failure event model in the next subsection.
+cretization algorithm is detailed in Algorithm 1. It initializes
+empty edge sets for each time window and iteratively assigns
+                                                                       C. Node Failure Event Model
+edges from the continuous graph to the corresponding snapshot
+graphs if their active periods overlap with a time window. This           The space environment presents various risk factors that
+approach improves path stability and reduces the frequency of          can lead to node failures, such as solar storms, cosmic de-
+path switching.                                                        bris collisions, extreme temperature variations and hardware
+   At each time window τx , the network snapshot is repre-             malfunctions. These events affect both the vertices and edges
+sented as a directed graph Gτx = (V, Eτx ), where V denotes            of the discrete temporal graph. To accurately model these node
+the set of nodes, and Eτx is the set of possible communication         failure events, we deﬁne a node failure event and analyze its
+links during time window τx . Each link eτx = (u, v) ∈ Eτx             impact based on the discrete temporal graph.
+                                                                                                                                                                          6
+
+
+
+Deﬁnition 1 (Node Failure Event). A node failure event                               6DWHOOLWHV   &HOOV      6KRUWHVW SDWKV EHWZHHQ FHOOV   7KH H[DPLQHG VDWHOOLWH QRGH
+
+
+
+is deﬁned as a tuple F = (tf , Sf ), where tf denotes the
+timestamp of the failure event, and Sf ⊆ S represents the
+set of satellite nodes that fail at time tf . For each satellite
+Sσ ∈ Sf , we denote its failure by F (tf , Sσ ) = 1. The
+occurrence of this failure event modiﬁes the network topology
+starting from the time window τf that includes tf , impacting                        7LPH ZLQGRZ          7LPH ZLQGRZ                       7LPH ZLQGRZ
+all subsequent temporal graphs {Gτf , Gτf +1 , Gτf +2 , . . . , Gτn }.
+The cardinality |Sf | represents the number of failed satellite          Fig. 3. The evolution of critical nodes in LEO mage-satellite constellations
+nodes, with |Sf | = 1 indicating a single node failure and               with inter-satellite links (ISLs) for end-to-end networking.
+|Sf | > 1 indicating multiple node failures.
+                                                                         adapt, introducing a complex interplay between time-varying
+   A node failure event results in two primary outcomes:                 link interruptions and node failures that complicates failure
+   • Edge Removal: All edges associated with the failed                  analysis. As illustrated in Figure 3, at time window τ1 , satellite
+     nodes are removed from the affected temporal graphs.                node S5 is a crucial relay node in the shortest paths between
+   • Path Recalculation: Any shortest path in the affected               cell C1 and cell C2 , and between cell C3 and cell C4 . At
+     temporal graphs that passes through a failed node must              time window τ2 , S5 continues to serve as a relay for the path
+     be recalculated.                                                    between cell C1 and cell C2 but is no longer involved in the
+It is worth noting that, since the time windows are deter-               path between cell C3 and cell C4 . At time window τ3 , S5
+mined during the initial step of temporal graph construction,            no longer serves as a relay in any shortest paths, rendering it
+node failures occurring after this step will not trigger a re-           idle. The impact of node failures is therefore time-dependent.
+partitioning of the time windows. Instead, they only affect              For instance, if node S5 fails at τ1 , communication along
+the snapshot graphs within the predeﬁned time windows by                 the shortest paths between both cell pairs C1 -C2 and C3 -C4
+altering network connectivity and available link resources.              would be disrupted, resulting in degraded connectivity and
+   Thus, for each time window τx = [tx , tx+1 ], if tx+1 ≥ tf ,          possibly increased path delays. However, a failure of S5 at
+the node failure event modiﬁes the network topology, resulting           τ2 would only affect the path between cell C1 and cell C2 .
+in an updated discrete temporal graph Gτ′ x = (Vτ′x , Eτ′ x ),           At time window τ3 , a failure of S5 would have no effect on
+where Vτ′x and Eτ′ x denote the residual vertex and edge sets,           any shortest paths, as it would no longer be part of them.
+respectively. These sets are deﬁned as follows:                          While existing methods primarily focus on developing resilient
+                                                                         routing and path recovery strategies, they have not delved into
+                          Vτ′x = V \ Sf ,                         (2)    the evolving roles and importance of individual nodes over
+            ′
+          Eτx = {(u, v) ∈ Eτx | u ∈   / Sf and v ∈   / Sf }.   (3)       time. This gap limits the understanding of how node failures
+                                                                         dynamically affect satellite networks, potentially hindering the
+Here, Vτ′x and Eτ′ x represent the remaining vertices and edges
+                                                                         deployment of more effective resilience strategies. Therefore,
+after removing those associated with failed nodes.
+                                                                         there is a critical need within the network research community
+   To maintain networking functionality and service connec-
+                                                                         for systematic and effective methods to analyze the evolution
+tivity, the shortest paths between active cell pairs Ci and Cj
+                                                                         of critical nodes, and assess the time-dependent and service-
+must be recalculated if they are impacted by node failures.
+                                                                         related impact of node failures. This analysis is crucial for
+Speciﬁcally, ∀Ci , Cj ∈ Cactive , if Iij = 1 and the original
+                                                                         guiding the design, deployment and maintenance of next-
+shortest path pτCxi →Cj passes through any node in Sf , then
+                                        τ                                generation satellite networks, as it enables robust performance
+a new shortest path, denoted as p′ Cxi →Cj , must be computed            evaluation, failure mitigation, and precise impact assessment.
+                           ′
+in the updated graph Gτx . Formally, this can be expressed as               In this study, we aim to systematically examine the temporal
+follows: ∀Ci , Cj ∈ Cactive , τx = [tx , tx+1 ], tx+1 ≥ tf ,             evolution of critical satellites and assess the impact of both
+               ( τ
+   τx            p′ Cxi →Cj , if Iij = 1 and pτCxi →Cj ∩ Sf 6= ∅,        single and multiple node failures on inter-satellite networking
+  pCi →Cj ←−                                                             for designated end-to-end wireless communication services.
+                 pτCxi →Cj , otherwise.
+                                                               (4)       Our investigation centers on three critical research questions:
+Here, pτCxi →Cj ∩ Sf 6= ∅ indicates that the original shortest             1) Temporal evolution of node importance: Given speciﬁc
+path pτCxi →Cj traverses at least one failed node within Sf .                 active cells and end-to-end service demands, how does the
+By modeling node failures and their impacts on the discrete                   importance of individual satellite nodes vary over time in
+temporal graph, we can effectively account for the dynamic                    response to regular satellite network dynamics?
+evolution and resilience of mega-satellite constellations.                 2) Impact of node failures on inter-satellite networking
+                                                                              over time: What are the immediate and subsequent
+D. Problem Statement                                                          effects on inter-satellite networking when and after the
+   In satellite network systems, data communication between                   node failure event occurs, particularly in terms of service
+ground cells relies on shortest path routing, which dynamically               connectivity and path delay?
+adjusts paths across time windows to account for periodic                  3) Resilience capability of mega-satellite constellations:
+link disruptions, as dictated by the CGR strategy. Addition-                  To what extent can the mega-satellite constellations tol-
+ally, when node failures occur, shortest paths must further                   erate node failures before experiencing a complete dis-
+                                                                                                                                       7
+
+
+
+     ruption of service, and what is the associated recovery         •   Assumption on non-unique shortest paths: The tradi-
+     strategy for network restoration?                                   tional betweenness centrality assesses node importance
+   By addressing these questions, we provide insights into               based on all shortest paths, emphasizing topological
+node dynamics and resilience in mega-satellite constellations,           structure. In satellite networks, however, only one short-
+helping optimize routing and enhance system robustness. To               est path is typically used for an established end-to-end
+achieve this, we will develop the critical node analysis frame-          service, making it misaligned with real-world path usage.
+work, deﬁne the quantitative metric, and design corresponding         • Fixed topology assumption: The traditional betweenness
+
+algorithms for node failure impact analysis.                             centrality is inherently designed for static networks and
+                                                                         does not account for dynamic changes in node availability
+ III. S ERVICE -AWARE T EMPORAL B ETWEENNESS -BASED                      or network topology. In dynamic LEO satellite networks,
+      N ODE FAILURE I MPACT A NALYSIS F RAMEWORK                         the importance of nodes may vary over time due to
+   In this section, we propose a service-aware temporal be-              changes in the constellation or communication condi-
+tweenness (SATB)-based node failure impact analysis frame-               tions. This renders the traditional betweenness centrality
+work. First, we brieﬂy review traditional betweenness central-           insufﬁcient for capturing the temporal variations in node
+ity and its limitations. Then, we introduce the SATB metric              centrality in dynamic satellite networks.
+extended from the traditional betweenness centrality for mega-        To represent node importance in dynamic, service-oriented
+satellite constellations. Next, we detail how to identify and      satellite networks, we adapt the traditional betweenness cen-
+rank critical nodes using the SATB. Finally, we propose            trality to a time-varying and service-speciﬁc context, enabling
+algorithms to evaluate node failure impacts on inter-satellite     assessment of node failure impacts over time.
+networking across current and future time windows.                 B. The Proposed Service-Aware Temporal Betweenness Metric
+A. Preliminaries on The Traditional Betweenness Centrality         for Mega-Satellite Constellations
+   Betweenness centrality is a widely used metric for quan-           While betweenness centrality captures the number of short-
+tifying the importance of a node in a network by measuring         est paths passing through a node, representing its topolog-
+how often a node lies on the shortest paths between all pairs of   ical importance, it is not fully applicable to dynamically
+nodes in a network. For a node v in a static graph G = (V, E),     evolving satellite networks with uneven service distribution.
+its betweenness centrality is formally deﬁned as:                  Speciﬁcally, traditional betweenness centrality fails to capture
+                              X σs,d (v)                           time-varying importance and service-related importance, as it
+                   B(v) =                   ,                (5)   relies on all-pairs shortest paths, assuming service demand
+                                      σs,d                         exists between every cell pair. However, this assumption does
+                            s,d,v∈V
+                             s6=d6=v
+                                                                   not always hold, particularly in satellite networks, where
+where:                                                             communication occurs only between certain active cell pairs
+   • σs,d is the total number of shortest paths between source     based on service demands [29]. To address these limitations,
+      node s and destination node d, σs,d ≥ 0, σs,d ∈ N,           we introduce the service-aware temporal betweenness (SATB)
+   • σs,d (v) is the number of shortest paths from s to d that     metric, which integrates two essential aspects corresponding
+      pass through node v.                                         to the aforementioned features of node failure impact:
+   Equation 5 sums up the ratio of the number of shortest paths       • Time-dependence: Satellite networks are inherently dy-
+passing through node v to the total number of shortest paths             namic, with node connectivity changing over time. We
+between all pairs of nodes s and d, where s 6= v 6= d. The be-           redeﬁne the original betweenness centrality, which is
+tweenness centrality thus reﬂects the fraction of shortest paths         initially represented as a single value, as a time series,
+in the network that pass through a given node, highlighting its          with each value representing a node’s importance within
+role in facilitating communication among nodes.                          a speciﬁc time window, thereby capturing temporal vari-
+   In static networks, the betweenness centrality is a powerful          ations in the satellite network topology.
+tool for identifying critical nodes that control information          • Service-awareness: In real-world scenarios, only ac-
+ﬂow. However, in dynamic or time-varying networks, this                  tive ground cells have end-to-end service demand at a
+metric must be adapted to account for temporal changes in the            given time, resulting in communication between speciﬁc
+network topology. This involves recalculating shortest paths             source-destination pairs. By focusing on these active pairs
+as the network evolves, making it more suitable for assessing            rather than all-to-all cell pairs, our metric more accurately
+the dynamic role of nodes in real-time communication sys-                reﬂects real-world satellite networks.
+tems such as satellite networks. Especially, when applied to          Therefore, we formally deﬁne the SATB metric as follows:
+dynamic and service-oriented satellite networks, several key
+                                                                   Deﬁnition 2 (Service-aware temporal betweenness (SATB)).
+limitations of classic betweenness centrality arise:
+                                                                   The service-aware temporal betweenness BSv for a satellite
+   • All-to-all service assumption: The traditional between-
+                                                                   node Sv ∈ S is a time series and a vector representing the
+      ness centrality assumes an all-to-all service model, which   importance across discrete time windows, which is deﬁned as:
+      is impractical in satellite systems where only active node
+      pairs require connections at a given time. This neglects                     BSv = [βSτv1 , βSτv2 , βSτv3 , . . . , βSτvn ],   (6)
+      the non-uniform and on-demand nature of connectivity in      where each component βSτvx represents the SATB value of node
+      real-world scenarios.                                        Sv in time window τx . The SATB component βSτvx for a time
+                                                                                                                                             8
+
+
+
+window τx is deﬁned as the total count of shortest delay paths          Algorithm 2 Computation of service-aware temporal between-
+passing through Sv between all active source-destination pairs          ness (SATB) for a single satellite
+(Ci , Cj ) with end-to-end service demand, where only one path           1: Input: The discrete temporal graphs {Gτ1 , Gτ2 , . . . , Gτn },
+is considered per source-destination pair. Formally, we deﬁne               the set of active source-destination cell pairs H =
+               βSτvx =
+                            X
+                                      δCτxi →Cj (Sv )      (7)              {(Ci , Cj )|Ci , Cj ∈ Cactive , Iij = 1}, and satellite Sv .
+                                                                                                                          τ    τ τ       τ
+                                                                         2: Output: The SATB vector BSv = [βSv1 , βSv2 , βSv3 , . . . , βSvn ].
+                     (Ci ,Cj )∈Cactive ×Cactive
+                              Iij =1                                     3: Initialize an empty vector BSv to store the SATB values.
+where:                                                                   4: for each time window τx ∈ {τ1 , τ2 , . . . , τn } do
+                                                                         5:    Initialize βSτvx = 0.
+  • δCτxi →Cj (Sv ) ∈ {0, 1}, and δCτxi →Cj (Sv ) = 1 if the shortest
+                                                                         6:    for each source-destination cell pair (Ci , Cj ) ∈ H do
+    path between Ci and Cj passes through satellite node Sv              7:       Find the shortest path pτCxi →Cj in Gτx .
+    during time window τx , and 0 otherwise;
+                                                                         8:       if Sv lies on pτCxi →Cj then
+  • Iij = 1 indicates that there is service demand between
+                                                                         9:          Update βSτvx = βSτvx + 1.
+    active ground cells Ci and Cj ∈ Cactive .
+                                                                        10:    Append βSτvx to BSv .
+                                                                                                τ    τ     τ            τ
+  Based on the above deﬁnition, the following fundamental               11: return BSv = [βSv1 , βSv2 , βSv3 , . . . , βSvn ].
+lemmas can be derived:
+Lemma 1 (Range of SATB Values). For any satellite node                      1) Algorithm for calculating SATB for a single satellite:
+Sv within a given time window τ , the SATB component   βSτv is          For clarity, the detailed steps for computing the SATB vector
+                                       τ
+                                           P
+a non-negative integer satisfying 0 ≤ βSv ≤ Ci ,Cj ∈Cactive Iij ,       for a given satellite node Sv are outlined in Algorithm 2.
+where Iij = 1 indicates the presence of a service demand                This procedure captures both the dynamic topology and des-
+between active ground cells Ci and Cj ∈ Cactive .                       ignated wireless communication services in satellite networks,
+                                                                        by processing temporal graphs and active source-destination
+Proof. The SATB component βSτv measures the count of                    ground cell pairs to quantify the node’s SATB over time.
+shortest paths that pass through Sv for each active source-             The algorithm takes as input the discrete temporal graphs
+destination pair within the time window τ . By deﬁnition,               {Gτ1 , Gτ2 , . . . , Gτn }, the set of active source-destination cell
+βSτv is a non-negative integer, as it counts these paths. The           pairs H = {(Ci , Cj ) | Ci , Cj ∈ Cactive , Iij = 1}, and
+maximum possible value for βSτv occurs when all shortest                the target satellite Sv . The active cell pairs can be ﬂexibly
+paths between   active cell pairs pass through Sv , yielding            conﬁgured by setting the binary indicator Iij ∈ {0, 1} based
+βSτv ≤ Ci ,Cj ∈Cactive Iij .
+       P
+                                                                        on practical service demands. For example, if satellite-based
+                                                                        communication between cell pairs such as Xi’ an and Singa-
+Lemma 2 (SATB Value for Non-Participating Nodes). If a                  pore is required, we set Iij = 1; otherwise, Iij = 0. In real-
+satellite node Sv does not participate in routing for any active        world deployments, these values can be ﬂexibly conﬁgured by
+source-destination pairs within a time window τ , then βSτv = 0.        satellite operators such as Starlink in accordance with service-
+                                                                        level requirements. In our simulation, we set Iij = 1 for all
+Proof. When node Sv does not belong to the shortest paths
+                                                                        Ci , Cj ∈ Cactive to evaluate the temporal variation in SATB for
+between any active source-destination pairs during the time
+                                                                        critical satellites under full-demand scenarios. The algorithm
+window τ , no shortest paths contribute to βSτv . Consequently,
+                                                                        begins by initializing an empty vector BSv to store SATB
+βSτv = 0 by the deﬁnition of SATB.
+                                                                        values for Sv across all time windows. For each time window
+                                                                        τx , the SATB value βSτvx is initialized as zero. Then, for each
+Lemma 3 (Node Failure Impact on SATB). If a satellite node              active cell pair (Ci , Cj ), the algorithm computes the shortest
+                                                       ′
+Sv fails at time window τ , then the SATB component βSτv = 0            path pτCxi →Cj in Gτx . If the target satellite Sv lies on this path,
+for all time windows τ ′ ≥ τ .                                          βSτvx is incremented by 1. After processing all pairs, βSτvx is
+Proof. Upon satellite node failure, Sv ceases to be available           appended to BSv . The algorithm ultimately returns the SATB
+for routing from the current time window onward. As a                   vector BSv , which yields a temporal proﬁle of the satellite’s
+result, Sv cannot appear in any shortest paths for future time          evolving importance throughout the observation period.
+                       ′
+windows, leading to βSτv = 0 for all τ ′ ≥ τ .                             2) Algorithm for calculating SATB once for all satellites:
+                                                                        To enhance computational efﬁciency, SATB values for all
+   Furthermore, the conﬁguration of time window length can              satellite nodes can be computed simultaneously, reducing
+also affect both satellite importance and the impact of node            complexity to the same level as calculating SATB for a
+failures. Smaller time windows tend to yield higher importance          single satellite. This approach leverages collective evaluation
+values and shorter failure durations, while larger time windows         within each time window, effectively eliminating redundant
+may lead to lower importance and longer failure impact, as              computations. Algorithm 3 provides the detailed steps to the
+routing decisions are made on a per time window basis.                  efﬁcient computation of SATB vectors. In each time window
+However, if the time window is too small, path switching                τx , the algorithm begins by initializing a temporary list L
+may become too frequent or even infeasible. Therefore, the              to store intermediary satellite nodes encountered on shortest
+time window size must be set based on the service duration              paths between active source-destination cell pairs. For each
+and network responsiveness, as discussed in [14].                       pair (Ci , Cj ) ∈ H, the shortest path pτCxi →Cj is identiﬁed
+                                                                                                                                         9
+
+
+
+Algorithm 3 Computation of SATB for all satellite nodes               Algorithm 4 Identiﬁcation and ranking of critical nodes
+ 1: Input: The discrete temporal graphs {Gτ1 , Gτ2 , . . . , Gτn },    1: Input: The discrete temporal graphs {Gτ1 , Gτ2 , . . . , Gτn },
+    the set of active source-destination cell pairs H =                   the set of active source-destination cell pairs H =
+    {(Ci , Cj )|Ci , Cj ∈ Cactive , Iij = 1}, and satellite set S.        {(Ci , Cj )|Ci , Cj ∈ Cactive , Iij = 1}, and satellite set S.
+ 2: Output: The SATB for all satellites B = {BSv |Sv ∈ S}.             2: Output: The SATB for all satellites B = {BSv |Sv ∈ S};
+ 3: Initialize the SATB vector BSv = 0, ∀Sv ∈ S.                          the SATB matrix Mn×|S| ; the ranking matrix Pn×|S| ,
+ 4: for each time window τx ∈ {τ1 , τ2 , . . . , τn } do                  where each row corresponds to a time window, and each
+ 5:    Initialize L = ∅ to store intermediate satellite nodes.            column gives the rank order of satellites; and a dictionary
+ 6:    for each source-destination cell pair (Ci , Cj ) ∈ H do            X = {(Sv , τx ) : XSτvx }, where the list XSτvx stores the
+ 7:       Find the shortest path pτCxi →Cj in Gτx .                       shortest paths that pass the node Sv in time window τx .
+                             n                                  o
+                                                                       3: Step 1: Calculate SATB based on Algorithm 3.
+ 8:       Update L = L ∪ v | v ∈ pτCxi →Cj , v ∈    / {Ci , Cj } .
+                                                                       4: Initialize the SATB vector BSv = 0, ∀Sv ∈ S.
+ 9:    Let D = {Sv : freq(Sv ) = count of Sv in L | Sv ∈ L}.                            τ
+                                                                       5: Initialize XSvx = [ ], ∀Sv ∈ S, ∀τx ∈ {τ1 , τ2 , . . . , τn }.
+10:    for each satellite node Sv in D do
+                                                                       6: for each time window τx ∈ {τ1 , τ2 , . . . , τn } do
+11:       Update βSτvx = freq(Sv ).
+                                                                       7:    Initialize L = ∅ to store intermediate satellite nodes.
+12: return The SATB for all satellites B = {BSv |Sv ∈ S}.
+                                                                       8:    for each source-destination cell pair (Ci , Cj ) ∈ H do
+                                                                       9:       Find the shortest path pτCxi →Cj in Gτx .
+within the temporal graph Gτx , and all intermediary satellite
+                                                                      10:       for each Sǫ ∈ pτCxi →Cj , v ∈ / {Ci , Cj } do
+nodes on this path, excluding source and destination cells,                                                                   n          o
+are added to L. Upon completing path computations for                 11:          Update L = L ∪ {Sǫ }, XSτvx = XSτvx ∪ pτCxi →Cj .
+a given time window, the algorithm generates a frequency              12:    Let D = {Sv : freq(Sv ) = count of Sv in L | Sv ∈ L}.
+map D, logging the count of each satellite node in L. This            13:    for each satellite node Sv in D do
+count, representing the node’s frequency as an intermediary           14:       Update βSτvx = freq(Sv ).
+on shortest paths within the time window, is then assigned to         15: Step 2: Construct the SATB matrix Mn×|S| using B.
+the respective SATB value βSτvx . By aggregating these results,       16: Construct Mn×|S| , where each row M[i, :] represents the
+the algorithm efﬁciently yields a complete SATB proﬁle B for              SATB values of all satellites in the time window τi .
+all satellites across the temporal sequence of graphs.                17: Step 3: Construct the ranking matrix Pn×|S| .
+    3) An example for calculating SATB: Consider a satellite          18: for each time window τi ∈ {τ1 , τ2 , . . . , τn } do
+network with four satellites S = {S1 , S2 , S3 , S4 } and four        19:    Deﬁne πi as the descending sort permutation of M[i, :],
+ground cells C = {C1 , C2 , C3 , C4 }. The ﬁxed active source-            i.e., M[i, πi (1)] ≥ M[i, πi (2)] ≥ · · · ≥ M[i, πi (|S|)].
+destination pairs are (C1 , C3 ), (C2 , C4 ), and (C1 , C4 ) across   20:      Set P[i, j] = πi (j) for j = 1, . . . , |S|, where πi (j)
+three time windows τ1 , τ2 , and τ3 . In time window τ1 , the             gives the satellite ID of the j-th ranked SATB in τi .
+shortest paths are C1 → S1 → C3 for (C1 , C3 ), C2 → S2 →             21: return B, X , Mn×|S| , and Pn×|S| .
+C4 for (C2 , C4 ), and C1 → S1 → S2 → C4 for (C1 , C4 ).
+Thus, the SATB values are βSτ11 = 2, βSτ21 = 2, βSτ31 = 0,            time window τ , we deﬁne the set of critical nodes as those
+and βSτ41 = 0. In time window τ2 , the shortest paths are             nodes Sv ∈ S whose SATB values are greater than zero:
+C1 → S3 → C3 for (C1 , C3 ), C2 → S2 → C4 for (C2 , C4 ),                                Cτ = {Sv ∈ S | βSτv > 0},                    (8)
+and C1 → S3 → S4 → C4 for (C1 , C4 ). Consequently,
+βSτ12 = 0, βSτ22 = 1, βSτ32 = 2, and βSτ42 = 1. In time window        where Cτ represents the set of critical satellites that actively
+τ3 , the shortest paths are C1 → S4 → C3 for (C1 , C3 ),              facilitate communication during time window τ . Additionally,
+C2 → S2 → C4 for (C2 , C4 ), and C1 → S2 → S4 → C4                    the ranking indicator ISτv is introduced to represent the relative
+for (C1 , C4 ). Thus, βSτ13 = 0, βSτ23 = 2, βSτ33 = 0, and            importance of node Sv within the set of critical nodes for time
+βSτ43 = 2. Consequently, the SATB vectors for the four satellites     window τ , where ISτv > 0 and ISτv ∈ N. The greater the SATB
+are BS1 = [2, 0, 0], BS2 = [2, 1, 2], BS3 = [0, 2, 0], and            value of a satellite node, the higher its rank, indicating its more
+BS4 = [0, 1, 2]. This example demonstrates how the SATB               important role in the satellite network. Thus, ISτv provides a
+values for the satellites vary across different time windows.         ranking for each critical node Sv ∈ Cτ , where a higher value
+    In summary, the SATB metric extends traditional between-          corresponds to a satellite node whose failure would lead to a
+ness centrality by incorporating temporal and service-speciﬁc         more severe disruption in networking functionality.
+factors, providing a more accurate assessment of node im-                The identiﬁcation and ranking procedure of critical nodes
+portance and offering insights for optimizing satellite network       is outlined in Algorithm 4. The steps are as follows:
+strategies and resilience.                                             1) SATB calculation: For each time window τx , we cal-
+                                                                          culate the SATB value βSτvx for each satellite Sv based
+C. Identiﬁcation and Ranking of Critical Nodes
+                                                                          on Algorithm 3. We iterate over each active source-
+   In mega-satellite networks, critical nodes are those that              destination pair, computing shortest paths and increment-
+play vital roles in maintaining end-to-end communication                  ing the SATB of the nodes on these paths. The paths
+between active cells. These nodes are identiﬁed based on their            traversed by each satellite node at each time window τx
+involvement in the shortest paths that connect active source-             are recorded in a dictionary X = {(Sv , τx ) : XSτvx }, which
+destination cell pairs during each time window. For a given               is essential for evaluating the impact of node failures.
+                                                                                                                                          10
+
+
+
+ 2) SATB matrix construction: The SATB values are ag-                     To quantify these impacts, for each active cell pair (Cs , Cd ),
+    gregated across time windows into a matrix Mn×|S| ,                 we deﬁne the end-to-end propagation delay LpτCx→C for the
+                                                                                                                           s   d
+    where each row M[i, :] corresponds to the SATB values               shortest path pτCxs →Cd during time window τx as:
+    for all satellites in time window τi . This matrix gives a                                            X
+    temporal overview of each node’s importance, assisting                                LpτCx→C =              Lτu,v
+                                                                                                                    x
+                                                                                                                       ,              (9)
+                                                                                             s   d
+    in assessing the overall impact of each satellite.                                                (u,v)∈pτCx
+                                                                                                               s →C   d
+
+ 3) Ranking of nodes by importance: To rank the nodes, we               where Lτu,v  x
+                                                                                         is the propagation delay of link (u, v) during τx .
+    sort each row of the SATB matrix Mn×|S| in descending                  In addition, we deﬁne the service connectivity ratio ητx in
+    order, producing a ranking matrix Pn×|S| . The element              time window τx to assess the service connectivity within the
+    P[i, j] represents the rank of satellite Sj in time window          satellite network, which is given by:
+    τi based on its SATB value. This ranking helps track each                                            |Qτx |
+    node’s importance and identify which nodes are more                                           ητx =         × 100%,                (10)
+                                                                                                          |H|
+    critical to maintaining network service.
+                                                                        where |H| = |{(Ci , Cj )|Ci , Cj ∈ Cactive , Iij = 1}| is
+    Based on Algorithm 4, the ranking indicators ISτv for               the total number of active ground cell pairs, and Qτx =
+each satellite node Sv at time window τ can be determined               {qCτxs ,Cd |(Cs , Cd ) ∈ H} is the set of connected ground cell
+directly from the ranking matrix Pn×|S| . The matrix P is               pairs in τx ∈ {τ1 , τ2 , . . . , τn }. For each active cell pair
+constructed by sorting the SATB values for each time window             (Cs , Cd ), the indicator variable qCτxs ,Cd ∈ Qτx is deﬁned as:
+and assigning ranks accordingly. The position of a node Sv in                                         (
+the matrix P at a given time window τ corresponds to the rank                                τx
+                                                                                                        1, if LpτCx→C 6= ∞,
+                                                                                           qCs ,Cd =              s  d                 (11)
+ISτv , which indicates its relative importance. The nodes with                                          0, if LpτCx→C = ∞.
+                                                                                                               s      d
+the highest ranks in the matrix correspond to the most critical
+                                                                        Here, qCτxs ,Cd = 1 indicates that there is a valid path between
+nodes for inter-satellite networking during that time window.
+                                                                        ground cells Cs and Cd in time window τx , as LpτCx→C 6=
+    As a result, the set of critical nodes Cτ at time window τ can                                                                 s   d
+
+be determined by extracting the non-zero elements from the τ -          ∞; otherwise, qCτxs ,Cd = 0, indicating no available path exists.
+                                                                        Therefore, a drop in ητx indicates that some active ground cell
+th row of the ranking matrix Pn×|S| . These elements represent
+                                                                        pairs have lost connectivity due to node failure event.
+the nodes that are actively involved in facilitating networking
+                                                                            In the following, we propose the node failure impact eval-
+during the time window τ . Thus, the ranking matrix Pn×|S|
+                                                                        uation algorithms that takes as input the node failure event to
+not only helps determine the rank ISτv of each node, but also
+                                                                        quantitatively assess its impact on service connectivity, path
+facilitates the identiﬁcation of critical nodes Cτ by simply
+                                                                        delay, and the importance of other operational satellites.
+extracting the non-zero rankings from the corresponding row.
+                                                                            1) Algorithm of impact evaluation for single node failure:
+                                                                        Given a single node failure event F = (tf , Sf = {Sf }), tf ∈
+D. Impact Analysis of Node Failures on Inter-satellite Net-             τf , we evaluate its impact based on the discrete temporal
+working                                                                 graphs {Gτ1 , Gτ2 , . . . , Gτn }. The evaluation procedure is out-
+                                                                        lined in Algorithm 5. First, for each time window τx ≥ τf ,
+   In this subsection, we analyze how node failures affect inter-       we construct an updated temporal graph G ′ τx by removing
+satellite networking between ground cells. When a node Sf               the failed node Sf from Gτx . Next, we examine all end-to-end
+fails and is critical in a time window τx , (i.e., |XSτfx | > 0), all   shortest paths in Gτx that originally traversed the failed node
+paths passing through Sf will be disrupted. Consequently, it            Sf , recording them in the affected path set XSτfx . For each
+will be necessary to recalculate all the affected paths in the
+                                                                        path pτCxs →Cd ∈ XSτfx , we record the original path delay and
+list XSτfx . This recalculation not only alters the routing path
+                                                                        then set the path delay as inﬁnite, marking it as disrupted in
+itself but also impacts the importance of all nodes along both
+                                                                        the affected path record using a dictionary PSf . Additionally,
+the original paths and the newly computed ones. Furthermore,
+                                                                        we adjust the SATB value βSτyx of each satellite Sy on these
+changes in the routing path introduce variations in the end-to-
+                                                                        affected paths and add Sy into the set of affected nodes WSf .
+end delay. In the most extreme case, the failure of a critical              Following this, we attempt to identify a new shortest path
+node may render no alternate path to exist, compromising the               τ
+                                                                        p′ Cxs →Cd in the updated temporal graph G ′ τx . If a new path
+service connectivity between the involved ground cells. Thus,           is found, we update the dictionary PSf with both the original
+the failure of nodes can have a profound effect on various              and recalculated path delays, adjust the SATB value for each
+aspects of inter-satellite networking. We focus on the following        node on the new path, and add these affected nodes on the
+key consequences of node failures:                                                     τ
+                                                                        new path p′ Cxs →Cd to WSf . If no alternative path exists, we
+  • Impact on service connectivity: The node failure event              update the service connectivity ratio ητx to reﬂect the reduction
+    may reduce the number of reachable cell pairs, thus di-             in reachable cell pairs, noting an inﬁnite delay for the path.
+    minishing overall service connectivity across the network.          Finally, the output includes the set η of updated service
+  • Impact on path delay: Changes in end-to-end propaga-                connectivity ratios across time windows, the record of affected
+    tion delay due to affected path recalculations.                     paths PSf with delay changes, and the set of affected other
+  • Impact on other node’s importance: The node failure                 satellite nodes WSf .
+    event may alter the importance of other satellite nodes as              Complexity Analysis: The complexity of Algorithm 5 de-
+    their roles in affected paths change over time.                     pends on the number of time windows and affected paths. For
+                                                                                                                                           11
+
+
+
+Algorithm 5 Impact evaluation for single node failure                   Algorithm 6 Impact evaluation for multiple node failures
+ 1: Input: The discrete temporal graphs {Gτ1 , Gτ2 , . . . , Gτn },      1: Input: The discrete temporal graphs {Gτ1 , Gτ2 , . . . , Gτn },
+    the node failure event F = (tf , Sf = {Sf }), tf ∈ τf .                 the node failure event F = (tf , Sf ), |Sf | > 1, tf ∈ τf .
+ 2: Output: Updated ratio of reachable cell pairs η =                    2: Output: Updated ratio of reachable cell pairs η =
+    {ητx |τx ∈ {τ1 , τ2 , . . . , τn }}, the affected paths PSf , and       {ητx |τx ∈ {τ1 , τ2 , . . . , τn }}, the affected paths PSf , and
+    a set of Sf -affected satellite nodes WSf .                             a set of affected satellite nodes WSf .
+ 3: for each time window τx ≥ τf do                                      3: for each time window τx ≥ τf do
+ 4:    Remove the failed node Sf from Gτx to build G ′ τx .              4:     Initialize the full set of the affected paths XF = ∅.
+ 5:    Obtain Sf -affected path list XSτfx at time window τx .           5:     Remove the failed nodes Sf from Gτx to build G ′ τx .
+ 6:    if |XSτfx | = 0 then                                              6:     for each failed node Sf ∈ Sf do
+ 7:         continue // Sf is not a critical node during τx .            7:         Obtain Sf -affected path list XSτfx at τx .
+ 8:    for each path pτCxs →Cd in XSτfx do                               8:         Update XF = XF ∪ XSτfx .
+ 9:         Update PSf = PSf ∪ {pτCxs →Cd : (LpτCx→C , +∞)}.             9:     for each path pτCxs →Cd in XF do
+                                                         s
+                                                                                    Update PSf [pτCxs →Cd ] = (LpτCx→C , +∞).
+                                                           d
+10:         for each satellite node Sy on the path pτCxs →Cd do         10:
+                                                                                                                        s  d
+11:             Update βSτyx = βSτyx − 1.                               11:         for each satellite Sy on the path pτCxs →Cd do
+12:             Remove the path pτCxs →Cd from XSτyx .                  12:             Update βSτyx = βSτyx − 1.
+13:             Update the set WSf = WSf ∪ {Sy }.                       13:             Remove the path pτCxs →Cd from XSτyx .
+14:         Recalculate the shortest path p′ τCxs →Cd in G ′ τx .       14:             Update the set WSf = WSf ∪ {Sy }.
+                                      τ
+15:         if a shortest path p′ Cxs →Cd exists in G ′ τx then         15:         Recalculate the shortest path p′ τCxs →Cd in G ′ τx .
+                                   τx                                                                         τ
+16:             Update PSf (pCs →Cd ) = (LpτCx→C , Lp′ τCx→C )}         16:         if a shortest path p′ Cxs →Cd exists in G ′ τx then
+                                                   s         s                                             τx
+                                                      τd         d
+                                                                                        Update PSf [pCs →Cd ] = (LpτCx→C , Lp′ τCx→C ).
+17:             for each satellite node Sz on p′ Cxs →Cd do             17:
+                                                                                                                           s         s
+                                                                                                                              τd         d
+18:                 Update βSτzx = βSτzx + 1.                           18:             for each satellite node Sz on p′ Cxs →Cd do
+                                                       τ
+19:                 Add the new shortest path p′ Cxs →Cd XSτzx .        19:                 Update βSτzx = βSτzx + 1.
+20:                 Update the set WSf = WSf ∪ {Sz }.                   20:                 Add the new path to the node’s list XSτzx .
+21:        else // The post-failure shortest path does not exist.       21:                 Update the set WSf = WSf ∪ {Sz }.
+22:             Update the ratio of reachable cell pairs ητx .          22:         else // The post-failure shortest path does not exist
+23:             Set the end-to-end delay of the path to inﬁnity.        23:             Update the ratio of reachable cell pairs ητx .
+24: return η = {ητx |τx ∈ {τ1 , τ2 , . . . , τn }}, PSf , and WSf .     24:             Set the end-to-end delay of the path to inﬁnity.
+                                                                        25: return η = {ητx |τx ∈ {τ1 , τ2 , . . . , τn }}, PSf , and WSf .
+each time window τx , updating G ′ τx has O(1) complexity, and
+recalculating paths in XSτfx requires O(|XSτfx |·|V| log |V|) oper-     multi-node failure scenarios in mega-satellite constellations.
+ations. Thus, the overall complexity is O(n·|XSτfx |·|V| log |V|).        Complexity Analysis: The complexity of Algorithm 6
+   2) Algorithm of impact evaluation for multiple node Fail-            depends on the number of failed nodes and time windows.
+ure: To assess the impact of multiple node failures, we                 Updating a temporal graph G ′ τx requires O(|Sf |) operations.
+propose an efﬁcient approach that builds upon and extends the           Recalculating paths requires O(|XF | · |V| log |V|) operations.
+method for single node failure evaluation. Given a multiple             Thus, the overall complexity is O(n·(|Sf |+|XF |·|V| log |V|)).
+node failure event F = (tf , Sf ), |Sf | > 1, tf ∈ τf , Algo-                          IV. P ERFORMANCE E VALUATION
+rithm 6 iteratively evaluates its impact across temporal graphs
+{Gτ1 , Gτ2 , . . . , Gτn }. First, in each time window τx ≥ τf , we     A. Simulation Setup
+update the temporal graph by removing all failed nodes in Sf ,             We conduct simulations using the Starlink constellation,
+resulting a modiﬁed graph G ′ τx . Unlike the single node failure       where 2,000 Starlink satellites are selected from the stan-
+evaluation, which processes paths separately for each node, the         dard object database provided by Systems Tool Kit (STK).
+multiple node failure algorithm aggregates paths affected by            Speciﬁcally, we select satellites from both the ﬁrst and second
+all failed nodes into a uniﬁed set XF . This path aggregation           deployment phases of the Starlink constellation. The ﬁrst phase
+simpliﬁes the process by consolidating overlapping paths that           includes 1,600 satellites in 1,150 km circular orbits with an
+may be affected by multiple failed nodes, reducing computa-             inclination of 53°, distributed across 32 orbital planes with
+tional redundancy and enhancing efﬁciency.                              50 satellites per plane. The second phase contains a total
+   For each affected path in XF , we update the affected paths          of 2,825 satellites, from which we select 400 satellites in
+record PSf to reﬂect the pre-failure and post-failure status,           1,130 km circular orbits with an inclination of 74°, orga-
+setting the affected paths’ delays to inﬁnity and adjusting the         nized in 8 orbital planes with 50 satellites per plane. These
+SATB value βSτx of each involved satellite node. If alternative         satellites thus belong to different orbital layers. Ground cells
+shortest paths exist in G ′ τx , these paths are updated and the        are distributed across 30 cities worldwide, including Xi’an,
+associated records are updated. If no alternative path is found,        Beijing, Sanya, Kunming, Miyun, Kashi, Amsterdam, Athens,
+the service connectivity ratio ητx is updated and reduced               Barcelona, Berlin, Dubai, Istanbul, Kuala Lumpur, London,
+accordingly. By centering the analysis on aggregated affected           Madrid, Milan, Moscow, Mumbai, New York, Paris, Rio de
+paths by multiple node failure, Algorithm 6 optimizes evalua-           Janeiro, Rome, Seoul, Shanghai, Singapore, Sydney, Tokyo,
+tion procedure and provides a scalable framework for assessing          Toronto, Vienna, and Washington. Using the compute access
+                                                                                                                                                                                                                                                   12
+
+
+
+                                                        350                                                                                                                         18
+
+
+
+
+           The number of involved critical satellites
+                                                        300
+
+
+
+
+                                                                                                                                               The average end--to-end delay (ms)
+                                                                                                                                                                                    17
+                                                        250
+                                                                                                  Active cell number=10
+                                                                                                  Active cell number=20                                                                      Active cell number=10
+                                                        200                                       Active cell number=30                                                                      Active cell number=20
+                                                                                                                                                                                    16       Active cell number=30
+                                                        150
+
+
+                                                        100
+                                                                                                                                                                                    15
+
+                                                         50
+
+
+                                                          0                                                                                                                         14
+                                                              2   4   6   8   10   12   14   16   18   20   22   24   26   28   30                                                       5     10      15     20     25   30   35   40   45   50
+                                                                                   Time window IDs                                                                                                           Time window IDs
+
+
+  Fig. 4. The number of critical satellites under normal conditions.                                                                  Fig. 5. The average end-to-end path delay under normal conditions.
+
+function in STK, we generate contact plans for SGLs and ISLs.                                                                        each scenario, we set Iij = 1, ∀Ci , Cj ∈ Cactive . Speciﬁcally,
+SGLs and ISLs are determined by line-of-sight visibility: a                                                                          when the number of active ground cells is 10, 20, and 30,
+communication opportunity is considered valid if the distance                                                                        there are 45, 190, and 435 active ground cell pairs requiring
+between a satellite and a ground cell, or between two satellites,                                                                    end-to-end wireless communication services, respectively. In
+is within 2,500 km. All communication opportunities within                                                                           all scenarios, we observe that the service connectivity ratios
+the visibility threshold are included in the link set for each                                                                       consistently reach 100% in each time window, conﬁrming that
+time window as candidate transmission links for dynamic                                                                              the simulated satellite network can fully support the required
+routing [40]. To model the time-varying nature of the network,                                                                       end-to-end wireless communication services. Figure 4 depicts
+we employ the enhanced temporal graph construction model                                                                             the average number of critical satellites involved over time,
+described in [14], where the service duration threshold for time                                                                     showing that the number of critical satellites ﬂuctuates across
+division is set as 60 seconds. The propagation delays for both                                                                       different time windows. As the number of ground active cells
+SGLs and ISLs are uniformly distributed between 5 and 15 ms                                                                          increases, more critical satellites are required to support these
+as in [10], [12]. The simulation period spans from 2024-10-                                                                          services. Moreover, Figure 4 highlights that larger numbers
+09 04:00:00 to 2024-10-10 04:00:00, covering a full day and                                                                          of active cells result in greater ﬂuctuations in the number of
+divided into multiple time windows. Each time window lasts                                                                           critical satellites over time. Figure 5 illustrates the average
+at least 60 seconds, as the service duration threshold for time                                                                      end-to-end path delay over time under normal conditions. The
+division is set to 60 seconds as previously noted. Each service                                                                      results show that ﬂuctuations in path delay across different
+involves a pair of ground cells with persistent communication                                                                        time windows generally remain within the range of 1–2 ms.
+demand throughout the entire simulation period, and routing                                                                          As the number of services increases, the average end-to-end
+paths are computed in every window to support continuous                                                                             path delay rises slightly. This is because the addition of active
+service over the whole day. All algorithms are implemented                                                                           ground cells increases the average distance between cell pairs,
+in Python. For clarity, the simulation parameters are outlined                                                                       leading to longer end-to-end propagation delays. Since the
+in Table I.                                                                                                                          end-to-end propagation delay of routing paths depends on
+                                                                              TABLE I
+                                                                                                                                     the distance between cell pairs, the spatial distribution of
+                                                                      S IMULATION PARAMETERS                                         active cells also affects the average delay. For example, 30
+    Parameter                                                                  Value                                                 closely located cells may yield lower delays than 10 widely
+    simulation duration                                                        24 hours                                              dispersed ones. In our simulation, the 30-cell case includes
+    number of satellites                                                       2000 Starlink satellites (1600+400)                   the 10-cell conﬁguration, and the additional cells are more
+    orbital layers                                                             2
+    orbital planes                                                             initial (32), second (8)
+                                                                                                                                     widely distributed, resulting in a higher average delay.Since
+    sats per plane                                                             initial (50), second (50)                             our system model analyzes how satellite node importance
+    altitude (km)                                                              initial (1150), second (1130)                         affects networking performance with a focus on propagation
+    inclination (deg)                                                          initial (53°), second (74°)                           delay, we consider only the widely adopted shortest-path
+    antenna type                                                               steerable, radio frequency/laser-capable
+    connectivity model                                                         dynamic, Line-of-Sight-based                          routing to reﬂect the best networking capability of satellite
+    number of ground cells                                                     30                                                    systems. Additionally, in-orbit packet caching does not affect
+    routing algorithm                                                          delay-shortest path                                   propagation delay, as the delay depends solely on geographical
+    propagation delay                                                          5–15 ms
+    Line-of-Sight threshold                                                    2500 km
+                                                                                                                                     distance. Although caching may inﬂuence transmission delay
+                                                                                                                                     in applications with speciﬁc data sizes, such scenarios are
+                                                                                                                                     beyond the scope of this work and will be explored in our
+B. Simulation Results and Analysis                                                                                                   future studies.
+   1) Evaluation of inter-satellite networking performance un-                                                                         It can be observed from Figure 5 that both the red and blue
+der normal conditions: To evaluate the inter-satellite network-                                                                      curves (corresponding to 20 and 30 active cells, respectively)
+ing performance under normal conditions, we vary the number                                                                          exhibit mild rising trends and ﬂuctuations as the time window
+of active cells to 10, 20, and 30, and assess both the number of                                                                     ID increases, particularly in the ﬁrst half. These ﬂuctuations
+critical satellite nodes and the average end-to-end delay. For                                                                       gradually diminish in later time windows and remain within 2
+                                                                                                                                                                                                                                                                                                                                                                                                                               13
+
+
+
+                                                                                                                                 20
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                              Service connectivity ratio (%)
+                                                                                                                                                                                                                                                                                                                                                                                     100
+
+
+
+
+                                                                                                                                                                  The SATB values of satellites
+                                                                                                                                 15                                                                                                                                                                                                                                                  95
+
+
+                                                                                                                                                                                                                                                                                                                                                                                     90
+                                                                                                                                 10
+                                                                                                                                                                                                                                                                                                                                                                                     85
+
+                                                                                                                                 5
+                                                                                                                                                                                                                                                                                                                                                                                     80
+
+                                                                                                                                 0                                                                                                                                                                                                                                          75
+                                                                                                                                 satellite_823                                                                                                                                                                                                                             satellite_823
+                                                                                                                        satellite_1182                                                                                                                                                                                                               satellite_1182
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                es
+                                                                                                                    satellite_680                                                                                                                                                                                                            satellite_680
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                             lit
+                                                                                                                                                                                                                                                                                                                                                                                          tel
+                                                                                                               satellite_665                                                                                                                                                                                                            satellite_665
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                             d                           sa
+                                                                                                                                                                                                                                                                                                                                                         ile
+                                                                                                          satellite_791                                                                                                                                                                                                             satellite_791
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                 e    fa
+                                                                                                    satellite_491                                                                                                                                                                                                               satellite_491
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                              Th
+                                                                                                satellite_198                                                                                                                                                                                                               satellite_198
+                                                                                            satellite_131                                                                                                                                                                                                               satellite_131
+   0   2   4   6   8   10   12   14    16    18    20    22    24    26    28        30                                                                                                             0       2       4       6       8   10   12   14    16    18        20        22        24        26    28    30
+
+                            Time window IDs                                                                                                                                                                                                  Time window IDs
+
+
+  Fig. 6. The SATB values of critical satellite nodes under normal                                                                                                                                 Fig. 7. The service connectivity ratios under single node failure.
+  conditions.
+
+
+
+
+                                                                                                                                      Service connectivity ratio (%)
+                                                                                                                            100
+                                                                                                                                                                                                                                                                                                                                                100
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                        Service connectivity ratio (%)
+                                                                                                                            95                                                                                                                                                                                                                  90
+                                                                                                                                                                                                                                                                                                                                                80
+                                                                                                                            90                                                                                                                                                                                                                  70
+                                                                                                                                                                                                                                                                                                                                                60
+                                                                                                                            85
+                                                                                                                                                                                                                                                                                                                                                50
+                                                                                                                                                                                                                                                                                                                                                40
+                                                                                                                            80
+                                                                                                                                                                                                                                                                                                                                                30
+                                                                                                                                                                                                                                                                                                                                                20
+                                                                                                                             75
+                                                                                                                            Top-1 Failure                                                                                                                                                                                                       10
+
+                                                                                                                    Top-2 Failure                                                                                                                                                                                                         Top-10 Failure
+                                                                                                                Top-3 Failure                                                                                                                                                                                                          Top-20 Failure
+                                                                                                                                                                                                                                                                                                                                     Top-30 Failure
+                                                                                                                                  es
+
+
+
+
+                                                                                                            Top-4 Failure
+                                                                                                                               lit
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  Top-40 Failure
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                         es
+                                                                                                                            tel
+
+
+
+
+                                                                                                                                                                                                                                                                                                                               Top-50 Failure
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                      lit
+                                                                                                     Top-5 Failure
+                                                                                                                       sa
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                   tel
+                                                                                                                                                                                                                                                                                                                            Top-60 Failure
+                                                                                                                        d
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                sa
+                                                                                                                    ile
+
+
+
+
+                                                                                                 Top-6 Failure                                                                                                                                                                                                           Top-70 Failure
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                               d
+                                                                                                                 fa
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                           ile
+                                                                                             Top-7 Failure                                                                                                                                                                                                             Top-80 Failure
+                                                                                                                e
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                        fa
+                                                                                                             Th
+
+
+
+
+                                                                                                                                                                                                                                                                                                                    Top-90 Failure
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                       e
+                                                                                                                                                                                                                                                                                                                                    Th
+                                                                                          Top-8 Failure                                                                                                                                                                                                           Top-100 Failure
+   0   2   4   6   8   10   12   14   16    18    20    22    24    26    28    30                                                                                                                      0       2       4       6   8   10   12   14   16    18    20        22        24        26    28    30
+
+                            Time window IDs                                                                                                                                                                                                  Time window IDs
+
+
+  Fig. 8. The service connectivity ratios under multiple node failure.                                                                                                                             Fig. 9. The service connectivity ratios under large-scale node failure.
+
+ms throughout. This is primarily due to the periodic changes                                                                                                                                      single satellite constantly maintains a dominant role.
+in satellite topology, where longer end-to-end paths may                                                                                                                                             2) Evaluation of impact on routing under node failure
+temporarily occur in certain time windows. It is worth noting                                                                                                                                     event: Fixing the number of active ground cells at |Cactive | =
+that in our simulation, each active ground cell is placed at the                                                                                                                                  30, we introduce the node failure event in the ﬁrst time window
+geographic center of its corresponding city, with latitude and                                                                                                                                    to assess how such events impact inter-satellite networking
+longitude coordinates extracted from city maps using the STK.                                                                                                                                     performance. Figure 7 shows the variation in service con-
+Since the importance of satellite nodes and the performance                                                                                                                                       nectivity ratios under the occurrence of single node failures.
+of the satellite network are both time- and service-dependent,                                                                                                                                    We again consider the top-8 most critical satellites in time
+different spatial distributions and varying numbers of active                                                                                                                                     window 1, with each curve corresponding to the result of a
+ground cell pairs may lead to ﬂuctuations in the simulation                                                                                                                                       single satellite’s failure. Recall that, without node failures, the
+results. Nevertheless, the overall performance trends remain                                                                                                                                      service connectivity ratios in each time window are 100%.
+consistent across different settings.                                                                                                                                                             As seen in Figure 7, single node failures generally cause
+   Fixing the number of active ground cells at |Cactive | = 30, we                                                                                                                                short-term service disruptions, indicated by a drop in service
+set Iij = 1, ∀Ci , Cj ∈ Cactive to evaluate how the SATB values                                                                                                                                   connectivity ratios, particularly in the ﬁrst and subsequent time
+of critical satellites change over time. Figure 6 presents the                                                                                                                                    windows. However, the connectivity ratios gradually recover
+SATB values of the top-8 most critical satellites across time                                                                                                                                     to 100% as the network topology evolves, highlighting the
+windows. These satellites are identiﬁed and ranked based on                                                                                                                                       inherent resilience of the satellite network’s dynamic topology
+their SATB values in the ﬁrst time window. As shown in Figure                                                                                                                                     against node failures. Notably, the failure of satellite 131
+6, the importance of critical satellites ﬂuctuates signiﬁcantly                                                                                                                                   causes a signiﬁcant drop in the service connectivity ratio in
+across different time windows. It can be observed that satel-                                                                                                                                     time window 18. This behavior is expected and consistent
+lite 823 is the most critical (i.e., ranked top-1) node in the ﬁrst                                                                                                                               with Figure 6, where satellite 131 has the SATB value ranked
+time window but becomes non-critical after time window 14.                                                                                                                                        eighth in the ﬁrst time window but experiences a spike during
+In contrast, satellite 823 is relatively less important than                                                                                                                                      the time window 18. These results conﬁrm that the proposed
+satellite 131 in the ﬁrst time window but experiences a sharp                                                                                                                                     SATB metric can accurately reﬂect satellite node criticality
+increase in its SATB value in time window 18, indicating                                                                                                                                          and its impact on service connectivity.
+that it becomes crucial for supporting an increased number                                                                                                                                           Next, we introduce multiple node failure events in the ﬁrst
+of active cell pairs during time window 18. This highlights                                                                                                                                       time window and present the resulting service connectivity
+the dynamic nature of mega-satellite constellations, where the                                                                                                                                    ratios across different time windows in Figure 8. In Figure
+importance of individual satellites evolve over time, and no                                                                                                                                      8, “Top-k Failure” refers to the simultaneous failure of the
+                                                                                                                                                                                                                                                           14
+
+
+
+                                                 22                                                                                                                           22
+                                                                                     Without node failure                                                                                      Without node failure
+                                                                                     Top-50 failure with rerouting                                                                             1× geographically clustered failure with rerouting
+                                                 21                                                                                                                           21
+
+
+            The average end--to-end delay (ms)
+
+
+
+
+                                                                                                                                         The average end--to-end delay (ms)
+                                                                                     Top-100 failure with rerouting                                                                            2× geographically clustered failures with rerouting
+                                                                                     Top-150 failure with rerouting                                                                            3× geographically clustered failures with rerouting
+                                                 20                                  Top-200 failure with rerouting                                                           20               4× geographically clustered failures with rerouting
+                                                                                     Top-250 failure with rerouting                                                                            5× geographically clustered failures with rerouting
+                                                 19                                  Top-300 failure with rerouting                                                           19               6× geographically clustered failures with rerouting
+
+
+                                                 18                                                                                                                           18
+
+
+                                                 17                                                                                                                           17
+
+
+                                                 16                                                                                                                           16
+
+
+                                                 15                                                                                                                           15
+                                                      2   4   6   8   10   12   14   16   18   20   22   24   26   28   30                                                         2   4   6    8   10   12   14   16   18   20   22   24   26   28   30
+                                                                           Time window IDs                                                                                                               Time window IDs
+
+
+Fig. 10. The average end-to-end path delays under large-scale node failure                                                   Fig. 11. The average end-to-end path delays under geographically clustered
+with rerouting mechanism enabled.                                                                                            node failure event with rerouting mechanism enabled.
+
+top-k most critical satellites. As expected, the trends in Figure                                                            spherical radius of 2000 km [41]. Satellites within the region
+8 are similar to those observed in Figure 7. When multiple                                                                   are considered failed, and the corresponding communication
+nodes fail, the service connectivity ratio drops sharply, with the                                                           links are removed. The rerouting mechanism then updates
+severity of the drop increasing as the number of failed nodes                                                                paths to bypass the failed nodes. We evaluate the average
+rises. However, as time progresses, the service connectivity                                                                 end-to-end path delay after rerouting under geographically
+ratio gradually recovers to 100%. This highlights the satellite                                                              clustered node failures, as shown in Figure 11. In the legend,
+constellation’s strong resilience under multiple node failures.                                                              “1×” and “‘2×” indicate one and two geographically clustered
+   By introducing larger-scale node failures, Figure 9 illustrates                                                           failure regions in the topology, forming one and two holes
+the service connectivity ratios across different time windows                                                                in the satellite constellation, respectively. To ensure statistical
+under large-scale node failure events, considering scenarios                                                                 reliability, 95% conﬁdence intervals are computed for the
+where the top-10 to top-100 most critical satellites fail.                                                                   average delay in each time window. Although omitted from
+Compared to Figure 8, Figure 9 reveals a more pronounced                                                                     the ﬁgure to avoid visual clutter caused by overlapping curves,
+drop in service connectivity ratios as the number of failed                                                                  the margins of error remain consistently within ±2.98% of the
+nodes increases. Nevertheless, the connectivity ratios are still                                                             mean, conﬁrming the low variability and statistical robustness
+able to gradually recover over time, exceeding 95% after                                                                     of the results. The ﬁgure reveals a trend similar to Figure 10,
+approximately 25 time windows. This underscores the satellite                                                                where a higher number of failures leads to increased delay.
+constellations can autonomously restore most of its service                                                                  However, the average delay returns to pre-failure levels after
+connectivity even under large-scale node failures.                                                                           about 10 time windows, which is faster than in the large-scale
+   To further investigate the impact of node failures on satellite                                                           node failure case. This indicates that geographically clustered
+constellations with agile rerouting mechanism, we simulate                                                                   node failures cause only localized and short-term disruptions.
+large-scale node failure scenarios involving the top-50 to                                                                   As time progresses, failed satellites are replaced by others
+top-300 most critical nodes while performing rerouting after                                                                 passing over the region, thereby quickly restoring connectivity
+failures. Speciﬁcally, when node failures occur, the rerouting                                                               between ground cells.
+mechanism recalculates paths to bypass all the failed nodes.
+Remarkably, under all simulated cases, even with the failure                                                                                                                                   V. C ONCLUSION
+of 300 satellites, the service connectivity ratio can be fully                                                                  Given the high risks of satellite node failures, this paper
+restored to 100% with the help of rerouting. To evaluate the                                                                 targeted on how do these failures impact inter-satellite net-
+impact of node failures on service delay after rerouting, Figure                                                             working performance. To explore this, we have represented the
+10 presents the average end-to-end path delay after rerouting.                                                               mega-satellite constellation as the temporal graph and model
+It can be observed that a higher number of failed satellites                                                                 node failure events accordingly. We have proposed the SATB
+results in increased average path delay during the initial                                                                   metric to quantify time-varying node importance for targeted
+time windows. However, after around 20 time windows, the                                                                     wireless communication services. Leveraging the SATB, we
+average path delay gradually returns to pre-failure levels. This                                                             have proposed the analytical framework to identify critical
+indicates that the rerouting mechanism, combined with the                                                                    satellites and assess the evolving impact of node failures on
+network’s inherent resilience, plays a crucial role in effectively                                                           inter-satellite networking. Simulations on the Starlink system
+mitigating the impact of large-scale node failures, ensuring                                                                 have revealed two insights for satellite system design. On the
+rapid connectivity restoration and performance recovery.                                                                     one hand, we have found that the dynamic topology of satellite
+   3) Evaluation of impact on routing under geographically                                                                   networks inherently helps restore partial service connectivity
+clustered node failure event: To explore real-world node                                                                     and mitigate the long-term impact of node failures. On the
+failure scenarios caused by natural disasters such as solar wind,                                                            other hand, we have demonstrated that rerouting mechanisms
+we simulate geographically clustered node failures involving                                                                 are essential for unlocking the full resilience potential of
+one to six affected regions, with rerouting performed after                                                                  satellite constellations to address large-scale node failures and
+each failure event. Each failure region is randomly centered                                                                 achieve rapid recovery of networking performance. Future
+above a ground cell at an altitude of 1100 km, with a                                                                        work will explore how alternative constellation topologies
+                                                                                                                                                                 15
+
+
+
+and link-type-aware rerouting strategies that distinguish be-                       [18] P. Yue, J. An, J. Zhang, J. Ye, G. Pan, S. Wang, P. Xiao, and L. Hanzo,
+tween intra-plane, inter-plane, and cross-plane links may affect                         “Low earth orbit satellite security and reliability: Issues, solutions, and
+                                                                                         the road ahead,” IEEE Commun. Surveys & Tutorials, vol. 25, no. 3, pp.
+network performance and fault tolerance beyond shortest-                                 1604–1652, Aug. 2023.
+path routing. Additionally, we aim to incorporate energy                            [19] X. Yue, Y. Liu, Y. Yao, T. Li, X. Li, R. Liu, and A. Nallanathan, “Outage
+consumption and resource utilization models to provide a more                            behaviors of noma-based satellite network over shadowed-rician fading
+                                                                                         channels,” IEEE Trans. Veh. Tech., vol. 69, no. 6, pp. 6818–6821, Apr.
+comprehensive evaluation of recovery costs under various real-                           2020.
+world failure scenarios.                                                            [20] K. Li, J. Wang, T. Hou, A. Li, X. Yue, Y. Liu, and W. Chen, “Perfor-
+                                                                                         mance analysis of oma/noma-aided satellite communication networks:
+                                                                                         A stochastic geometry approach,” IEEE Trans. Commun., Dec. 2024.
+                               R EFERENCES                                          [21] J. Tao, Z. Na, B. Lin, and N. Zhang, “A joint minimum hop and earliest
+                                                                                         arrival routing algorithm for leo satellite networks,” IEEE Trans. Veh.
+ [1] T. T. T. Le, N. U. Hassan, X. Chen, M.-S. Alouini, Z. Han, and C. Yuen,             Tech., vol. 72, no. 12, pp. 16 382–16 394, Dec. 2023.
+     “A survey on random access protocols in direct-access leo satellite-based      [22] Q. Chen, L. Yang, D. Guo, B. Ren, J. Guo, and X. Chen, “LEO satellite
+     iot communication,” IEEE Commun. Surv. Tutorials, Apr. 2024.                        networks: When do all shortest distance paths belong to minimum hop
+ [2] B. Di, L. Song, Y. Li, and H. V. Poor, “Ultra-dense LEO: Integration of             path set?” IEEE Trans. Aerosp. Electron. Syst., vol. 58, no. 4, pp. 3730–
+     satellite access networks into 5G and beyond,” IEEE Wireless Commun.,               3734, Aug. 2022.
+     vol. 26, no. 2, pp. 62–69, Apr. 2019.                                          [23] Q. Chen, L. Yang, Y. Zhao, Y. Wang, H. Zhou, and X. Chen, “Shortest
+ [3] B. Al Homssi, A. Al-Hourani, K. Wang, P. Conder, S. Kandeepan,                      path in LEO satellite constellation networks: An explicit analytic ap-
+     J. Choi, B. Allen, and B. Moores, “Next generation mega satellite net-              proach,” IEEE J. Sel. Areas Commun., vol. 42, no. 5, pp. 1175–1187,
+     works for access equality: Opportunities, challenges, and performance,”             May 2024.
+     IEEE Commun. Mag., vol. 60, no. 4, pp. 18–24, Apr. 2022.                       [24] M. Handley, “Delay is not an option: Low latency routing in space,” in
+ [4] N. U. Hassan, C. Huang, C. Yuen, A. Ahmad, and Y. Zhang, “Dense                     Proc. 17th ACM Workshop on Hot Topics Netw., New York, NY, Nov.
+     small satellite networks for modern terrestrial communication systems:              2018, pp. 85–91.
+     Beneﬁts, infrastructure, and technologies,” IEEE Wireless Commun.,             [25] Q. Chen, G. Giambene, L. Yang, C. Fan, and X. Chen, “Analysis of
+     vol. 27, no. 5, pp. 96–103, Oct. 2020.                                              inter-satellite link paths for LEO mega-constellation networks,” IEEE
+ [5] SPACEFLIGHT-NOW, “Spacex passes 2,500 satellites launched for star-                 Trans. Veh. Tech., vol. 70, no. 3, pp. 2743–2755, Mar. 2021.
+     link internet network,” https://spaceﬂightnow.com/2022/05/13/spacex-           [26] S. Wang, Y. Zhao, and H. Xie, “Pkn: Improving survivability of leo
+     passes-2500-satellites-launched-for-companys-starlink-network/, 2022.               satellite network through protecting key nodes,” in Proc. 15th Int. Conf.
+ [6] N. Zhang, Z. Na, J. Tao, B. Lin, N. Zhang, and K. Zhao, “Time-varying               emerging Netw. EXperiments Tech., Orlando, FL, Dec. 2019, pp. 7–8.
+     graph and binary tree search based routing algorithm for LEO satellite         [27] R. Han, L. Bai, C. Jiang, J. Liu, and J. Choi, “A secure architecture of
+     networks,” IEEE Trans. Veh. Tech., vol. 72, no. 10, pp. 13 683–13 688,              relay-aided space information networks,” IEEE Netw., vol. 35, no. 4, pp.
+     Oct. 2023.                                                                          88–94, Aug. 2021.
+ [7] M. Handley, “Using ground relays for low-latency wide-area routing             [28] H. Li, D. Shi, W. Wang, D. Liao, T. R. Gadekallu, and K. Yu, “Secure
+     in megaconstellations,” in Proc. 18th ACM Workshop on Hot Topics in                 routing for LEO satellite network survivability,” Computer Netw., vol.
+     Networks, New York, NY, Nov. 2019, pp. 125–132.                                     211, no. C, pp. 1389–1286, Jul. 2022.
+ [8] Y. Hu, B. Guo, C. Yang, and Z. Han, “Time-deterministic networking             [29] Z. Lai, H. Li, Y. Wang, Q. Wu, Y. Deng, J. Liu, Y. Li, and J. Wu,
+     for satellite-based internet-of-things services: Architecture, key technolo-        “Achieving resilient and performance-guaranteed routing in space-
+     gies, and future directions,” IEEE Netw., vol. 38, no. 4, pp. 111–118,              terrestrial integrated networks,” in IEEE Conf. Computer Commun. (
+     Mar. 2024.                                                                          INFOCOM). New York, NY: IEEE, May 2023, pp. 1–10.
+ [9] H. Zech, F. Heine, D. Tröndle, S. Seel, M. Motzigemba, R. Meyer,              [30] Y. Zhang, K. Zhao, and W. Li, “A resilient routing algorithm for handling
+     and S. Philipp-May, “LCT for EDRS: LEO to GEO optical com-                          k-link/node failure in inclined LEO mega-constellations,” IEEE Trans.
+     munications at 1, 8 Gbps between Alphasat and Sentinel 1a,” in                      Aerosp. Electron. Syst., vol. 60, no. 4, pp. 4876–4886, Mar. 2024.
+     Unmanned/Unattended Sensors and Sensor Networks XI; and Advanced               [31] S. Boccaletti, V. Latora, Y. Moreno, M. Chavez, and D.-U. Hwang,
+     Free-Space Optical Communication Techniques and Applications, vol.                  “Complex networks: Structure and dynamics,” Physics Reports, vol. 424,
+     9647. SPIE, Oct. 2015, pp. 85–92.                                                   no. 4-5, pp. 175–308, Feb. 2006.
+[10] B. Guo, H. Li, Z. Zhang, and Y. Yan, “Online network slicing for real          [32] L. d. F. Costa, F. A. Rodrigues, G. Travieso, and P. R. Villas Boas,
+     time applications in large-scale satellite networks,” in IEEE Int. Conf.            “Characterization of complex networks: A survey of measurements,”
+     Commun., Rome, Italy, Jun. 2023, pp. 5564–5569.                                     Advances in physics, vol. 56, no. 1, pp. 167–242, Apr. 2007.
+[11] X. Cao, B. Yang, Y. Shen, C. Yuen, Y. Zhang, Z. Han, H. V. Poor, and           [33] Y. Lu, G. Min, Z. Zuo, R. Liang, and Z. Duan, “Structural performance
+     L. Hanzo, “Edge-assisted multi-layer ofﬂoading optimization of LEO                  of satellite networks: a complex network perspective,” IEEE Systems J.,
+     satellite-terrestrial integrated networks,” IEEE J. Sel. Areas Commun.,             vol. 15, no. 3, pp. 3848–3859, Jul. 2020.
+     vol. 41, no. 2, pp. 381–398, Feb. 2023.                                        [34] C. Zhao, J. Liu, M. Sheng, and Y. Dai, “Efﬁcient betweenness based
+[12] B. Guo, Z. Xiong, Z. Han, C. Yuen, and S. Sun, “Lightweight maximum-                content caching and delivery strategy in wireless networks,” IEEE
+     capacity path selection for delay-sensitive applications in large-scale leo         Wireless Commun. Letters, vol. 9, no. 9, pp. 1547–1551, Sep. 2020.
+     satellite networks,” IEEE Trans. Veh. Tech., pp. 1–13, Dec. 2024.              [35] X. Xu, Z. Gao, and A. Liu, “Robustness of satellite constellation
+[13] Z. Lai, W. Liu, Q. Wu, H. Li, J. Xu, and J. Wu, “SpaceRTC: Unleashing               networks,” Computer Commun., vol. 210, pp. 130–137, Oct. 2023.
+     the low-latency potential of mega-constellations for real-time commu-          [36] Z. Zhang, C. Jiang, S. Guo, Y. Qian, and Y. Ren, “Temporal centrality-
+     nications,” in Proc. IEEE Conf. on Comput. Commun. (INFOCOM),                       balanced trafﬁc management for space satellite networks,” IEEE Trans.
+     London, UK, Jun. 2022, pp. 1339–1348.                                               Veh. Tech., vol. 67, no. 5, pp. 4427–4439, May 2017.
+[14] B. Guo, Z. Chang, Z. Han, and Z. Xiong, “Enhanced time discretization          [37] Z. M. Bakhsh, Y. Omid, G. Chen, F. Kayhan, Y. Ma, and R. Tafazolli,
+     for temporal graph-based continuous service provisioning in large-scale             “Multi-satellite MIMO systems for direct satellite-to-device communi-
+     satellite networks,” IEEE Wireless Commun. Lett., vol. 13, no. 9, pp.               cations: A survey,” IEEE Commun. Surv. Tutor., pp. 1–29, Aug. 2024.
+     2625–2629, Sep. 2024.                                                          [38] G. Araniti, N. Bezirgiannidis, E. Birrane, I. Bisio, S. Burleigh, C. Caini,
+[15] K. Dakic, C. C. Chan, B. Al Homssi, K. Sithamparanathan, and                        M. Feldmann, M. Marchese, J. Segui, and K. Suzuki, “Contact graph
+     A. Al-Hourani, “On delay performance in mega satellite networks with                routing in DTN space networks: overview, enhancements and perfor-
+     inter-satellite links,” in IEEE Global Commun. Conf., Kuala Lumpur,                 mance,” IEEE Commun. Mag., vol. 53, no. 3, pp. 38–46, Mar. 2015.
+     Malaysia, Dec. 2023, pp. 4896–4901.                                            [39] J. V. Evans, “Satellite systems for personal communications,” Proc. the
+[16] C. Huang, G. Chen, P. Xiao, J. A. Chambers, and W. Huang, “Fair                     IEEE, vol. 86, no. 7, pp. 1325–1341, Aug. 1998.
+     resource allocation for hierarchical federated edge learning in space-air-     [40] Z. Yao, J. Zhou, L. Xiao, M. Feng, P. Xiao, and T. Jiang, “LEO
+     ground integrated networks via deep reinforcement learning with hybrid              intersatellite communications: From routing to resource allocation,”
+     control,” IEEE J. Sel. Areas Commun., vol. 42, no. 12, pp. 3618–3631,               IEEE Vehicular Technology Magazine, pp. 1–12, Jan. 2025.
+     Dec. 2024.                                                                     [41] Q. Ouyang, N. Ye, S. Miao, B. Kang, A. Wang, and L. Zhao, “Mega
+[17] L. Zhang, Y. Du, and Z. Sun, “Modeling and analysis of cascading                    constellation networks are reliable against geographical failure,” in IEEE
+     failures in leo satellite networks,” IEEE Trans. Netw. Science and                  Vehicular Technology Conf. (VTC2023-Fall). Hong Kong, China: IEEE,
+     Engineering, vol. 11, no. 1, pp. 807–822, Feb, 2023.                                Dec. 2023, pp. 1–5.
+

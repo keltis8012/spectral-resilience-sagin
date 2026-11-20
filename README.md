@@ -4,7 +4,8 @@ Companion code and data for the paper
 
 > **Failure-profile resilience metrics for networked systems: admissibility,
 > certified bounds, and redundancy allocation**
-> Jin Qi, Yanning Zhang — submitted to *Reliability Engineering & System Safety*
+> Jin Qi, Huatian Wang, Yong Wang, Yanning Zhang, Xianming Zhou — submitted to
+> *Reliability Engineering & System Safety*
 
 The repository reproduces every number, table and figure in the manuscript and
 in the supplementary material. Nothing in the paper is typed by hand: each

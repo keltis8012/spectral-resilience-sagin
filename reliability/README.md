@@ -29,11 +29,15 @@ counts connectivity and island-level balance, and solves no power flow.
 
 | Script | Produces | Used for |
 |---|---|---|
-| `v1_independent.py` | `V1_case_profile.json` | exact worst-case profile and worst removal sets by enumeration |
+| `v1_independent.py` | `V1_case_profile.json` | exact worst-case profile and worst removal sets by enumeration (Table 1) |
+| `p11_exact.py` | `p11_exact_profile.json` | independent exact enumeration, used to cross-check Table 1 |
+| `v5_integer_ratio.py` | `V5_integer_ratio.json` | worst/expected ratio at integer removal budgets |
+| `v2_independent.py` | `V2_prob_decision.json` | protection gains of the five rules (Table 2) |
 | `v9_ress_indices.py` | `V9_ress_indices.json` | the top-3 bus sets under two published indices |
 | `v2b_unified.py` | `V2b_unified_decision.json` | Table 1 and the index comparison of Section 4.1, **one seed, one sample size** |
 | `p3_profile_prob.py` | `p3_profile_prob.json` | expected retention, loss-of-load probability, worst/expected ratio |
-| `p8_compare.py` | `p8_structural_vs_dc.json` | DC power-flow check of Section 4.3 |
+| `p8_compare.py` | `p8_structural_vs_dc.json` | DC power-flow check of Section 4.1 |
+| `p15_fig.py` | `figures_core/fig_power.pdf` | Figure 2 of the manuscript |
 | `e1_paired.py`, `e1_correlated.py` | `E1_paired.json`, `E1_correlated.json` | block-equicorrelated failure model (supplement S4.8) |
 | `test_regression.py` | — | asserts every number printed in the manuscript |
 
